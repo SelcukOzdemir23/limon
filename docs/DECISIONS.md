@@ -59,8 +59,8 @@ The app is meant for F-Droid as well, so it stays Google-free: no Google Play Se
 Firebase, Play Core, analytics or crash reporting SDKs, and every dependency must be
 free software. The 0.1 release APK contains none of these (checked by listing its
 classes: the only `com.google.android` code is the Apache-2.0 Material Components
-library). Any new dependency is checked against this before it is added. A constitution
-amendment that states this as a rule is on the roadmap.
+library). Any new dependency is checked against this before it is added. Constitution 1.1.0
+makes this a rule (Principle I).
 
 ## D8. Release size (2026-12-11)
 

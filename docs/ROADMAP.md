@@ -5,8 +5,8 @@ Features are specified, planned and built one at a time with Spec Kit
 
 | # | Feature | Status |
 |---|---|---|
-| 001 | Foundation and live prices: app shell, Ledger design, TR/EN, three price sources with fallback, offline cache | Built, in review |
-| — | Constitution amendment: F-Droid compatibility and Google-free dependencies (D7) | Next, before the next feature |
+| 001 | Foundation and live prices: app shell, Ledger design, TR/EN, three price sources with fallback, offline cache | Done |
+| — | Constitution 1.1.0: F-Droid compatibility, Google-free dependencies, size budget | Done |
 | — | Transactions and holdings, including backdated purchases | Next |
 | — | Your yardstick: show value in gram gold, USD or another unit | Planned |
 | — | Goals counted in their own unit | Planned |
