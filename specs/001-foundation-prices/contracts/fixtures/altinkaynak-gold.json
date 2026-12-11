@@ -1,0 +1,42 @@
+[
+  {
+    "Alis": "6.125",
+    "Satis": "6.226",
+    "Kod": "GA",
+    "Aciklama": "Gram Altın ",
+    "GuncellenmeZamani": "11.12.2026 22:23:44",
+    "IsMobile": true
+  },
+  {
+    "Alis": "40.793",
+    "Satis": "43.705",
+    "Kod": "PA",
+    "Aciklama": "Ata Cumhuriyet",
+    "GuncellenmeZamani": "11.12.2026 22:23:44",
+    "IsMobile": false
+  },
+  {
+    "Alis": "39.664",
+    "Satis": "41.217",
+    "Kod": "T",
+    "Aciklama": "Teklik",
+    "GuncellenmeZamani": "11.12.2026 22:23:44",
+    "IsMobile": false
+  },
+  {
+    "Alis": "9.993",
+    "Satis": "10.306",
+    "Kod": "C",
+    "Aciklama": "Çeyrek",
+    "GuncellenmeZamani": "11.12.2026 22:23:44",
+    "IsMobile": true
+  },
+  {
+    "Alis": "19.887",
+    "Satis": "20.597",
+    "Kod": "Y",
+    "Aciklama": "Yarım",
+    "GuncellenmeZamani": "11.12.2026 22:23:44",
+    "IsMobile": true
+  }
+]

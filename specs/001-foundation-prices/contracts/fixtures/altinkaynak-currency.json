@@ -1,0 +1,26 @@
+[
+  {
+    "Alis": "51,107",
+    "Satis": "51,287",
+    "Kod": "USD",
+    "Aciklama": "Amerikan Doları",
+    "GuncellenmeZamani": "11.12.2026 22:24:14",
+    "IsMobile": true
+  },
+  {
+    "Alis": "55,001",
+    "Satis": "55,295",
+    "Kod": "EUR",
+    "Aciklama": "Avrupa Para Birimi",
+    "GuncellenmeZamani": "11.12.2026 22:24:14",
+    "IsMobile": true
+  },
+  {
+    "Alis": "65,626",
+    "Satis": "66,414",
+    "Kod": "GBP",
+    "Aciklama": "İngiliz Sterlini",
+    "GuncellenmeZamani": "11.12.2026 22:24:14",
+    "IsMobile": true
+  }
+]
