@@ -1,5 +1,6 @@
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Constants from 'expo-constants';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { Screen } from '@/shared/components/Screen';
 import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
@@ -37,14 +38,7 @@ export default function Settings() {
             <Text variant="caption" color="inkDim">
               {source.assets.map((a) => t(assetById(a).nameKey)).join(', ')}
             </Text>
-            <Text
-              variant="caption"
-              accessibilityRole="link"
-              onPress={() => void Linking.openURL(source.website)}
-              style={styles.link}
-            >
-              {source.website.replace('https://', '')}
-            </Text>
+            <ExternalLink url={source.website} />
           </View>
         ))}
       </View>
@@ -59,5 +53,4 @@ export default function Settings() {
 const styles = StyleSheet.create({
   section: { gap: space[3] },
   source: { gap: space[1], paddingBottom: space[3], borderBottomWidth: StyleSheet.hairlineWidth },
-  link: { textDecorationLine: 'underline', paddingVertical: space[2] },
 });

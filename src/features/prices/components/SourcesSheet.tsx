@@ -1,5 +1,6 @@
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { BottomSheet } from '@/shared/components/BottomSheet';
+import { ExternalLink } from '@/shared/components/ExternalLink';
 import { Text } from '@/shared/components/Text';
 import { formatStamp, useI18n } from '@/shared/i18n';
 import { space } from '@/shared/theme/tokens';
@@ -52,35 +53,27 @@ export function SourcesSheet({ visible, onClose, now }: Props) {
         ].filter((line): line is string => line !== null);
 
         return (
-          <Pressable
-            key={source.id}
-            onLongPress={__DEV__ ? () => toggleDisabled(source.id) : undefined}
-            accessible
-            style={styles.source}
-          >
-            <Text variant="title">{source.name}</Text>
-            {lines.map((line) => (
-              <Text key={line} variant="caption" color="inkDim">
-                {line}
-              </Text>
-            ))}
-            <Text
-              variant="caption"
-              accessibilityRole="link"
-              onPress={() => void Linking.openURL(source.website)}
-              style={styles.link}
+          <View key={source.id}>
+            <Pressable
+              onLongPress={__DEV__ ? () => toggleDisabled(source.id) : undefined}
+              accessible
+              style={styles.source}
             >
-              {source.website.replace('https://', '')}
-            </Text>
-          </Pressable>
+              <Text variant="title">{source.name}</Text>
+              {lines.map((line) => (
+                <Text key={line} variant="caption" color="inkDim">
+                  {line}
+                </Text>
+              ))}
+            </Pressable>
+            <ExternalLink url={source.website} />
+          </View>
         );
       })}
-      <View />
     </BottomSheet>
   );
 }
 
 const styles = StyleSheet.create({
   source: { gap: space[1] },
-  link: { textDecorationLine: 'underline', paddingVertical: space[2] },
 });

@@ -32,7 +32,6 @@ export function SourceStamp({ quotes, offline, now, onPress }: Props) {
         time: offline ? `${time}, ${t('stamp.offline')}` : time,
       })}
       style={styles.stamp}
-      hitSlop={space[2]}
     >
       {stale || offline ? <Glyph name="ring" color={c.inkDim} size={12} /> : null}
       <Text variant="caption" color="inkDim">
@@ -43,5 +42,11 @@ export function SourceStamp({ quotes, offline, now, onPress }: Props) {
 }
 
 const styles = StyleSheet.create({
-  stamp: { flexDirection: 'row', alignItems: 'center', gap: space[1], minHeight: touchTarget / 2 },
+  stamp: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: space[1],
+    minHeight: touchTarget,
+  },
 });

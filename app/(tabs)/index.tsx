@@ -33,7 +33,7 @@ export default function Overview() {
 
   return (
     <Screen refreshControl={refreshControl}>
-      <View style={styles.header}>
+      <View>
         <Text variant="headline" accessibilityRole="header">
           {t('overview.label')}
         </Text>
@@ -72,7 +72,6 @@ export default function Overview() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: space[2] },
   empty: { gap: space[5] },
   legend: {
     flexDirection: 'row',

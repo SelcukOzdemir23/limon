@@ -28,7 +28,12 @@ const TabButton = forwardRef<View, TabButtonProps>(function TabButton(
       <View style={[styles.indicator, { backgroundColor: isFocused ? c.tint : 'transparent' }]}>
         <Glyph name={glyph} color={isFocused ? c.ink : c.inkDim} />
       </View>
-      <Text variant="caption" color={isFocused ? 'ink' : 'inkDim'} numberOfLines={1}>
+      <Text
+        variant="caption"
+        color={isFocused ? 'ink' : 'inkDim'}
+        numberOfLines={1}
+        maxFontSizeMultiplier={1.5}
+      >
         {label}
       </Text>
     </Pressable>
