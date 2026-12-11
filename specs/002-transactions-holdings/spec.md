@@ -6,6 +6,15 @@
 
 **Status**: Draft
 
+## Clarifications
+
+### Session 2026-12-11
+
+- Q: Should the profit or loss already made on sales (realised gain) be shown? → A: Yes,
+  in the asset's detail view only; the Overview shows the gain on what is held now.
+- Q: Where are a sold-out asset's transactions and realised gain found? → A: In an "All
+  transactions" list reachable from the Overview in one step, covering every asset.
+
 **Input**: User description: "Transactions and holdings. The user records what they bought and sold: manual buy and sell transactions for the v1 assets (USD, EUR, GBP; gram, quarter, half, full and Republic gold), each with date, quantity, unit price paid or received in Turkish lira, and an optional note. Past-dated transactions are first-class ("I bought 10 grams two years ago at 1,100 lira"): the user enters the price they actually paid, so no historical market price is needed for this feature. Transactions can be edited and deleted (with undo), and selling more than is held is not allowed. Holdings are always derived from transactions, never stored: for each asset, the quantity held, what it cost (average cost), its value at today's dealer buying (bid) price with that price's source and age, and the gain or loss in lira and percent, never signalled by colour alone. The Overview screen becomes the user's own picture: total value of all holdings in lira and total gain, then one row per held asset; when there are no transactions yet it shows a calm empty state with one action to add the first purchase, and the current price list moves to a secondary place reachable from Overview (it no longer is the home screen). Adding a transaction is fast: pick asset, buy or sell, quantity, price (prefilled with today's dealer price for buys, editable), date (today by default). All values work offline with the last known prices and say when prices are stale. Choosing another yardstick (USD, gram gold), goals, export/import and inflation are later features; this feature shows everything in Turkish lira only."
 
 ## User Scenarios & Testing *(mandatory)*
@@ -89,7 +98,8 @@ the cost reduced in proportion; then try to sell 5 and check it is refused.
    to save, **Then** saving is refused and the message says how much was held on that
    date.
 4. **Given** a sold-out asset (quantity zero), **Then** it no longer appears among the
-   Overview holdings, and its transactions remain.
+   Overview holdings; its transactions remain in the All transactions list, from which
+   its detail view (with realised gain) opens.
 
 ---
 
@@ -195,6 +205,13 @@ feature 001 (sources, ages, refresh).
   add the first purchase, plus a way to open today's prices.
 - **FR-012**: Users MUST be able to open a holding and see its transactions, newest
   first, and edit or delete any of them.
+- **FR-012a**: An "All transactions" list MUST be reachable from the Overview in one
+  step: every transaction of every asset, newest first (date, then entry order), each with
+  asset, side, quantity, unit price and total. Tapping one MUST allow editing or deleting
+  it and MUST lead to its asset's detail view, including for sold-out assets.
+- **FR-012b**: An asset's detail view MUST also show its realised gain or loss: for each
+  sale, sale proceeds minus the cost removed at the average cost per unit (FR-008), summed
+  over all sales, in lira. The Overview MUST NOT include it.
 - **FR-013**: After a deletion, an undo action MUST be offered for at least 5 seconds;
   undo MUST restore the transaction exactly.
 - **FR-014**: Today's price list (feature 001) MUST be reachable from the Overview in one
@@ -218,7 +235,7 @@ feature 001 (sources, ages, refresh).
   unit price in lira, optional note, and the moment it was entered (to order same-day
   transactions). The only stored record of the user's savings.
 - **Holding** (derived, never stored): per asset, from its transactions: quantity held,
-  remaining cost, average cost per unit; combined with the asset's current price: value,
+  remaining cost, average cost per unit, realised gain or loss from sales; combined with the asset's current price: value,
   gain or loss, price source and age.
 - **Portfolio summary** (derived): total value of holdings that have a price, total
   remaining cost of those holdings, total gain or loss, and whether any price used is
@@ -246,8 +263,8 @@ feature 001 (sources, ages, refresh).
 
 - Prices paid are entered per unit, in lira, including any dealer margin; separate fees
   or commissions are not tracked.
-- Realised gain from past sales is not shown in this feature; the Overview shows the gain
-  on what is held now. Realised results may come with a later feature.
+- Realised gain appears only in an asset's detail view (Clarifications); the Overview
+  totals cover what is held now.
 - Quantity precision (2 decimals for grams and currencies, whole coins) matches how
   Turkish dealers sell these assets; jewellery-grade fractions are out of scope.
 - Holdings are valued at the dealer buying (bid) price, as decided in feature 001: what
