@@ -7,7 +7,7 @@ Features are specified, planned and built one at a time with Spec Kit
 |---|---|---|
 | 001 | Foundation and live prices: app shell, Ledger design, TR/EN, three price sources with fallback, offline cache | Done |
 | — | Constitution 1.1.0: F-Droid compatibility, Google-free dependencies, size budget | Done |
-| — | Transactions and holdings, including backdated purchases | Next |
+| 002 | Transactions and holdings: buys and sales, backdated purchases, average cost, realised gain, Overview as your own picture, React Navigation | Done |
 | — | Your yardstick: show value in gram gold, USD or another unit | Planned |
 | — | Goals counted in their own unit | Planned |
 | — | JSON export and import | Planned |
@@ -21,8 +21,8 @@ This is an R&D project; these notes steer choices without fixing them.
 
 - **F-Droid.** The app will be published on F-Droid, so it stays Google-free and fully
   free software, with small per-ABI builds (DECISIONS D7, D8).
-- **The home screen is not a rate board.** Overview lists prices only because holdings
-  do not exist yet; it will become the user's own picture once transactions land.
+- **The home screen is not a rate board.** Since 002, Overview shows the user's own
+  savings; today's prices are one step away.
 - **It may grow into money tracking.** Monthly budget and spending ("this much money
   this month, spent like this") may follow if it sets the app apart and proves useful in
   daily use. It is added only when how it will be used is clear.

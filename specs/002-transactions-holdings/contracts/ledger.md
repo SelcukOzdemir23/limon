@@ -24,12 +24,12 @@ type Violation = { date: string; held: bigint; selling: bigint };
 |---|---|---|
 | `ledgerOrder(txs)` | `Transaction[]` | date ascending, then `createdAt` ascending |
 | `fold(asset, txs)` | `{ position: Position } \| { violation: Violation }` | research R3; the first sale that exceeds the quantity held is the violation |
-| `applyChange(txs, change)` | same as `fold` for the changed asset | `change` is `{ insert }`, `{ update }` or `{ delete: id }`; runs `fold` on the result without mutating `txs` |
-| `holding(position, quote, decimals)` | Holding (data-model.md) | value at `quote.bid`; none without a quote |
+| `applyChange(txs, change)` | `{ next, violation }` | `change` is `{ insert }`, `{ update }` or `{ delete: id }`; folds every asset the change touches (an edit may move a row to another asset) without mutating `txs`; `violation` is the first one found, with its asset, or null |
+| `holding(asset, position, quote)` | Holding (data-model.md) | value at `quote.bid`; none without a quote |
 | `summary(holdings, now)` | Portfolio summary | leaves out holdings without a quote and lists them |
-| `parseQuantity(text, decimals)` | scaled integer or error | accepts `,` or `.` as decimal mark and locale grouping; errors: `empty`, `notNumber`, `tooManyDecimals`, `notPositive` |
-| `parsePrice(text)` | Minor4 or error | as above with 2 decimals, result × 100 |
-| `formatFraction(f, decimals, locale)` | string | rounds half up only here |
+| `parseQuantity(text, decimals, locale)` | scaled integer or error | accepts `,` or `.` as decimal mark and locale grouping (a lone locale grouping mark before three digits groups: `2.450` in tr); errors: `empty`, `notNumber`, `tooManyDecimals`, `notPositive` |
+| `parsePrice(text, locale)` | Minor4 or error | as above with 2 decimals, result × 100 |
+| `formatFraction(f, decimals, locale)` | string | rounds half away from zero, only here |
 
 ## Test cases (minimum)
 
