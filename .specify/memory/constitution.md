@@ -32,8 +32,8 @@ anything" must be checkable in the code, not just claimed.
   an old price as current.
 - The app MUST work offline with the last known prices, saying so.
 - Historical prices (for past-dated transactions and returns) follow the same rule: each
-  has a source. When no source covers a date, the user MAY enter the price, and it MUST be
-  shown as user-entered.
+  has a source. A feature that needs historical prices no free, reliable source provides
+  MUST NOT ship; prices are never guessed or filled in by hand.
 - Transactions are the single source of truth. Holdings, totals and returns MUST be derived
   from them, never stored separately.
 - Money and quantity math MUST NOT use binary floating point for stored values. Rounding
