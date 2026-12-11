@@ -1,0 +1,13 @@
+node_modules/
+android/
+ios/
+.expo/
+dist/
+build/
+coverage/
+package-lock.json
+.specify/
+.claude/
+specs/
+**/__fixtures__/
+*.md
