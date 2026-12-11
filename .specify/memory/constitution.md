@@ -1,3 +1,12 @@
+<!--
+Sync Impact Report
+- Version: 1.0.0 → 1.1.0 (MINOR: rules added to Principle I and to scope)
+- Principle I: Google-free / F-Droid-ready dependencies
+- Technical constraints: per-ABI, shrunk release builds; size budget
+- Scope: F-Droid is a distribution target; name/UI may change; possible growth into
+  money tracking noted
+- Templates: no changes needed. Follow-up: docs/ROADMAP.md row marked done
+-->
 # Limon Constitution
 
 Limon is an open-source (GPL-3.0), privacy-first, ad-free Android app for tracking personal
@@ -20,9 +29,14 @@ The product name MUST come from a single source so it can change without code ed
   forbid `fetch` and other network APIs anywhere else.
 - Dependencies MUST be GPL-3.0 compatible free software. Paid, closed-source or tracking
   SDKs are forbidden.
+- The app MUST stay Google-free so it can be published on F-Droid: no Google Play
+  Services, Firebase, Play Core or other proprietary libraries, not even transitively.
+  Every new dependency MUST be checked for this, and for its effect on APK size, before
+  it is added.
 
 Rationale: a finance app sees the most private numbers a person has. "We don't collect
-anything" must be checkable in the code, not just claimed.
+anything" must be checkable in the code, not just claimed, and F-Droid's review checks
+it independently.
 
 ### II. Honest Numbers (NON-NEGOTIABLE)
 
@@ -132,6 +146,8 @@ needed, neither should become busywork.
   - Storage: on-device SQLite (`expo-sqlite`)
   - Quality: Jest, ESLint + Prettier
 - Android builds use JDK 17. Machine-specific paths MUST NOT be committed.
+- Release builds MUST shrink code and resources and MUST be produced per ABI. A release
+  APK SHOULD stay under 30 MB per ABI; growth beyond that MUST be justified in the plan.
 - v1 scope:
   - assets: major foreign currencies and Turkish gold forms (gram, quarter, half, full,
     Republic coin)
@@ -149,10 +165,16 @@ needed, neither should become busywork.
   - accounts, cloud sync
   - price alerts, notifications, widgets
   - iOS
-  - Play Store and F-Droid distribution
+  - Play Store distribution
+- Distribution target: GitHub Releases first, then F-Droid. Every release MUST remain
+  buildable from source for F-Droid.
 - Limon is also an R&D project; its scope is expected to move. Changing the scope lists is
   a MINOR amendment and only needs the owner's approval. The principles above are the
   part that stays fixed.
+  - The name, icon, typeface and interface are not final and MAY change.
+  - The app MAY later grow from savings into personal money tracking (monthly budget,
+    spending). That needs its own amendment to the promise above, made only once the use
+    is clear and it sets the app apart.
 
 ## Development Workflow & Quality Gates
 
@@ -189,4 +211,4 @@ needed, neither should become busywork.
 - Every plan MUST pass the Constitution Check. Every PR review MUST confirm compliance.
   Any deviation MUST be justified in the plan's Complexity Tracking.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
+**Version**: 1.1.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
