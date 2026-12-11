@@ -1,0 +1,45 @@
+import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
+
+/**
+ * Ordered migrations; index + 1 is the `user_version` after it runs (research R8).
+ * Never edit a shipped migration: append a new one.
+ */
+const migrations: readonly string[] = [
+  `CREATE TABLE quote_cache (
+     asset_id TEXT PRIMARY KEY NOT NULL,
+     source_id TEXT NOT NULL,
+     bid INTEGER NOT NULL CHECK (bid > 0),
+     ask INTEGER NOT NULL CHECK (ask >= bid),
+     fetched_at INTEGER NOT NULL,
+     source_time INTEGER
+   );
+   CREATE TABLE source_status (
+     source_id TEXT PRIMARY KEY NOT NULL,
+     last_success_at INTEGER,
+     last_error_at INTEGER,
+     last_error TEXT
+   );`,
+];
+
+let opening: Promise<SQLiteDatabase> | null = null;
+
+async function migrate(db: SQLiteDatabase): Promise<void> {
+  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  const current = row?.user_version ?? 0;
+  for (let version = current; version < migrations.length; version++) {
+    await db.withExclusiveTransactionAsync(async (tx) => {
+      await tx.execAsync(migrations[version] ?? '');
+      await tx.execAsync(`PRAGMA user_version = ${version + 1}`);
+    });
+  }
+}
+
+/** The app's single database, opened and migrated once. */
+export function getDb(): Promise<SQLiteDatabase> {
+  opening ??= openDatabaseAsync('app.db').then(async (db) => {
+    await db.execAsync('PRAGMA journal_mode = WAL');
+    await migrate(db);
+    return db;
+  });
+  return opening;
+}

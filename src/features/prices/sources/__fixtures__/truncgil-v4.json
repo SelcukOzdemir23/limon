@@ -1,0 +1,56 @@
+{
+  "Update_Date": "2026-12-11 22:23:01",
+  "USD": {
+    "Buying": 51.1982,
+    "Type": "Currency",
+    "Selling": 51.2107,
+    "Change": 0.21
+  },
+  "EUR": {
+    "Buying": 55.2136,
+    "Type": "Currency",
+    "Selling": 55.2792,
+    "Change": 0.29
+  },
+  "GBP": {
+    "Buying": 66.1503,
+    "Type": "Currency",
+    "Selling": 66.1893,
+    "Change": 0.12
+  },
+  "GRA": {
+    "Selling": 6122.05,
+    "Type": "Gold",
+    "Name": "GRAMALTIN",
+    "Change": 0.91,
+    "Buying": 6121.24
+  },
+  "CEYREKALTIN": {
+    "Selling": 10132,
+    "Type": "Gold",
+    "Name": "CEYREKALTIN",
+    "Change": 0.97,
+    "Buying": 10007
+  },
+  "YARIMALTIN": {
+    "Selling": 20233,
+    "Type": "Gold",
+    "Name": "YARIMALTIN",
+    "Change": 0.93,
+    "Buying": 19829
+  },
+  "TAMALTIN": {
+    "Selling": 40374,
+    "Type": "Gold",
+    "Name": "TAMALTIN",
+    "Change": 1.01,
+    "Buying": 39812
+  },
+  "CUMHURIYETALTINI": {
+    "Type": "Gold",
+    "Name": "CUMHURIYETALTINI",
+    "Buying": 41105,
+    "Selling": 41488,
+    "Change": 1.09
+  }
+}
