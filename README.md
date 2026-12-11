@@ -1,11 +1,55 @@
 # Limon
 
-Birikimini kendi ölçünle gör. Altın, döviz ve benzeri birikimleri takip eden; hesap
-istemeyen, veri toplamayan, açık kaynak bir Android uygulaması.
+See your savings in your own measure. An Android app for tracking gold and foreign
+currency savings, with no account and no data collection. Free software under GPL-3.0.
 
-> Geliştirme aşamasında. Spec-driven (GitHub Spec Kit) olarak geliştiriliyor; ilkeler
-> `.specify/memory/constitution.md`, özellikler `specs/` altında.
+> In development. Version 0.1 shows live prices for the US dollar, euro, British pound
+> and Turkish gold (gram, quarter, half, full, Republic coin). Holdings, goals and the
+> rest are on the [roadmap](docs/ROADMAP.md).
 
-## Lisans
+## Privacy
+
+None of your data leaves the phone. The internet is used only to download public
+prices; the app sends nothing about you. No accounts, no analytics, no ads. The only
+Android permission is `INTERNET`, and one file in the code may use the network
+([`src/features/prices/http.ts`](src/features/prices/http.ts)); the linter rejects
+network access anywhere else.
+
+## Prices
+
+| Source | Covers | Role |
+|---|---|---|
+| [Truncgil Finans](https://finans.truncgil.com) | currencies and gold | first choice |
+| [Altınkaynak](https://www.altinkaynak.com) | currencies and gold | fallback |
+| [TCMB](https://www.tcmb.gov.tr) | currencies | last fallback |
+
+Every price shows its source and when it was fetched. Prices older than an hour are
+marked, and the last prices stay available offline.
+
+## How it is built
+
+Expo (prebuild) + React Native + TypeScript, developed spec-first with
+[GitHub Spec Kit](https://github.com/github/spec-kit):
+
+- [`.specify/memory/constitution.md`](.specify/memory/constitution.md): the principles
+- [`DESIGN.md`](DESIGN.md): the visual language
+- [`specs/`](specs/): one folder per feature with its spec, plan and tasks
+- [`docs/DECISIONS.md`](docs/DECISIONS.md): choices and their reasons
+
+## Build
+
+Needs Node 22+, JDK 17 and the Android SDK.
+
+```bash
+npm ci
+npx tsc --noEmit && npm run lint && npm test
+npx expo prebuild --platform android --clean
+npx expo run:android
+
+# release APK for one ABI (about 26 MB)
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+```
+
+## License
 
 [GPL-3.0](LICENSE)
