@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { RefreshControl, StyleSheet, View } from 'react-native';
 import { Button } from '@/shared/components/Button';
 import { Screen } from '@/shared/components/Screen';
+import { ScreenHeader } from '@/shared/components/ScreenHeader';
 import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
 import { space } from '@/shared/theme/tokens';
@@ -13,7 +14,8 @@ import { SourceStamp } from '@/features/prices/components/SourceStamp';
 import { SourcesSheet } from '@/features/prices/components/SourcesSheet';
 import { usePrices } from '@/features/prices/store';
 
-export default function Overview() {
+/** Today's price list (feature 001), one step from the Overview (FR-014). */
+export function PricesScreen() {
   const { c } = useTheme();
   const { t } = useI18n();
   const now = useNow();
@@ -27,15 +29,16 @@ export default function Overview() {
       onRefresh={() => void refresh()}
       colors={[c.ink]}
       progressBackgroundColor={c.surface}
-      accessibilityLabel={t('overview.refreshing')}
+      accessibilityLabel={t('prices.refreshing')}
     />
   );
 
   return (
     <Screen refreshControl={refreshControl}>
       <View>
-        <Text variant="headline" accessibilityRole="header">
-          {t('overview.label')}
+        <ScreenHeader title={t('overview.prices')} />
+        <Text variant="label" color="inkDim">
+          {t('prices.label')}
         </Text>
         <SourceStamp
           quotes={[...quotes.values()]}
@@ -47,17 +50,17 @@ export default function Overview() {
 
       {neverFetched && !refreshing && lastAttemptAt !== null ? (
         <View style={styles.empty}>
-          <Text>{t('overview.empty')}</Text>
-          <Button label={t('overview.retry')} onPress={() => void refresh()} />
+          <Text>{t('prices.empty')}</Text>
+          <Button label={t('prices.retry')} onPress={() => void refresh()} />
         </View>
       ) : (
         <View>
           <View style={styles.legend}>
             <Text variant="caption" color="inkDim" style={styles.legendText}>
-              {t('overview.legend')}
+              {t('prices.legend')}
             </Text>
             <Text variant="caption" color="inkDim">
-              {`${t('overview.bid')} / ${t('overview.ask')}`}
+              {`${t('prices.bid')} / ${t('prices.ask')}`}
             </Text>
           </View>
           {ASSETS.map((asset) => (
