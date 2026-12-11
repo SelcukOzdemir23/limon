@@ -40,6 +40,10 @@ Asset codes:
 - Sources differ by dealer spread: on 2026-12-11 Truncgil's gram bid was 6,121.24 ₺,
   Altınkaynak's 6,125 ₺. This is why every price names its source (Principle II), and why
   fallback is per asset, never mixed silently.
+- Truncgil rewrites its file every few seconds and serves an empty body while doing so:
+  11 of 30 requests on 2026-12-11. The empty body counts as a parse failure and those
+  assets fall back to Altınkaynak, as designed. Truncgil also sends
+  `Cache-Control: max-age=315360000`, which is why `http.ts` sends `no-cache` (R5).
 
 **Alternatives rejected:**
 - `hasanadiguzel.com.tr/api/kurgetir`: only mirrors TCMB currencies, no gold.
@@ -106,8 +110,10 @@ arithmetic already covers in this feature.
 
 **Decision:**
 - One module, `src/features/prices/http.ts`, calls `fetch`: GET only, fixed URLs from
-  the registry, `credentials: 'omit'`, no custom headers, 8 s timeout via
-  `AbortController`.
+  the registry, `credentials: 'omit'`, 8 s timeout via `AbortController`. The only
+  header is `Cache-Control: no-cache`: found on the emulator, Android's HTTP cache
+  otherwise answers offline requests with an old body, which the app would show as
+  freshly fetched.
 - ESLint `no-restricted-globals` forbids `fetch`, `XMLHttpRequest`, `WebSocket` and
   `EventSource`, and `no-restricted-imports` forbids HTTP client packages, in every file
   but that one. `npm run lint` is a merge gate, so the build fails on a violation.

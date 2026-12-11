@@ -25,7 +25,7 @@ const TabButton = forwardRef<View, TabButtonProps>(function TabButton(
       accessibilityLabel={label}
       style={styles.item}
     >
-      <View style={[styles.indicator, isFocused ? { backgroundColor: c.tint } : null]}>
+      <View style={[styles.indicator, { backgroundColor: isFocused ? c.tint : 'transparent' }]}>
         <Glyph name={glyph} color={isFocused ? c.ink : c.inkDim} />
       </View>
       <Text variant="caption" color={isFocused ? 'ink' : 'inkDim'} numberOfLines={1}>
@@ -95,5 +95,6 @@ const styles = StyleSheet.create({
     borderRadius: Math.min(radius.full, INDICATOR_HEIGHT / 2),
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
 });

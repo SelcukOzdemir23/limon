@@ -55,7 +55,7 @@ price layer; US2 adds offline, stale and fallback behavior on top of US1.
 
 **Independent Test**: quickstart.md rows 1–3.
 
-- [ ] T016 [US1] Implement the only network module (GET, fixed URL, `credentials: 'omit'`, no custom headers, 8 s `AbortController` timeout, typed errors `network | timeout | http`) in `src/features/prices/http.ts`
+- [ ] T016 [US1] Implement the only network module (GET, fixed URL, `credentials: 'omit'`, one header `Cache-Control: no-cache` (research R5), 8 s `AbortController` timeout, typed errors `network | timeout | http`) in `src/features/prices/http.ts`
 - [ ] T017 [P] [US1] Truncgil adapter per contracts/source-adapter.md (codes in research R1, `Update_Date` as Europe/Istanbul) in `src/features/prices/sources/truncgil.ts`
 - [ ] T018 [P] [US1] Altınkaynak adapter (Gold and Currency bodies, Turkish number strings, `GuncellenmeZamani`) in `src/features/prices/sources/altinkaynak.ts`
 - [ ] T019 [P] [US1] TCMB adapter (`today.xml`, `ForexBuying`/`ForexSelling`, bulletin date) in `src/features/prices/sources/tcmb.ts`

@@ -1,5 +1,5 @@
 import type { ExpoConfig } from 'expo/config';
-import { product } from './src/shared/product';
+import product from './src/shared/product.json';
 
 const config: ExpoConfig = {
   name: product.name,

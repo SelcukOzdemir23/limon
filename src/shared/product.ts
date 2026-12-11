@@ -1,9 +1,7 @@
 /**
  * The product's identity, in one place (constitution, FR-017). The name is provisional:
- * change it here and nowhere else.
+ * change it in product.json and nowhere else. JSON so that app.config.ts can read it too.
  */
-export const product = {
-  name: 'Limon',
-  slug: 'limon',
-  androidPackage: 'io.github.selcukozdemir23.limon',
-} as const;
+import identity from './product.json';
+
+export const product = identity;
