@@ -62,7 +62,7 @@ export function PriceRow({ asset, quote, now }: Props) {
       </View>
       <View style={styles.prices}>
         <Text variant="figureM">{bid}</Text>
-        <Text variant="caption" color="inkDim">
+        <Text variant="caption" color="inkDim" tabular>
           {ask}
         </Text>
       </View>
