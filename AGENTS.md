@@ -36,6 +36,9 @@ specs/NNN-…/         Spec Kit belgeleri
 - Renk, yazı tipi, boyut yalnızca `src/shared/theme/` içinden gelir.
 - Uygulama adı tek kaynakta: `src/shared/product.json`. Ad tasarıma yansımaz.
 - Para float değil, Minor4 tam sayı (1/10.000 ₺); kaynak metninden doğrudan ayrıştırılır.
+- F-Droid'de yayınlanacak: Google bağımlılığı yok (Play Services, Firebase, Play Core,
+  analitik/çökme SDK'sı yok), her bağımlılık özgür yazılım. Yeni paket eklemeden önce
+  kontrol et (`docs/DECISIONS.md` D7). APK boyutunu gözet (D8).
 
 ## Birleştirme kapıları
 Her PR'dan önce hepsi temiz geçmeli:

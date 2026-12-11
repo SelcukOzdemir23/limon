@@ -59,6 +59,11 @@ const config: ExpoConfig = {
         android: {
           minSdkVersion: 29,
           buildArchs: ['armeabi-v7a', 'arm64-v8a', 'x86_64'],
+          // Small APK: R8 strips unused code and resources, native libraries are
+          // compressed. Releases are built per ABI (README, Build).
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
+          useLegacyPackaging: true,
         },
       },
     ],

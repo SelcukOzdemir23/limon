@@ -60,5 +60,6 @@
 
 - Geist's `tnum` feature works on Android: equal-length figures align (T039), so Geist
   Mono is not needed.
-- The release APK carries three ABIs (about 100 MB); per-ABI splits are left for the
-  release feature.
+- Release size: about 26 MB per ABI with R8 and compressed native libraries (was
+  100 MB for three ABIs without shrinking). The R8 build runs on the emulator with all
+  three tabs, the sources sheet and the cache (docs/DECISIONS.md D8).

@@ -52,3 +52,23 @@ For gold bought before the app was installed, the owner chose a monthly approxim
 (world gold price × TCMB rate), always labelled "approximate". This needs a PATCH
 amendment to constitution Principle II when that feature is specified. No manual price
 entry.
+
+## D7. F-Droid ready, Google-free (2026-12-11)
+
+The app is meant for F-Droid as well, so it stays Google-free: no Google Play Services,
+Firebase, Play Core, analytics or crash reporting SDKs, and every dependency must be
+free software. The 0.1 release APK contains none of these (checked by listing its
+classes: the only `com.google.android` code is the Apache-2.0 Material Components
+library). Any new dependency is checked against this before it is added. A constitution
+amendment that states this as a rule is on the roadmap.
+
+## D8. Release size (2026-12-11)
+
+R8 code and resource shrinking is on and native libraries are compressed
+(`expo-build-properties`). Releases are built per ABI, as F-Droid does:
+`./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a`. Size went from
+100 MB (three ABIs, no shrinking) to about 26 MB per ABI. Of the rest, React Native and
+Hermes are about 7 MB, and about 6.5 MB is Jetpack Compose pulled in by `@expo/ui`, a
+dependency of `expo-router` used only for native stack toolbars. It cannot be dropped
+without changing navigation (excluding it crashes expo-router at start), so the choice of
+navigation library is to be revisited in the next feature's plan.

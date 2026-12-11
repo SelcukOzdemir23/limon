@@ -45,6 +45,9 @@ npm ci
 npx tsc --noEmit && npm run lint && npm test
 npx expo prebuild --platform android --clean
 npx expo run:android
+
+# release APK for one ABI (about 26 MB)
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
 ```
 
 ## License
