@@ -95,6 +95,27 @@ describe('refresh', () => {
     expect(r.statuses.find((s) => s.source === 'truncgil')?.lastError).toBe('invalid');
   });
 
+  it('shows decided prices before a slow source answers', async () => {
+    let release = () => {};
+    const tcmbAnswered = new Promise<void>((resolve) => (release = resolve));
+    const slowTcmb: FetchText = async (url) => {
+      if (url.includes('tcmb')) await tcmbAnswered;
+      return body(url);
+    };
+    const shown: Quote[] = [];
+    const done = refresh(
+      SOURCES,
+      slowTcmb,
+      none,
+      () => NOW,
+      (q) => shown.push(...q),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(shown).toHaveLength(8);
+    release();
+    expect((await done).quotes).toEqual(shown);
+  });
+
   it('reports offline when every source has no connection', async () => {
     const r = await refresh(SOURCES, serve(['truncgil', 'altinkaynak', 'tcmb']), none, () => NOW);
     expect(r.quotes).toHaveLength(0);

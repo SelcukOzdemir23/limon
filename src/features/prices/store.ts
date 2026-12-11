@@ -48,8 +48,12 @@ export const usePrices = create<PriceState>((set, get) => ({
   disabled: new Set(),
 
   async load() {
-    const [quotes, statuses] = await Promise.all([readQuotes(), readStatuses()]);
-    set({ loaded: true, quotes, statuses: new Map(statuses.map((s) => [s.source, s])) });
+    try {
+      const [quotes, statuses] = await Promise.all([readQuotes(), readStatuses()]);
+      set({ quotes, statuses: new Map(statuses.map((s) => [s.source, s])) });
+    } finally {
+      set({ loaded: true }); // also on an unreadable cache: the refresh fills the list
+    }
   },
 
   async refresh({ auto = false } = {}) {
@@ -60,12 +64,15 @@ export const usePrices = create<PriceState>((set, get) => ({
     set({ refreshing: true, lastAttemptAt: now });
     try {
       const sources = __DEV__ ? SOURCES.filter((s) => !state.disabled.has(s.id)) : SOURCES;
-      const result = await refresh(sources, fetchText, state.quotes, Date.now);
+      // Show each price as soon as it is decided; the cache is written once at the end.
+      const show = (fresh: Quote[]) => {
+        const quotes = new Map(get().quotes);
+        for (const q of fresh) quotes.set(q.asset, q);
+        set({ quotes, offline: false });
+      };
+      const result = await refresh(sources, fetchText, state.quotes, Date.now, show);
       await save(result.quotes, result.statuses);
-      const quotes = new Map(get().quotes);
-      for (const q of result.quotes) quotes.set(q.asset, q);
       set({
-        quotes,
         statuses: mergeStatuses(get().statuses, result.statuses),
         offline: result.offline,
       });

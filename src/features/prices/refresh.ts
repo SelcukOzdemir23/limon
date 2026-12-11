@@ -34,35 +34,52 @@ async function load(source: SourceAdapter, fetchText: FetchText): Promise<Outcom
 }
 
 /**
- * Fetches every source in parallel, then for each asset takes the first valid quote in
- * its source order (contracts/source-adapter.md, fallback contract).
+ * Fetches every source in parallel; for each asset takes the first valid quote in its
+ * source order (contracts/source-adapter.md, fallback contract). An asset is decided as
+ * soon as every source before the winning one has answered, and `onQuotes` receives it
+ * then, so one slow source never holds back prices another source already gave.
  */
 export async function refresh(
   sources: readonly SourceAdapter[],
   fetchText: FetchText,
   cached: ReadonlyMap<AssetId, Quote>,
   now: () => number,
+  onQuotes?: (quotes: Quote[]) => void,
 ): Promise<RefreshResult> {
-  const outcomes = new Map<SourceId, Outcome>(
-    await Promise.all(sources.map(async (s) => [s.id, await load(s, fetchText)] as const)),
+  const outcomes = new Map<SourceId, Outcome>();
+  const decided = new Map<AssetId, Quote>();
+  const invalid = new Set<SourceId>();
+
+  const decide = () => {
+    const fresh: Quote[] = [];
+    for (const { id: asset } of ASSETS) {
+      if (decided.has(asset)) continue;
+      for (const source of sourceOrder(asset, sources)) {
+        const outcome = outcomes.get(source.id);
+        if (!outcome) break; // a preferred source is still loading
+        const raw = outcome.ok ? outcome.quotes.find((q) => q.asset === asset) : undefined;
+        if (!raw) continue;
+        if (!isValidQuote(raw, cached.get(asset))) {
+          invalid.add(source.id);
+          continue;
+        }
+        const quote: Quote = { ...raw, source: source.id, fetchedAt: now() };
+        decided.set(asset, quote);
+        fresh.push(quote);
+        break;
+      }
+    }
+    if (fresh.length > 0) onQuotes?.(fresh);
+  };
+
+  await Promise.all(
+    sources.map(async (source) => {
+      outcomes.set(source.id, await load(source, fetchText));
+      decide();
+    }),
   );
   const fetchedAt = now();
-  const invalid = new Set<SourceId>();
-  const quotes: Quote[] = [];
-
-  for (const { id: asset } of ASSETS) {
-    for (const source of sourceOrder(asset, sources)) {
-      const outcome = outcomes.get(source.id);
-      const raw = outcome?.ok ? outcome.quotes.find((q) => q.asset === asset) : undefined;
-      if (!raw) continue;
-      if (!isValidQuote(raw, cached.get(asset))) {
-        invalid.add(source.id);
-        continue;
-      }
-      quotes.push({ ...raw, source: source.id, fetchedAt });
-      break;
-    }
-  }
+  const quotes = ASSETS.flatMap(({ id }) => decided.get(id) ?? []);
 
   const statuses = sources.map((source): SourceStatus => {
     const outcome = outcomes.get(source.id);
