@@ -60,7 +60,7 @@ price layer; US2 adds offline, stale and fallback behavior on top of US1.
 - [ ] T018 [P] [US1] Altınkaynak adapter (Gold and Currency bodies, Turkish number strings, `GuncellenmeZamani`) in `src/features/prices/sources/altinkaynak.ts`
 - [ ] T019 [P] [US1] TCMB adapter (`today.xml`, `ForexBuying`/`ForexSelling`, bulletin date) in `src/features/prices/sources/tcmb.ts`
 - [ ] T020 [P] [US1] Copy `specs/001-foundation-prices/contracts/fixtures/` to `src/features/prices/sources/__fixtures__/` and unit-test each adapter against the expected values in contracts/source-adapter.md in `src/features/prices/sources/*.test.ts`
-- [ ] T021 [US1] Source registry (data-model.md `Source.id`, `Source.name`, `Source.website`, `Source.assets`) and per-asset source order in `src/features/prices/sources/index.ts`
+- [ ] T021 [US1] Source registry (data-model.md `Source.id`, `Source.name`, `Source.website`, `Source.assets`, `Source.fetch` as the adapter of contracts/source-adapter.md) and per-asset source order in `src/features/prices/sources/index.ts`
 - [ ] T022 [US1] Quote validation of research R7 (data-model.md `Quote.bid`, `Quote.ask`; adds the 20% rule against the cached bid) in `src/features/prices/validate.ts`
 - [ ] T023 [US1] Refresh with per-asset fallback (all sources in parallel, first valid quote per asset wins, source status per source) per contracts/source-adapter.md "Fallback contract" in `src/features/prices/refresh.ts`
 - [ ] T024 [P] [US1] Unit tests for validation and fallback (source 1 down, source 1 invalid for one asset, all down) in `src/features/prices/refresh.test.ts`
@@ -68,7 +68,7 @@ price layer; US2 adds offline, stale and fallback behavior on top of US1.
 - [ ] T026 [US1] Zustand price store: load cache on start, refresh on start, on `AppState` active after ≥ 60 s, and on demand; one refresh at a time (research R6) in `src/features/prices/store.ts`
 - [ ] T027 [P] [US1] `PriceRow`: swatch, asset name, bid in `figure-m`, ask small, accessible label reading both prices in `src/features/prices/components/PriceRow.tsx`
 - [ ] T028 [P] [US1] `SourceStamp`: source name(s) and latest fetch time, tappable, in `src/features/prices/components/SourceStamp.tsx`
-- [ ] T029 [P] [US1] `SourcesSheet`: every source with assets supplied, last success and last error in `src/features/prices/components/SourcesSheet.tsx`
+- [ ] T029 [P] [US1] `SourcesSheet`: every source with assets supplied, the source's own publish time (data-model.md `Quote.source_time`), last success and last error in `src/features/prices/components/SourcesSheet.tsx`
 - [ ] T030 [US1] Overview screen: label, price list, stamp, sheet, pull to refresh in `app/(tabs)/index.tsx`
 
 **Checkpoint**: quickstart rows 1–3 pass on the emulator.
@@ -118,7 +118,7 @@ price layer; US2 adds offline, stale and fallback behavior on top of US1.
 - [ ] T040 Accessibility pass: TalkBack labels, largest font size, AA contrast, 48dp targets on every screen (quickstart row 11)
 - [ ] T041 [P] Record decisions (sources and their risks, Minor4, network rule, SQLite) in `docs/DECISIONS.md` and add `docs/ROADMAP.md` with 001 status
 - [ ] T042 [P] README: what the app is, privacy, sources, the spec-driven workflow, build steps in `README.md`
-- [ ] T043 Run all merge gates and the full quickstart walkthrough on the emulator; record results in `specs/001-foundation-prices/checklists/device-validation.md`
+- [ ] T043 Run all merge gates and the full quickstart walkthrough on the emulator, timing cached-price display (SC-002, < 1 s) and fresh prices (SC-001, < 3 s); record results in `specs/001-foundation-prices/checklists/device-validation.md`
 
 ---
 

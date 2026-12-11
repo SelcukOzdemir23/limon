@@ -122,8 +122,8 @@ dark; check every screen follows, and that the three tabs work.
 
 ### Edge Cases
 
-- A source returns a malformed response or a price that is zero, negative, or wildly off
-  from the other source: the price is rejected and treated as a failure for that source.
+- A source returns a malformed response or a price that is zero, negative, or more than
+  20% off the last accepted price: the price is rejected and treated as a failure for that source.
 - A source returns only some assets: the missing ones fall back to the next source, the
   rest are kept.
 - A refresh is already running when the user pulls again: no second refresh starts.
@@ -132,8 +132,8 @@ dark; check every screen follows, and that the three tabs work.
 - Markets are closed (weekend, holiday) and the source's price does not change: the
   price is still fresh if it was fetched recently; the source's own publish time, when
   given, is shown in the sources sheet.
-- The app is opened many times in a minute: sources are not fetched more often than
-  their minimum interval.
+- The app is opened many times in a minute: prices are not fetched more than once a
+  minute, except on pull to refresh.
 
 ## Requirements *(mandatory)*
 
@@ -191,8 +191,8 @@ dark; check every screen follows, and that the three tabs work.
 
 - **Asset**: something a user can hold. Has an identifier, a kind (currency or gold), a
   display name per language, a unit (a currency, grams, or coins) and a fixed asset color.
-- **Source**: a public price provider. Has a name, website, the assets it covers, a
-  minimum fetch interval, and its last success and last error.
+- **Source**: a public price provider. Has a name, website, the assets it covers, and
+  its last success and last error.
 - **Price quote**: the bid and ask of one asset in Turkish lira from one source, with the
   fetch time and, if the source gives it, the source's own publish time.
 
@@ -217,7 +217,7 @@ dark; check every screen follows, and that the three tabs work.
   asset list.
 - Gram gold means 24-carat gold; coin prices are the Turkish market's prices for those
   coins, as published by the source.
-- The freshness limit is 1 hour and the minimum fetch interval per source is 1 minute.
+- The freshness limit is 1 hour and the app fetches at most once a minute.
   Both may be tuned in planning.
 - The sanity limit for rejecting a price is a change of more than 20% from the previous
   known price; it may be tuned in planning.
