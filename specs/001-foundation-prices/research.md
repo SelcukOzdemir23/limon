@@ -70,6 +70,11 @@ gold yardstick for purchases dated before install are possible only as a monthly
 approximation. Under the constitution that is allowed only if it is shown as such; if
 that is not acceptable, the feature is limited to purchases after install.
 
+**Owner decision (2026-12-11):** use the monthly approximation and show it as approximate.
+When that feature is specified, a PATCH amendment to Principle II states that a value
+derived from sourced data (monthly gold × TCMB rate) is allowed if it is labelled
+approximate and names its inputs.
+
 Rejected: `freegoldapi.com` (latest point 10 months old, built from Yahoo Finance).
 
 ## R3. Stack and versions
