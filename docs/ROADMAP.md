@@ -9,7 +9,9 @@ Features are specified, planned and built one at a time with Spec Kit
 | — | Constitution 1.1.0: F-Droid compatibility, Google-free dependencies, size budget | Done |
 | 002 | Transactions and holdings: buys and sales, backdated purchases, average cost, realised gain, Overview as your own picture, React Navigation | Done |
 | 003 | Your yardstick: values, cost and gain in lira, dollars, euros or gram gold, at each purchase date's price; contrast line | Done |
-| — | Goals counted in their own unit | Planned |
+| 004 | Goals counted in their own unit | In progress |
+| — | Fix: a backdated transaction shows that date's approximate price under the price field, filled in with one tap | Planned, next after 004 |
+| — | Transaction sheet: easier and clearer to use (to be discussed with the owner) | Planned |
 | — | JSON export and import | Planned |
 | — | Real returns against inflation (CPI) | Planned, lowest priority |
 
