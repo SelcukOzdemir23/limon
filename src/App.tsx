@@ -12,6 +12,8 @@ import { usePrices } from '@/features/prices/store';
 import { useGoals } from '@/features/goals/store';
 import { useLedger } from '@/features/ledger/store';
 import { useYardstick } from '@/features/yardstick/store';
+import { Onboarding } from '@/features/onboarding/components/Onboarding';
+import { useOnboarding } from '@/features/onboarding/store';
 import { RootStack } from '@/navigation/RootStack';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -61,6 +63,8 @@ export default function App() {
   const yardstickLoaded = useYardstick((s) => s.loaded);
   const goalsLoaded = useGoals((s) => s.loaded);
   const languageLoaded = useLanguage((s) => s.loaded);
+  const onboardingLoaded = useOnboarding((s) => s.loaded);
+  const introducing = useOnboarding((s) => s.showing);
   usePriceSync();
   useYardstickSync();
 
@@ -68,14 +72,21 @@ export default function App() {
     void useLedger.getState().load();
     void useGoals.getState().load();
     void useLanguage.getState().load();
+    void useOnboarding.getState().load();
   }, []);
 
-  // The splash stays until prices, transactions, the unit, goals and the language are read.
+  // The splash stays until everything the first screen shows is read, including whether
+  // that screen is the introduction (006 FR-001).
+  const ready =
+    pricesLoaded &&
+    ledgerLoaded &&
+    yardstickLoaded &&
+    goalsLoaded &&
+    languageLoaded &&
+    onboardingLoaded;
   useEffect(() => {
-    if (pricesLoaded && ledgerLoaded && yardstickLoaded && goalsLoaded && languageLoaded) {
-      SplashScreen.hideAsync().catch(() => undefined);
-    }
-  }, [pricesLoaded, ledgerLoaded, yardstickLoaded, goalsLoaded, languageLoaded]);
+    if (ready) SplashScreen.hideAsync().catch(() => undefined);
+  }, [ready]);
 
   const navTheme = useMemo<Theme>(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
@@ -98,9 +109,13 @@ export default function App() {
       <I18nProvider>
         <ErrorBoundary>
           <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-          <NavigationContainer theme={navTheme}>
-            <RootStack />
-          </NavigationContainer>
+          {introducing ? (
+            <Onboarding />
+          ) : (
+            <NavigationContainer theme={navTheme}>
+              <RootStack />
+            </NavigationContainer>
+          )}
         </ErrorBoundary>
       </I18nProvider>
     </SafeAreaProvider>
