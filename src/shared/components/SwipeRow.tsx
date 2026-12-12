@@ -1,20 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, PanResponder, StyleSheet, View } from 'react-native';
+import { useMemo, useRef, type ReactNode } from 'react';
+import { Animated, PanResponder, StyleSheet, View } from 'react-native';
 import { motion, space } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { isHorizontal, swipeOutcome } from '@/shared/swipe';
+import { useReduceMotion } from '@/shared/useReduceMotion';
 import { Text } from './Text';
-
-/** The system reduce-motion setting (DESIGN.md §7). */
-function useReduceMotion(): boolean {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    void AccessibilityInfo.isReduceMotionEnabled().then(setReduce);
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduce);
-    return () => sub.remove();
-  }, []);
-  return reduce;
-}
 
 /**
  * A row that follows a horizontal drag (007 FR-001): left deletes, right edits, past

@@ -16,11 +16,11 @@
 | 9 | 5 items where all but one are under 5% | grouped only while at least 2 stay drawn |
 | 10 | zero or negative weight | ignored |
 
-# Contract: Dates (`src/shared/dates.ts`)
+# Contract: Dates (`src/features/ledger/format.ts`)
 
 | # | Case | Expected |
 |---|---|---|
-| 1 | `yesterdayISO(2026-03-01 local)` | `2026-02-28` |
-| 2 | `yesterdayISO(2024-03-01)` | `2024-02-29` |
-| 3 | `yesterdayISO(2027-01-01)` | `2026-12-31` |
-| 4 | `todayISO(2026-12-12 23:30 local)` | `2026-12-12` |
+| 1 | `dayBefore('2026-03-01')` | `2026-02-28` |
+| 2 | `dayBefore('2024-03-01')` | `2024-02-29` |
+| 3 | `dayBefore('2027-01-01')` | `2026-12-31` |
+| 4 | `toIsoDate(2026-12-12 23:30 local)` | `2026-12-12` |

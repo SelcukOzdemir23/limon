@@ -16,7 +16,7 @@ export type BottomSheetProps = {
   footer?: ReactNode;
 };
 
-/** Material bottom sheet on tokens: surface ground, scrim behind, back or scrim closes it. */
+/** Material bottom sheet on tokens: bg ground, scrim behind, back or scrim closes it. */
 export function BottomSheet({
   visible,
   title,
@@ -44,10 +44,7 @@ export function BottomSheet({
         />
         <View
           accessibilityViewIsModal
-          style={[
-            styles.sheet,
-            { backgroundColor: c.surface, paddingBottom: insets.bottom + space[5] },
-          ]}
+          style={[styles.sheet, { backgroundColor: c.bg, paddingBottom: insets.bottom + space[5] }]}
         >
           <View style={[styles.handle, { backgroundColor: c.line }]} />
           <Text variant="headline" accessibilityRole="header">

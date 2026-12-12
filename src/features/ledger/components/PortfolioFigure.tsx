@@ -4,7 +4,6 @@ import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
 import { space, touchTarget } from '@/shared/theme/tokens';
 import { assetById, type AssetId } from '@/features/prices/assets';
-import { SourceStamp } from '@/features/prices/components/SourceStamp';
 import type { Contrast } from '@/features/yardstick/contrast';
 import type { UnitSummary } from '@/features/yardstick/convert';
 import { ContrastLine } from '@/features/yardstick/components/ContrastLine';
@@ -13,27 +12,21 @@ import { GainText } from './GainText';
 import { gainSpoken } from './text';
 
 /**
- * DESIGN.md overview figure: label, total in figure-xl, change line, contrast line,
- * source stamp; all in the chosen unit (003 spec FR-003). `control` (the yardstick
- * switch) sits right under the change line, above every line that comes and goes, so
- * it never moves when the unit changes.
+ * DESIGN.md overview header: label, total in figure-xl, then one row with the change on
+ * the left and `control` (the yardstick switch) on the right; the contrast line and
+ * notes only when true. All in the chosen unit (003 spec FR-003). The source stamp
+ * lives under the map.
  */
 export function PortfolioFigure({
   summary,
   contrast,
   loadingHistory,
-  offline,
-  now,
-  onStampPress,
   onApproxPress,
   control,
 }: {
   summary: UnitSummary;
   contrast: Contrast | null;
   loadingHistory: boolean;
-  offline: boolean;
-  now: number;
-  onStampPress: () => void;
   onApproxPress: () => void;
   control: ReactNode;
 }) {
@@ -65,10 +58,7 @@ export function PortfolioFigure({
 
   return (
     <View style={styles.figure}>
-      <View
-        accessible
-        accessibilityLabel={priced ? `${t('overview.a11y', { value })} ${gainSentence}` : noPrice}
-      >
+      <View accessible accessibilityLabel={priced ? `${t('overview.a11y', { value })}` : noPrice}>
         <Text variant="label" color="inkDim">
           {t('overview.label', { unit: t(`yard.${unit}.in`) })}
         </Text>
@@ -80,21 +70,29 @@ export function PortfolioFigure({
         >
           {priced ? value : noPrice}
         </Text>
-        {priced && allMissing && firstGap ? (
-          <Text variant="figureM" color="inkDim">
-            {gapText(i18n, firstGap)}
-          </Text>
-        ) : priced ? (
-          <GainText
-            gain={summary.gain}
-            percent={summary.gainPercent}
-            variant="figureM"
-            unit={unit}
-            approximate={summary.approximate}
-          />
-        ) : null}
       </View>
-      {control}
+      <View style={styles.row}>
+        <View
+          style={styles.change}
+          accessible={priced}
+          accessibilityLabel={priced ? gainSentence : undefined}
+        >
+          {priced && allMissing && firstGap ? (
+            <Text variant="label" color="inkDim">
+              {gapText(i18n, firstGap)}
+            </Text>
+          ) : priced ? (
+            <GainText
+              gain={summary.gain}
+              percent={summary.gainPercent}
+              variant="label"
+              unit={unit}
+              approximate={summary.approximate}
+            />
+          ) : null}
+        </View>
+        {control}
+      </View>
       {contrast ? <ContrastLine contrast={contrast} unit={unit} /> : null}
       {loadingHistory && notYet.length > 0 ? (
         <Text variant="caption" color="inkDim">
@@ -123,12 +121,19 @@ export function PortfolioFigure({
           </Text>
         </Pressable>
       ) : null}
-      <SourceStamp quotes={summary.quotes} offline={offline} now={now} onPress={onStampPress} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   figure: { gap: space[2] },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space[2],
+  },
+  change: { flexShrink: 1 },
   approx: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
 });

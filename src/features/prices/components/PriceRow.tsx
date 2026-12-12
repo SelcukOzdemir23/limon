@@ -3,7 +3,7 @@ import { Glyph } from '@/shared/components/Glyph';
 import { Text } from '@/shared/components/Text';
 import { formatAge, useI18n } from '@/shared/i18n';
 import { formatLira } from '@/shared/money/minor4';
-import { radius, space } from '@/shared/theme/tokens';
+import { fields, radius, space } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import type { Asset } from '../assets';
 import { ageOf, isStale } from '../freshness';
@@ -25,7 +25,7 @@ export function PriceRow({ asset, quote, now }: Props) {
         accessible
         accessibilityLabel={t('prices.rowMissingA11y', { name })}
       >
-        <View style={[styles.swatch, { backgroundColor: c[asset.color] }]} />
+        <View style={[styles.swatch, { backgroundColor: fields[asset.field].fill }]} />
         <Text variant="title" style={styles.name}>
           {name}
         </Text>
@@ -50,7 +50,7 @@ export function PriceRow({ asset, quote, now }: Props) {
         (stale ? ` ${formatAge(locale, ageOf(quote.fetchedAt, now))}.` : '')
       }
     >
-      <View style={[styles.swatch, { backgroundColor: c[asset.color] }]} />
+      <View style={[styles.swatch, { backgroundColor: fields[asset.field].fill }]} />
       <View style={styles.name}>
         <Text variant="title">{name}</Text>
         <View style={styles.meta}>

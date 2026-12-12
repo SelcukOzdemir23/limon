@@ -6,34 +6,28 @@ import type { TextStyle } from 'react-native';
 export type ColorScheme = 'light' | 'dark';
 
 const light = {
-  bg: '#F6F6F3',
-  surface: '#FFFFFF',
-  tint: '#ECECE7',
-  ink: '#15171A',
-  inkDim: '#5A5F66',
-  line: '#DEDED8',
+  bg: '#FFFFFF',
+  tint: '#F1F1EC',
+  ink: '#151515',
+  inkDim: '#5E5E58',
+  line: '#E4E4DE',
   gain: '#17723F',
   loss: '#B42318',
-  assetGold: '#8A5E0C',
-  asset1: '#2F6B4F',
-  asset2: '#33589E',
-  asset3: '#8A3F6E',
-  scrim: '#15171A99',
+  lemon: '#F2D53C',
+  onLemon: '#151515',
+  scrim: '#15151599',
 };
 
 const dark: typeof light = {
-  bg: '#0F1113',
-  surface: '#181B1E',
-  tint: '#23272B',
-  ink: '#EDEFF1',
-  inkDim: '#A2A8AF',
-  line: '#2B3035',
+  bg: '#0F0F0E',
+  tint: '#1F1F1D',
+  ink: '#F2F2EE',
+  inkDim: '#A6A6A0',
+  line: '#2A2A27',
   gain: '#4DC48B',
   loss: '#FF8070',
-  assetGold: '#D6A642',
-  asset1: '#6FB894',
-  asset2: '#86A6E6',
-  asset3: '#D98BBE',
+  lemon: '#E8CB34',
+  onLemon: '#151515',
   scrim: '#000000B3',
 };
 
@@ -41,10 +35,22 @@ export type Colors = typeof light;
 export type ColorToken = keyof Colors;
 export const colors: Record<ColorScheme, Colors> = { light, dark };
 
+/** Map fields: the asset colours, the same in both themes, each with its fixed text colour. */
+export const fields = {
+  goldGram: { fill: '#E3A521', text: '#151515' },
+  goldCoin: { fill: '#F4D27C', text: '#151515' },
+  usd: { fill: '#1E7A55', text: '#FFFFFF' },
+  eur: { fill: '#2D58CF', text: '#FFFFFF' },
+  gbp: { fill: '#9C3F7A', text: '#FFFFFF' },
+  other: { fill: '#8C8C86', text: '#151515' },
+} as const;
+
+export type FieldToken = keyof typeof fields;
+
 export const fonts = {
-  regular: 'Geist_400Regular',
-  medium: 'Geist_500Medium',
-  semiBold: 'Geist_600SemiBold',
+  regular: 'Archivo_400Regular',
+  medium: 'Archivo_500Medium',
+  bold: 'Archivo_700Bold',
 } as const;
 
 type TypeStyle = Pick<TextStyle, 'fontFamily' | 'fontSize' | 'lineHeight' | 'letterSpacing'> & {
@@ -68,14 +74,14 @@ const style = (
 });
 
 export const type = {
-  figureXl: style(fonts.semiBold, 56, 1.0, -0.03, { tabular: true, maxScale: 1.3 }),
-  figureL: style(fonts.semiBold, 32, 1.05, -0.02, { tabular: true, maxScale: 1.3 }),
-  figureM: style(fonts.medium, 18, 1.25, 0, { tabular: true }),
-  headline: style(fonts.semiBold, 24, 1.2, -0.01),
-  title: style(fonts.medium, 18, 1.3),
+  figureXl: style(fonts.bold, 40, 1.05, -0.03, { tabular: true, maxScale: 1.3 }),
+  figureL: style(fonts.bold, 24, 1.1, -0.02, { tabular: true, maxScale: 1.3 }),
+  figureM: style(fonts.medium, 17, 1.25, 0, { tabular: true }),
+  headline: style(fonts.bold, 26, 1.15, -0.02),
+  title: style(fonts.medium, 16, 1.3),
   body: style(fonts.regular, 16, 1.45),
   label: style(fonts.medium, 14, 1.3),
-  caption: style(fonts.regular, 12, 1.35),
+  caption: style(fonts.regular, 13, 1.35),
 } as const;
 
 export type TypeToken = keyof typeof type;
@@ -83,16 +89,25 @@ export type TypeToken = keyof typeof type;
 export const space = [0, 4, 8, 12, 16, 20, 24, 32, 40, 56] as const;
 
 export const radius = {
-  input: 12,
-  block: 20,
-  sheet: 28,
+  input: 10,
+  tile: 6,
+  map: 16,
+  row: 16,
+  sheet: 24,
   full: 999,
+} as const;
+
+/** Pay haritası layout rules (DESIGN.md `map`). */
+export const map = {
+  gap: 2,
+  minShare: 0.05,
+  minSide: 56,
 } as const;
 
 export const touchTarget = 48;
 
 export const motion = {
-  quick: 150,
+  quick: 120,
   standard: 250,
   figure: 400,
 } as const;

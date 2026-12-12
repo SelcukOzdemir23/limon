@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Glyph } from '@/shared/components/Glyph';
 import { Text } from '@/shared/components/Text';
 import { formatAge, useI18n } from '@/shared/i18n';
-import { radius, space } from '@/shared/theme/tokens';
+import { fields, radius, space } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { useLargeText } from '@/shared/useLargeText';
 import { assetById } from '@/features/prices/assets';
@@ -58,7 +58,7 @@ export function HoldingRow({
       android_ripple={{ color: c.line }}
       style={[styles.row, large && styles.stacked, { borderBottomColor: c.line }]}
     >
-      <View style={[styles.swatch, { backgroundColor: c[asset.color] }]} />
+      <View style={[styles.swatch, { backgroundColor: fields[asset.field].fill }]} />
       <View style={large ? null : styles.name}>
         <Text variant="title">{name}</Text>
         <Text variant="caption" color="inkDim" tabular>

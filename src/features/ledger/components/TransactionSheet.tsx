@@ -1,23 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { BottomSheet } from '@/shared/components/BottomSheet';
 import { Button } from '@/shared/components/Button';
-import { DateField } from '@/shared/components/DateField';
 import { Field } from '@/shared/components/Field';
 import { SegmentedControl } from '@/shared/components/SegmentedControl';
 import { Text } from '@/shared/components/Text';
 import { useI18n, type I18n } from '@/shared/i18n';
-import { space } from '@/shared/theme/tokens';
-import { ASSETS, assetById, type AssetId } from '@/features/prices/assets';
+import { radius, space, touchTarget } from '@/shared/theme/tokens';
+import { useTheme } from '@/shared/theme/useTheme';
+import { assetById, type AssetId } from '@/features/prices/assets';
+import { AssetChips } from '@/features/prices/components/AssetChips';
 import { sourceById } from '@/features/prices/sources';
 import { usePrices } from '@/features/prices/store';
 import { pastPrice } from '@/features/yardstick/pastPrice';
 import { useYardstick } from '@/features/yardstick/store';
-import { formatDate, formatMoney, fromIsoDate, toIsoDate } from '../format';
+import { formatMoney, toIsoDate } from '../format';
 import { frac } from '../fraction';
 import { parsePrice, parseQuantity, toInputText, type InputError, type Parsed } from '../input';
 import { heldOn, useLedger, type Refusal } from '../store';
 import type { Side, Transaction } from '../types';
+import { DateChips } from './DateChips';
 import { monthText, quantityText, refusalText } from './text';
 
 export type SheetMode = { kind: 'add'; asset?: AssetId } | { kind: 'edit'; tx: Transaction };
@@ -36,7 +38,11 @@ function inputError(t: I18n['t'], error: InputError, decimals: number): string {
   return t(`input.${error}`);
 }
 
-/** DESIGN.md transaction sheet: add or edit a buy or a sale (US1–US4). */
+/**
+ * DESIGN.md transaction sheet, one screen (008 US1): side, asset chips, quantity with
+ * its unit, date chips, price, the past-price offer row, a folded note, and a footer
+ * that keeps the total above Kaydet.
+ */
 export function TransactionSheet({
   mode,
   onClose,
@@ -46,6 +52,7 @@ export function TransactionSheet({
 }) {
   const i18n = useI18n();
   const { t, locale } = i18n;
+  const { c } = useTheme();
   const quotes = usePrices((s) => s.quotes);
   const transactions = useLedger((s) => s.transactions);
   const editing = mode?.kind === 'edit' ? mode.tx : null;
@@ -57,6 +64,7 @@ export function TransactionSheet({
   const [price, setPrice] = useState('');
   const [priceTyped, setPriceTyped] = useState(false);
   const [note, setNote] = useState('');
+  const [noteOpen, setNoteOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [refusal, setRefusal] = useState<{ refusal: Refusal; kind: 'save' | 'delete' } | null>(
     null,
@@ -76,6 +84,7 @@ export function TransactionSheet({
     setPrice(tx ? toInputText(tx.unitPrice / 100, 2, locale) : q ? prefill(q.ask, locale) : '');
     setPriceTyped(!!tx);
     setNote(tx?.note ?? '');
+    setNoteOpen(!!tx?.note);
     setSubmitted(false);
     setRefusal(null);
     // Only on opening: later quote updates must not reset what the user is editing.
@@ -93,6 +102,14 @@ export function TransactionSheet({
   }
 
   const decimals = assetById(asset).quantityDecimals;
+  const unitWord = t(
+    assetById(asset).unit === 'gram'
+      ? 'sheet.unitGram'
+      : assetById(asset).unit === 'coin'
+        ? 'sheet.unitCoin'
+        : 'sheet.unitCurrency',
+    { code: asset },
+  );
   const q: Parsed = parseQuantity(quantity, decimals, locale);
   const p: Parsed = parsePrice(price, locale);
   const today = toIsoDate(new Date());
@@ -191,9 +208,15 @@ export function TransactionSheet({
           {refusalLine}
         </Text>
       ) : null}
-      <Button label={t('sheet.save')} onPress={() => void save()} disabled={busy} />
-      <View style={styles.secondary}>
-        <Button label={t('sheet.close')} variant="tonal" onPress={onClose} style={styles.grow} />
+      <View style={styles.totalRow} accessibilityLiveRegion="polite">
+        <Text variant="label" color="inkDim">
+          {t('sheet.totalLabel')}
+        </Text>
+        <Text variant="figureM" numberOfLines={1} adjustsFontSizeToFit style={styles.shrink}>
+          {total ?? '—'}
+        </Text>
+      </View>
+      <View style={styles.actions}>
         {editing ? (
           <Button
             label={t('sheet.delete')}
@@ -202,7 +225,15 @@ export function TransactionSheet({
             disabled={busy}
             style={styles.grow}
           />
-        ) : null}
+        ) : (
+          <Button label={t('sheet.close')} variant="tonal" onPress={onClose} style={styles.grow} />
+        )}
+        <Button
+          label={t('sheet.save')}
+          onPress={() => void save()}
+          disabled={busy}
+          style={styles.primary}
+        />
       </View>
     </View>
   );
@@ -228,33 +259,14 @@ export function TransactionSheet({
           { value: 'sell', label: t('side.sell') },
         ]}
       />
-      <View style={styles.group}>
-        <Text variant="label" color="inkDim">
-          {t('sheet.asset')}
-        </Text>
-        <SegmentedControl
-          wrap
-          label={t('sheet.asset')}
-          value={asset}
-          onChange={(a) => {
-            setAsset(a);
-            follow(a, side);
-            setRefusal(null);
-          }}
-          options={ASSETS.map((a) => ({ value: a.id, label: t(a.nameKey) }))}
-        />
-      </View>
-      <DateField
-        label={t('sheet.date')}
-        value={fromIsoDate(date)}
-        text={formatDate(date, locale)}
-        max={new Date()}
-        onChange={(d) => {
-          setDate(toIsoDate(d));
+      <AssetChips
+        label={t('sheet.asset')}
+        value={asset}
+        onChange={(a) => {
+          setAsset(a);
+          follow(a, side);
           setRefusal(null);
         }}
-        accessibilityLabel={t('sheet.dateA11y', { date: formatDate(date, locale) })}
-        error={future ? t('input.future') : null}
       />
       <Field
         label={t('sheet.quantity')}
@@ -265,8 +277,19 @@ export function TransactionSheet({
         }}
         keyboardType={decimals === 0 ? 'number-pad' : 'decimal-pad'}
         tabular
+        large
+        suffix={unitWord}
+        placeholder="0"
         error={quantityError}
         hint={held !== null ? t('sheet.held', { quantity: quantityText(i18n, asset, held) }) : null}
+      />
+      <DateChips
+        value={date}
+        onChange={(d) => {
+          setDate(d);
+          setRefusal(null);
+        }}
+        error={future ? t('input.future') : null}
       />
       <Field
         label={t('sheet.price')}
@@ -278,42 +301,80 @@ export function TransactionSheet({
         }}
         keyboardType="decimal-pad"
         tabular
+        suffix="₺"
         error={priceError}
-        hint={priceHint}
+        hint={offer ? null : priceHint}
       />
       {offer && offerText ? (
-        <View style={styles.offer}>
-          <Text variant="caption" color="inkDim">
+        <Pressable
+          onPress={() => {
+            setPrice(toInputText(offer.minor4 / 100, 2, locale));
+            setPriceTyped(true);
+            setRefusal(null);
+          }}
+          accessibilityRole="button"
+          accessibilityLabel={`${offerText} ${t('sheet.pastUse')}`}
+          style={({ pressed }) => [
+            styles.offer,
+            { backgroundColor: c.tint },
+            pressed && styles.pressed,
+          ]}
+        >
+          <Text variant="caption" style={styles.shrink}>
             {offerText}
           </Text>
-          <Button
-            label={t('sheet.pastUse')}
-            variant="tonal"
-            accessibilityLabel={`${t('sheet.pastUse')}: ${offerText}`}
-            onPress={() => {
-              setPrice(toInputText(offer.minor4 / 100, 2, locale));
-              setPriceTyped(true);
-              setRefusal(null);
-            }}
-            style={styles.use}
-          />
-        </View>
+          <Text variant="label" style={styles.underline}>
+            {t('sheet.pastUse')}
+          </Text>
+        </Pressable>
       ) : null}
-      {total ? (
-        <Text variant="figureM" accessibilityLiveRegion="polite">
-          {t('sheet.total', { total })}
-        </Text>
-      ) : null}
-      <Field label={t('sheet.note')} value={note} onChangeText={setNote} maxLength={NOTE_MAX} />
+      {noteOpen ? (
+        <Field
+          label={t('sheet.note')}
+          value={note}
+          onChangeText={setNote}
+          maxLength={NOTE_MAX}
+          autoFocus={!editing?.note}
+        />
+      ) : (
+        <Pressable
+          onPress={() => setNoteOpen(true)}
+          accessibilityRole="button"
+          accessibilityLabel={t('sheet.addNoteA11y')}
+          style={styles.noteLink}
+        >
+          <Text variant="label" style={styles.underline}>
+            {t('sheet.addNote')}
+          </Text>
+        </Pressable>
+      )}
     </BottomSheet>
   );
 }
 
 const styles = StyleSheet.create({
-  group: { gap: space[2] },
   footer: { gap: space[3] },
-  secondary: { flexDirection: 'row', gap: space[3] },
+  totalRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: space[3],
+  },
+  actions: { flexDirection: 'row', gap: space[3] },
   grow: { flex: 1 },
-  offer: { gap: space[2], marginTop: -space[2] },
-  use: { alignSelf: 'flex-start' },
+  primary: { flex: 2 },
+  shrink: { flexShrink: 1 },
+  offer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[3],
+    minHeight: touchTarget,
+    paddingHorizontal: space[4],
+    paddingVertical: space[2],
+    borderRadius: radius.input,
+    marginTop: -space[3],
+  },
+  underline: { textDecorationLine: 'underline' },
+  noteLink: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
+  pressed: { transform: [{ scale: 0.97 }] },
 });

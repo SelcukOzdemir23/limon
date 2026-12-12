@@ -1,4 +1,4 @@
-# Contract: Fields (`src/shared/theme/fields.ts`)
+# Contract: Fields (`src/shared/theme/tokens.ts` `fields`, mapped in `src/features/prices/assets.ts`)
 
 | Asset | Field | Fill | Text |
 |---|---|---|---|

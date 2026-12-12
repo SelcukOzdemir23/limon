@@ -96,7 +96,7 @@ export default function App() {
         ...base.colors,
         primary: c.ink,
         background: c.bg,
-        card: c.surface,
+        card: c.bg,
         text: c.ink,
         border: c.line,
         notification: c.ink,

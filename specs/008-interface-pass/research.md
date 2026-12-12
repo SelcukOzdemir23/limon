@@ -56,6 +56,6 @@
 
 ## R5. Dates for the sheet chips
 
-- **Decision**: `todayISO(now)` and `yesterdayISO(now)` in the device's local calendar
+- **Decision**: the existing `toIsoDate` and a new `dayBefore` in the device's local calendar
   (`Date` local getters), as `DateField` already uses. A pure helper is tested across
   month and year ends.

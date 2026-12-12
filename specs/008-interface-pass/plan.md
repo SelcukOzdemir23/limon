@@ -23,7 +23,7 @@ glyphs. No gesture or animation package.
 
 **Storage**: none changes
 
-**Testing**: Jest for `treemap.ts` and `dates.ts` (contracts/); emulator walkthrough
+**Testing**: Jest for `treemap.ts` and `format.ts` dates (contracts/); emulator walkthrough
 (quickstart.md)
 
 **Constraints**: tokens only (DESIGN.md front matter ⇄ `tokens.ts`); contrast table
@@ -53,8 +53,8 @@ DESIGN.md                                      # already amended
 app.config.ts                                  # Archivo fonts, splash colours
 package.json                                   # geist → archivo
 src/shared/theme/tokens.ts                     # new palette, fields, type, radius
-src/shared/theme/fields.ts                     # asset → field (contracts/fields.md)
-src/shared/dates.ts, dates.test.ts             # today / yesterday in local time
+src/features/prices/assets.ts                  # asset → field (contracts/fields.md)
+src/features/ledger/format.ts                  # dayBefore (local calendar)
 src/shared/components/
   Screen.tsx                                   # bottom padding for the floating bar
   Glyph.tsx                                    # add, check glyphs
