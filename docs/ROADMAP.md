@@ -16,7 +16,8 @@ Features are specified, planned and built one at a time with Spec Kit
 | — | Interface pass: an easier transaction sheet, a bolder use of colour (DESIGN.md change, to be discussed with the owner), status bar over scrolled content | Planned, v1 |
 | — | JSON export and import | Planned |
 | — | Real returns against inflation (CPI) | Planned, lowest priority |
-| — | Settings: language choice and other preferences | Planned, v2 |
+| — | Settings: language choice (phone, Türkçe, English) | Done |
+| — | Settings: other preferences | Planned, v2 |
 | — | Monthly money management: salary, rent, groceries, shopping beside savings | Direction, after v1.0 |
 
 Numbers are assigned when a feature is specified.

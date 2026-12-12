@@ -225,6 +225,8 @@ export const tr: Catalog = {
   'month.12': 'Aralık',
 
   'settings.title': 'Ayarlar',
+  'settings.languageTitle': 'Dil',
+  'settings.languageSystem': 'Telefonun dili',
   'settings.privacyTitle': 'Gizlilik',
   'settings.privacy':
     'Hiçbir verin bu telefondan çıkmaz. İnternet yalnızca fiyatlar için: uygulama herkese açık fiyatları indirir, senin hakkında hiçbir şey göndermez. Hesap yok, analitik yok, reklam yok.',

@@ -224,6 +224,8 @@ export const en = {
   'month.12': 'December',
 
   'settings.title': 'Settings',
+  'settings.languageTitle': 'Language',
+  'settings.languageSystem': 'Phone language',
   'settings.privacyTitle': 'Privacy',
   'settings.privacy':
     'None of your data leaves this phone. The internet is only for prices: the app downloads public prices and sends nothing about you. No accounts, no analytics, no ads.',

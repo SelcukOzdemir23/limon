@@ -2,8 +2,10 @@ import { StyleSheet, View } from 'react-native';
 import Constants from 'expo-constants';
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { Screen } from '@/shared/components/Screen';
+import { SegmentedControl } from '@/shared/components/SegmentedControl';
 import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
+import { useLanguage } from '@/shared/i18n/language';
 import { product } from '@/shared/product';
 import { space } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
@@ -17,12 +19,31 @@ export function SettingsScreen() {
   const { t } = useI18n();
   const version = Constants.expoConfig?.version ?? '';
   const now = useNow();
+  const language = useLanguage((s) => s.choice);
 
   return (
     <Screen>
       <Text variant="headline" accessibilityRole="header">
         {t('settings.title')}
       </Text>
+
+      <View style={styles.section}>
+        <Text variant="label" color="inkDim" accessibilityRole="header">
+          {t('settings.languageTitle')}
+        </Text>
+        <SegmentedControl
+          wrap
+          label={t('settings.languageTitle')}
+          value={language}
+          onChange={(choice) => void useLanguage.getState().choose(choice)}
+          options={[
+            { value: 'system', label: t('settings.languageSystem') },
+            // Each language is named in itself, so it can be found from either.
+            { value: 'tr', label: 'Türkçe' },
+            { value: 'en', label: 'English' },
+          ]}
+        />
+      </View>
 
       <View style={styles.section}>
         <Text variant="label" color="inkDim" accessibilityRole="header">

@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import { getLocales } from 'expo-localization';
 import { en, type Catalog, type MessageKey } from './en';
 import { tr } from './tr';
+import { useLanguage } from './language';
 
 export type Locale = 'tr' | 'en';
 export type { MessageKey } from './en';
@@ -62,12 +63,14 @@ const readLocale = (): Locale => detectLocale(getLocales()[0]?.languageCode);
 const I18nContext = createContext<I18n | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>(readLocale);
+  const [system, setSystem] = useState<Locale>(readLocale);
+  const choice = useLanguage((s) => s.choice);
+  const locale = choice === 'system' ? system : choice;
 
   // The device language can change while the app is in the background.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') setLocale(readLocale());
+      if (state === 'active') setSystem(readLocale());
     });
     return () => sub.remove();
   }, []);

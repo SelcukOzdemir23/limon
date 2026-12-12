@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { I18nProvider } from '@/shared/i18n';
+import { useLanguage } from '@/shared/i18n/language';
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary';
 import { useTheme } from '@/shared/theme/useTheme';
 import { usePrices } from '@/features/prices/store';
@@ -59,20 +60,22 @@ export default function App() {
   const ledgerLoaded = useLedger((s) => s.loaded);
   const yardstickLoaded = useYardstick((s) => s.loaded);
   const goalsLoaded = useGoals((s) => s.loaded);
+  const languageLoaded = useLanguage((s) => s.loaded);
   usePriceSync();
   useYardstickSync();
 
   useEffect(() => {
     void useLedger.getState().load();
     void useGoals.getState().load();
+    void useLanguage.getState().load();
   }, []);
 
-  // The splash stays until prices, transactions, the unit and goals are read, so nothing flashes.
+  // The splash stays until prices, transactions, the unit, goals and the language are read.
   useEffect(() => {
-    if (pricesLoaded && ledgerLoaded && yardstickLoaded && goalsLoaded) {
+    if (pricesLoaded && ledgerLoaded && yardstickLoaded && goalsLoaded && languageLoaded) {
       SplashScreen.hideAsync().catch(() => undefined);
     }
-  }, [pricesLoaded, ledgerLoaded, yardstickLoaded, goalsLoaded]);
+  }, [pricesLoaded, ledgerLoaded, yardstickLoaded, goalsLoaded, languageLoaded]);
 
   const navTheme = useMemo<Theme>(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
