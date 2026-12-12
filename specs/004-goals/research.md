@@ -76,8 +76,8 @@ accessible element read as one sentence (FR-011), with "Edit" as its action hint
 ## R7. Target month text
 
 **Decision**: shown as a caption line "Hedef tarihi: Haziran 2028" / "Target: June 2028",
-month names from the platform's `Intl` for the app's language. No colours or warnings for
-past months.
+month names from the app's own TR/EN catalog (the app uses no `Intl` elsewhere). No
+colours or warnings for past months.
 
 **Rationale**: a fixed prefix avoids Turkish suffix harmony ("'e/'a kadar"), which would
 need rules per month.

@@ -81,7 +81,7 @@ src/
 │   │   ├── repository.ts         # read, insert, update, delete, restore
 │   │   ├── store.ts              # goals in memory, add/save/remove/undo; useGoalProgress
 │   │   └── components/           # GoalBlock, GoalSheet
-│   └── ledger/components/UndoSnackbar.tsx   # takes message and undo as props
+│   └── (ledger UndoSnackbar moves to shared/components, taking message and undo as props)
 ├── screens/GoalsScreen.tsx       # empty state, blocks, FAB, sheet, snackbar
 ├── shared/components/DateField.tsx          # max optional, min added
 ├── shared/db/index.ts            # migration 4

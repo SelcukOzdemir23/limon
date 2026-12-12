@@ -8,7 +8,9 @@ currency savings, with no account and no data collection. Free software under GP
 > years ago at the price you paid, and see what it is worth today at live dealer prices.
 > Measure it all in Turkish lira, US dollars, euros or grams of gold: each purchase is
 > converted at the price of its own date, so a gain in lira that is a loss in gold says
-> so. Goals and the rest are on the [roadmap](docs/ROADMAP.md).
+> so. Set goals in what you save ("20 quarters for a house", "5,000 EUR for a trip"),
+> counted from what you hold, never converted to lira. The rest is on the
+> [roadmap](docs/ROADMAP.md).
 
 ## Privacy
 
