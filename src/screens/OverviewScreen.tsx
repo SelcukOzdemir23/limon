@@ -17,6 +17,9 @@ import { HoldingRow } from '@/features/ledger/components/HoldingRow';
 import { PortfolioFigure } from '@/features/ledger/components/PortfolioFigure';
 import { useLedger } from '@/features/ledger/store';
 import { PayMap } from '@/features/overview/components/PayMap';
+import { RealLine } from '@/features/inflation/components/RealLine';
+import { RealSheet } from '@/features/inflation/components/RealSheet';
+import { useRealTotal } from '@/features/inflation/store';
 import { ApproxSheet } from '@/features/yardstick/components/ApproxSheet';
 import { YardstickSwitch } from '@/features/yardstick/components/YardstickSwitch';
 import { useUnitHoldings, useUnitSummary, useYardstick } from '@/features/yardstick/store';
@@ -49,6 +52,7 @@ export function OverviewScreen() {
   const now = useNow();
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [approxOpen, setApproxOpen] = useState(false);
+  const [realOpen, setRealOpen] = useState(false);
   const [other, setOther] = useState<AssetId[] | null>(null);
   const offline = usePrices((s) => s.offline);
   const hasTransactions = useLedger((s) => s.transactions.length > 0);
@@ -56,6 +60,7 @@ export function OverviewScreen() {
   const loadingHistory = useYardstick((s) => s.loadingHistory);
   const holdings = useUnitHoldings();
   const { summary, contrast } = useUnitSummary(holdings, now);
+  const real = useRealTotal();
   const held = holdings.filter((h) => h.quantity > 0n);
   const anyPriced = held.some((h) => h.value && h.value.n > 0n);
   const open = (asset: AssetId) => navigation.navigate('AssetDetail', { asset });
@@ -109,6 +114,7 @@ export function OverviewScreen() {
           loadingHistory={loadingHistory}
           onApproxPress={() => setApproxOpen(true)}
           control={<YardstickSwitch compact />}
+          below={real ? <RealLine real={real} onPress={() => setRealOpen(true)} /> : null}
         />
         {anyPriced ? (
           <PayMap
@@ -134,6 +140,9 @@ export function OverviewScreen() {
         )}
         {footer}
       </Screen>
+      {real ? (
+        <RealSheet real={real} visible={realOpen} onClose={() => setRealOpen(false)} />
+      ) : null}
       <BottomSheet
         visible={other !== null}
         title={t('map.other')}

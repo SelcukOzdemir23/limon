@@ -306,6 +306,26 @@ export const en = {
     'None of your data leaves this phone. The internet is only for prices: the app downloads public prices and sends nothing about you. No accounts, no analytics, no ads.',
   'settings.sourcesTitle': 'Price sources',
   'settings.about': '{name} {version} · free software under GPL-3.0',
+
+  'real.line': 'Against inflation',
+  'real.a11y': 'Against inflation, approximately: {gain}. Opens how it is worked out.',
+  'real.title': 'Against inflation',
+  'real.intro':
+    'Each purchase is raised by how much prices rose from its month to {last}, so it counts in today’s lira. Today’s value is compared with that.',
+  'real.gain': 'Real gain or loss',
+  'real.cost': 'Cost in {last} lira',
+  'real.value': 'Worth today',
+  'real.period': 'Period: {from} – {to}',
+  'real.indexName':
+    'Consumer price index for Türkiye (HICP, all items), Eurostat, from TurkStat data',
+  'real.dataEnds':
+    'The index ships with the app and runs to {last}. Price rises after that are not counted yet.',
+  'real.approx':
+    '≈ Approximate: the index is a monthly average; the day of a purchase within its month is not taken into account.',
+  'real.beyond': 'Purchases after {last} count at what you paid.',
+  'real.close': 'Close',
+  'real.sourceUse':
+    'Used to compare your lira gain with rising prices. It ships with the app; nothing is downloaded.',
 } as const;
 
 export type MessageKey = keyof typeof en;

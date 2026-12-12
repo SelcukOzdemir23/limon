@@ -24,6 +24,7 @@ import { useLedger } from '@/features/ledger/store';
 import { ApproxSheet } from '@/features/yardstick/components/ApproxSheet';
 import { gapText, unitMoney } from '@/features/yardstick/components/money';
 import { useUnitHoldings, useYardstick } from '@/features/yardstick/store';
+import { useRealHolding } from '@/features/inflation/store';
 import type { RootStackParamList } from '@/navigation/types';
 
 /** One cell of the 2×2 key figures: label over figure, no box (DESIGN.md asset page). */
@@ -55,6 +56,7 @@ export function AssetDetailScreen({
   const [refused, setRefused] = useState<{ text: string } | null>(null);
   const unit = useYardstick((s) => s.unit);
   const holding = useUnitHoldings().find((h) => h.asset === asset);
+  const real = useRealHolding(asset);
   const money = (f: Fraction | null, approximate = false) =>
     f ? unitMoney(i18n, f, unit, approximate) : holding?.gap ? gapText(i18n, holding.gap) : '';
   const transactions = useLedger((s) => s.transactions);
@@ -99,11 +101,23 @@ export function AssetDetailScreen({
               {holding.quantity > 0n && holding.gain ? (
                 <Fact label={t('detail.gain')}>
                   <GainText
+                    fit
                     gain={holding.gain}
                     percent={holding.gainPercent}
                     variant="label"
                     unit={unit}
                     approximate={holding.approximate}
+                  />
+                </Fact>
+              ) : null}
+              {real ? (
+                <Fact label={t('real.line')}>
+                  <GainText
+                    fit
+                    gain={real.gain}
+                    percent={real.percent}
+                    variant="label"
+                    approximate
                   />
                 </Fact>
               ) : null}
@@ -113,6 +127,7 @@ export function AssetDetailScreen({
                     <Text variant="figureM">{money(holding.realised, holding.approximate)}</Text>
                   ) : (
                     <GainText
+                      fit
                       gain={holding.realised}
                       percent={null}
                       variant="label"

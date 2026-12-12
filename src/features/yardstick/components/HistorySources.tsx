@@ -5,6 +5,7 @@ import { formatStamp, useI18n } from '@/shared/i18n';
 import { space } from '@/shared/theme/tokens';
 import { formatDate } from '@/features/ledger/format';
 import { HISTORY_SOURCES } from '@/features/prices/sources/history';
+import { IndexSource } from '@/features/inflation/components/IndexSource';
 import { useYardstick } from '../store';
 import { formatMonth } from './ApproxSheet';
 
@@ -48,6 +49,7 @@ export function HistorySources({ now }: { now: number }) {
           </View>
         );
       })}
+      <IndexSource />
     </View>
   );
 }
