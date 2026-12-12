@@ -7,6 +7,7 @@ import { space } from '@/shared/theme/tokens';
 import { assetById } from '../assets';
 import { SOURCES } from '../sources';
 import { usePrices } from '../store';
+import { HistorySources } from '@/features/yardstick/components/HistorySources';
 
 type Props = { visible: boolean; onClose: () => void; now: number };
 
@@ -70,6 +71,12 @@ export function SourcesSheet({ visible, onClose, now }: Props) {
           </View>
         );
       })}
+      <View style={styles.source}>
+        <Text variant="label" color="inkDim" accessibilityRole="header">
+          {t('sources.historyTitle')}
+        </Text>
+        <HistorySources now={now} />
+      </View>
     </BottomSheet>
   );
 }

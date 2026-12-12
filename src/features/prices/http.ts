@@ -15,11 +15,12 @@ export class FetchError extends Error {
   }
 }
 
-export type FetchText = (url: string) => Promise<string>;
+export type FetchText = (url: string, timeoutMs?: number) => Promise<string>;
 
-export const fetchText: FetchText = async (url) => {
+/** `timeoutMs`: 8 s for prices; longer for the bulk history bodies (003 research R6). */
+export const fetchText: FetchText = async (url, timeoutMs = TIMEOUT_MS) => {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, {
       method: 'GET',
