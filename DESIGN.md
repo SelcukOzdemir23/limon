@@ -97,8 +97,8 @@ surfaces), restyled with these tokens so it never looks like an unstyled library
 - **Neutrals carry the UI:** `bg`, `surface`, `tint`, `ink`, `ink-dim`, `line`.
   - Primary buttons are filled with `ink` and labelled in `bg`.
   - `tint` is the ground for inputs, segmented controls and progress tracks.
-- **Gain and loss** color only the change line and its arrow glyph. Never a whole row,
-  never a background. Direction is always also shown by the glyph (▲ ▼ drawn in-project)
+- **Gain and loss** color only the change line and its arrow glyph, and `loss` also
+  labels the one destructive action (Delete). Never a whole row, never a background. Direction is always also shown by the glyph (▲ ▼ drawn in-project)
   and a sign, so color is never the only signal.
 - **Asset colors** are graphical, not text colors. They appear only on:
   - allocation bar segments
@@ -208,6 +208,8 @@ radius, no borders; the focused input gets a 2dp `ink` outline. One primary butt
 - Primary: `ink` fill, `bg` text, full radius, 52dp tall. At most one per screen.
 - Tonal: `tint` fill, `ink` text, full radius.
 - Quiet: text only, `ink`, 48dp hit area.
+- Destructive: `tint` fill, `loss` text, full radius. Only for Delete, so it is never
+  mistaken for Close.
 
 **Navigation bar.** Material 3 bottom navigation with three destinations: Overview,
 Goals, Settings. Selected item: `ink` glyph inside a `tint` pill indicator. Labels are

@@ -49,7 +49,10 @@ type YardstickState = {
   loadingHistory: boolean;
   load: () => Promise<void>;
   choose: (unit: YardstickId) => Promise<void>;
-  refreshHistory: () => Promise<void>;
+  /** In lira it does nothing unless `anyUnit`, as for a backdated price hint. */
+  refreshHistory: (anyUnit?: boolean) => Promise<void>;
+  /** Parses cached history and fetches what is due, whatever the unit (sheet price hint). */
+  ensureHistory: () => Promise<void>;
   record: (quotes: Iterable<Quote>) => Promise<void>;
 };
 
@@ -124,9 +127,9 @@ export const useYardstick = create<YardstickState>((set, get) => ({
   },
 
   /** Fetches each history source that is missing or old (research R6); never throws. */
-  async refreshHistory() {
+  async refreshHistory(anyUnit = false) {
     const state = get();
-    if (state.unit === 'TRY' || state.loadingHistory) return;
+    if ((state.unit === 'TRY' && !anyUnit) || state.loadingHistory) return;
     const now = Date.now();
     const due = HISTORY_SOURCES.filter((s) => {
       const row = state.rows.get(s.id);
@@ -167,6 +170,12 @@ export const useYardstick = create<YardstickState>((set, get) => ({
     } finally {
       set({ loadingHistory: false });
     }
+  },
+
+  async ensureHistory() {
+    const { parsed, rows, records } = get();
+    if (!parsed) set({ parsed: true, history: parseRows(rows, records) });
+    await get().refreshHistory(true);
   },
 
   /** Keeps one price per unit per day from the app's own fetches (FR-010, research R5). */
