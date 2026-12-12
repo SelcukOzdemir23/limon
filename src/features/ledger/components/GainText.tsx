@@ -4,7 +4,7 @@ import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
 import { space, type TypeToken } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
-import { direction, formatSignedMoney, formatSignedPercent } from '../format';
+import { direction, formatSignedMoney, formatSignedPercent, type MoneyUnit } from '../format';
 import type { Fraction } from '../fraction';
 import { gainSpoken } from './text';
 
@@ -16,19 +16,29 @@ export function GainText({
   gain,
   percent,
   variant = 'caption',
+  unit = 'TRY',
+  approximate = false,
 }: {
   gain: Fraction;
   percent: Fraction | null;
   variant?: TypeToken;
+  unit?: MoneyUnit;
+  /** "≈" before the amount, read as "approximately" (003 research R9). */
+  approximate?: boolean;
 }) {
   const { c } = useTheme();
   const i18n = useI18n();
   const dir = direction(gain);
   const color = dir === 'up' ? 'gain' : dir === 'down' ? 'loss' : 'inkDim';
-  const parts = [formatSignedMoney(gain, i18n.locale)];
+  const parts = [(approximate ? '≈ ' : '') + formatSignedMoney(gain, i18n.locale, unit)];
   if (percent) parts.push(formatSignedPercent(percent, i18n.locale));
+  const spoken = gainSpoken(i18n, gain, percent, unit);
   return (
-    <View style={styles.line} accessible accessibilityLabel={gainSpoken(i18n, gain, percent)}>
+    <View
+      style={styles.line}
+      accessible
+      accessibilityLabel={approximate ? `${i18n.t('yard.approx')} ${spoken}` : spoken}
+    >
       <Glyph name={dir} color={c[color]} size={variant === 'caption' ? 12 : 16} />
       <Text variant={variant} color={color} tabular>
         {parts.join(' · ')}

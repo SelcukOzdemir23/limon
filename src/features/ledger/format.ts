@@ -30,11 +30,25 @@ export function formatFraction(f: Fraction, decimals: number, locale: NumberLoca
 
 const MINOR4_PER_LIRA = frac(1n, 10_000n);
 
-/** Minor4 money as lira with kuruş: `3.333,33 ₺` (tr), `₺3,333.33` (en). */
-export function formatMoney(minor4: Fraction, locale: NumberLocale): string {
+/** A unit money is shown in: lira, or a yardstick (003 research R9). */
+export type MoneyUnit = 'TRY' | 'USD' | 'EUR' | 'GOLD_GRAM';
+
+const SYMBOL: Record<Exclude<MoneyUnit, 'GOLD_GRAM'>, string> = { TRY: '₺', USD: '$', EUR: '€' };
+
+/**
+ * Minor4 money (1/10,000 of the unit) with 2 decimals: `3.333,33 ₺`, `₺3,333.33`;
+ * `12,48 $`, `$12.48`; `12,48 gr`, `12.48 g`.
+ */
+export function formatMoney(
+  minor4: Fraction,
+  locale: NumberLocale,
+  unit: MoneyUnit = 'TRY',
+): string {
   const amount = formatFraction(mul(minor4, MINOR4_PER_LIRA), 2, locale);
-  if (locale === 'tr') return `${amount} ₺`;
-  return amount.startsWith('−') ? `−₺${amount.slice(1)}` : `₺${amount}`;
+  if (unit === 'GOLD_GRAM') return `${amount} ${locale === 'tr' ? 'gr' : 'g'}`;
+  const symbol = SYMBOL[unit];
+  if (locale === 'tr') return `${amount} ${symbol}`;
+  return amount.startsWith('−') ? `−${symbol}${amount.slice(1)}` : `${symbol}${amount}`;
 }
 
 /** A ratio as a percent with one decimal: `%3,8` (tr), `3.8%` (en). */
@@ -58,9 +72,19 @@ export function direction(gain: Fraction): Direction {
   return sign(gain) > 0 ? 'up' : 'down';
 }
 
+/** Direction of a ratio as its percent will be shown, after rounding to one decimal. */
+export function percentDirection(ratio: Fraction): Direction {
+  if (round(mul(ratio, frac(100n)), 1) === 0n) return 'flat';
+  return sign(ratio) > 0 ? 'up' : 'down';
+}
+
 /** A signed amount: `+1.234,56 ₺`, `−12,00 ₺`, or unsigned when it rounds to zero. */
-export function formatSignedMoney(gain: Fraction, locale: NumberLocale): string {
-  const text = formatMoney(gain, locale);
+export function formatSignedMoney(
+  gain: Fraction,
+  locale: NumberLocale,
+  unit: MoneyUnit = 'TRY',
+): string {
+  const text = formatMoney(gain, locale, unit);
   return direction(gain) === 'up' ? `+${text}` : text;
 }
 

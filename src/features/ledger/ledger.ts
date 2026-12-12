@@ -1,6 +1,6 @@
 import { assetById, type AssetId } from '@/features/prices/assets';
-import { ZERO, add, div, frac, mul, sub } from './fraction';
-import type { Change, FoldResult, Position, Transaction, Violation } from './types';
+import { ZERO, add, frac, mul, sub, type Fraction } from './fraction';
+import type { Change, FoldResult, Transaction, Violation } from './types';
 
 /** Ledger order: date ascending, then entry time ascending (data-model.md). */
 export function ledgerOrder(txs: readonly Transaction[]): Transaction[] {
@@ -10,36 +10,49 @@ export function ledgerOrder(txs: readonly Transaction[]): Transaction[] {
 }
 
 /**
- * Average cost fold (research R3, FR-008). A buy adds what was paid; a sale removes cost
- * in proportion to the quantity sold and books the rest of its proceeds as realised.
+ * Average cost fold (research R3, FR-008) over any money: `amountOf` gives what a
+ * transaction paid or received, in lira or in a yardstick (003 research R7). A buy adds
+ * it; a sale removes cost in proportion to the quantity sold and books the rest of its
+ * proceeds as realised.
  */
-export function fold(asset: AssetId, txs: readonly Transaction[]): FoldResult {
-  // Quantities are scaled integers; money is Minor4 per whole unit.
-  const scale = 10n ** BigInt(assetById(asset).quantityDecimals);
-  let position: Position = { quantity: 0n, cost: ZERO, realised: ZERO };
+export function foldIn(
+  asset: AssetId,
+  txs: readonly Transaction[],
+  amountOf: (tx: Transaction) => Fraction,
+): FoldResult {
+  let quantity = 0n;
+  let cost = ZERO;
+  // Realised = proceeds − cost removed, and cost removed = paid − cost left. Summing the
+  // two totals keeps the fractions small when amounts have many denominators (003 R7).
+  let paid = ZERO;
+  let proceeds = ZERO;
   for (const tx of ledgerOrder(txs.filter((t) => t.asset === asset))) {
-    const quantity = BigInt(tx.quantity);
-    const amount = frac(quantity * BigInt(tx.unitPrice), scale);
+    const q = BigInt(tx.quantity);
+    const amount = amountOf(tx);
     if (tx.side === 'buy') {
-      position = {
-        ...position,
-        quantity: position.quantity + quantity,
-        cost: add(position.cost, amount),
-      };
+      quantity += q;
+      cost = add(cost, amount);
+      paid = add(paid, amount);
       continue;
     }
-    if (quantity > position.quantity) {
-      return { violation: { date: tx.date, held: position.quantity, selling: quantity } };
-    }
-    const removed = mul(position.cost, div(frac(quantity), frac(position.quantity)));
-    position = {
-      quantity: position.quantity - quantity,
-      cost: sub(position.cost, removed),
-      realised: add(position.realised, sub(amount, removed)),
-    };
+    if (q > quantity) return { violation: { date: tx.date, held: quantity, selling: q } };
+    // What remains is cost × (held − sold) / held.
+    cost = mul(cost, frac(quantity - q, quantity));
+    quantity -= q;
+    proceeds = add(proceeds, amount);
   }
-  return { position };
+  return { position: { quantity, cost, realised: sub(proceeds, sub(paid, cost)) } };
 }
+
+/** What a transaction paid or received in lira, Minor4: quantity × unit price. */
+export function liraAmount(tx: Transaction): Fraction {
+  const scale = 10n ** BigInt(assetById(tx.asset).quantityDecimals);
+  return frac(BigInt(tx.quantity) * BigInt(tx.unitPrice), scale);
+}
+
+/** The lira fold of 002. */
+export const fold = (asset: AssetId, txs: readonly Transaction[]): FoldResult =>
+  foldIn(asset, txs, liraAmount);
 
 /**
  * The ledger after `change`, and the first violation it would cause in any asset it
