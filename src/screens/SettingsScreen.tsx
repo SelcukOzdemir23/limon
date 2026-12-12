@@ -11,6 +11,7 @@ import { space } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { assetById } from '@/features/prices/assets';
 import { SOURCES } from '@/features/prices/sources';
+import { BackupSection } from '@/features/backup/components/BackupSection';
 import { HistorySources } from '@/features/yardstick/components/HistorySources';
 import { useNow } from '@/shared/useNow';
 
@@ -44,6 +45,8 @@ export function SettingsScreen() {
           ]}
         />
       </View>
+
+      <BackupSection />
 
       <View style={styles.section}>
         <Text variant="label" color="inkDim" accessibilityRole="header">

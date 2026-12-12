@@ -11,10 +11,10 @@ Features are specified, planned and built one at a time with Spec Kit
 | 003 | Your yardstick: values, cost and gain in lira, dollars, euros or gram gold, at each purchase date's price; contrast line | Done |
 | 004 | Goals counted in their own unit: target in an asset's own unit, progress from what is held | Done |
 | — | Fix: a backdated transaction shows that date's approximate price under the price field, filled in with one tap; Delete stands out in `loss` | Done |
+| 005 | Export and import: all user data to a JSON file in a folder you pick, and back, replacing what is on the phone after a check and a confirmation | Done |
 | — | Onboarding: a short first-run introduction | Planned, v1 |
 | — | Swipe a goal (and maybe a transaction) to edit or delete, with accessible alternatives | Planned, v1 |
 | — | Interface pass: an easier transaction sheet, a bolder use of colour (DESIGN.md change, to be discussed with the owner), status bar over scrolled content | Planned, v1 |
-| — | JSON export and import | Planned |
 | — | Real returns against inflation (CPI) | Planned, lowest priority |
 | — | Settings: language choice (phone, Türkçe, English) | Done |
 | — | Settings: other preferences | Planned, v2 |

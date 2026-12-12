@@ -9,7 +9,8 @@ currency savings, with no account and no data collection. Free software under GP
 > Measure it all in Turkish lira, US dollars, euros or grams of gold: each purchase is
 > converted at the price of its own date, so a gain in lira that is a loss in gold says
 > so. Set goals in what you save ("20 quarters for a house", "5,000 EUR for a trip"),
-> counted from what you hold, never converted to lira. The rest is on the
+> counted from what you hold, never converted to lira. Export everything to a JSON file
+> you keep wherever you like, and import it on a new phone. The rest is on the
 > [roadmap](docs/ROADMAP.md).
 
 ## Privacy
@@ -18,7 +19,8 @@ None of your data leaves the phone. The internet is used only to download public
 prices; the app sends nothing about you. No accounts, no analytics, no ads. The only
 Android permission is `INTERNET`, and one file in the code may use the network
 ([`src/features/prices/http.ts`](src/features/prices/http.ts)); the linter rejects
-network access anywhere else.
+network access anywhere else. An export goes only to the folder you pick in Android's
+own file dialog; the file is plain JSON and not encrypted, so keep it carefully.
 
 ## Prices
 
