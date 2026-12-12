@@ -38,9 +38,12 @@ src/features/goals/  Hedefler: kendi biriminde, elde tutulan miktardan türetili
                      (progress, text, repository, store, components); saklanan tek şey hedefin kendisi
 src/features/backup/ Dışa/içe aktarma: format (JSON biçimi ve tüm denetimler, saf),
                      repository (tek işlemde yerine koyma), actions (sistem dosya penceresi)
+src/features/inflation/ Enflasyona göre getiri: cpi.json (uygulamayla gelen TÜFE, Eurostat
+                     HICP; scripts/update-cpi.py ile sürümden önce yenilenir), priceIndex, real
 src/features/onboarding/ İlk açılış tanıtımı: yalnızca veri yokken ve bir kez (store.decide)
 src/features/prices/sources/history/ Geçmiş fiyat kaynakları (Frankfurter, aylık altın)
-scripts/             build-icon.py: ikon ve açılış görseli token'lardan çizilir
+scripts/             build-icon.py: ikon ve açılış görseli token'lardan çizilir;
+                     update-cpi.py: enflasyon endeksini yeniler (uygulama ağdan istemez)
 specs/NNN-…/         Spec Kit belgeleri
 ```
 - Ağ erişimi yalnızca `src/features/prices/http.ts` içinde; ESLint başka her yerde

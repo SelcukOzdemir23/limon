@@ -23,12 +23,15 @@ export function PortfolioFigure({
   loadingHistory,
   onApproxPress,
   control,
+  below,
 }: {
   summary: UnitSummary;
   contrast: Contrast | null;
   loadingHistory: boolean;
   onApproxPress: () => void;
   control: ReactNode;
+  /** Under the change row: the real return in lira (009). */
+  below?: ReactNode;
 }) {
   const i18n = useI18n();
   const { t } = i18n;
@@ -106,6 +109,7 @@ export function PortfolioFigure({
         </View>
         {control}
       </View>
+      {below}
       {contrast ? <ContrastLine contrast={contrast} unit={unit} /> : null}
       {loadingHistory && notYet.length > 0 ? (
         <Text variant="caption" color="inkDim">

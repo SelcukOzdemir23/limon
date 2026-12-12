@@ -15,8 +15,8 @@ Features are specified, planned and built one at a time with Spec Kit
 | 006 | Onboarding: three steps on a first run with no data (what it does and the language, the yardstick, privacy and importing a backup) | Done |
 | 007 | Swipe to edit or delete: goals and an asset's transactions; left deletes with Undo (sale rule kept), right edits; screen-reader Delete action | Done |
 | — | Fix: scrolled content no longer runs under the status bar | Done |
-| — | Interface pass: an easier transaction sheet, a bolder use of colour (DESIGN.md change, to be discussed with the owner) | Planned, v1 |
-| — | Real returns against inflation (CPI) | Planned, lowest priority |
+| 008 | Interface pass: Pay haritası (a treemap of the savings), soft rounded fields, Nunito, a floating tab bar, a one-screen transaction sheet | Done |
+| 009 | Real returns against inflation: in lira, each purchase raised by Turkey's monthly CPI (Eurostat HICP, shipped with the app) to compare with today's value; index and period named | Done |
 | — | Settings: language choice (phone, Türkçe, English) | Done |
 | — | Settings: other preferences | Planned, v2 |
 | — | Monthly money management: salary, rent, groceries, shopping beside savings | Direction, after v1.0 |

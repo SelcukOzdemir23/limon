@@ -309,4 +309,22 @@ export const tr: Catalog = {
     'Hiçbir verin bu telefondan çıkmaz. İnternet yalnızca fiyatlar için: uygulama herkese açık fiyatları indirir, senin hakkında hiçbir şey göndermez. Hesap yok, analitik yok, reklam yok.',
   'settings.sourcesTitle': 'Fiyat kaynakları',
   'settings.about': '{name} {version} · GPL-3.0 lisanslı özgür yazılım',
+
+  'real.line': 'Enflasyona göre',
+  'real.a11y': 'Enflasyona göre yaklaşık {gain}. Nasıl hesaplandığını açar.',
+  'real.title': 'Enflasyona göre',
+  'real.intro':
+    'Her alım, ayından {last} ayına kadar fiyatlar ne kadar arttıysa o kadar büyütülür; böylece bugünün lirasıyla sayılır. Bugünkü değer bununla karşılaştırılır.',
+  'real.gain': 'Gerçek kâr veya zarar',
+  'real.cost': '{last} lirasıyla maliyet',
+  'real.value': 'Bugünkü değeri',
+  'real.period': 'Dönem: {from} – {to}',
+  'real.indexName': 'Türkiye tüketici fiyatları endeksi (HICP, genel), Eurostat, TÜİK verisi',
+  'real.dataEnds':
+    'Endeks uygulamayla gelir ve {last} ayına kadar uzanır. Sonraki fiyat artışları henüz sayılmaz.',
+  'real.approx': '≈ Yaklaşık: endeks aylık ortalamadır; alımın ay içindeki günü hesaba katılmaz.',
+  'real.beyond': '{last} sonrasındaki alımlar ödediğin tutarla sayılır.',
+  'real.close': 'Kapat',
+  'real.sourceUse':
+    'Lira kazancını fiyat artışıyla karşılaştırmak için kullanılır. Uygulamayla gelir, bir şey indirilmez.',
 };

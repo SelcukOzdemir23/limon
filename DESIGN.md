@@ -184,6 +184,9 @@ lira sign.
 - the total in `figure-xl`, the decimals and unit set smaller in `ink-dim`
 - one row: the change (`figure-m`, glyph, signed amount, percent, "bugün") on the left,
   the yardstick switch on the right
+- in lira only, the real return line: "Enflasyona göre" in `caption` `ink-dim`, then the
+  change against inflation with glyph, "≈" and gain or loss colour; the whole line is a
+  48dp button that opens how it was worked out (index, period, source)
 - the yardstick contrast line, only when true, in `caption`
 The source stamp moves to the foot of the map.
 
@@ -277,6 +280,7 @@ Calm, plain, exact. The app reports; it never cheers, warns dramatically or advi
 |---|---|---|
 | Overview label | Birikimin, gram altın cinsinden | Your savings, in grams of gold |
 | Contrast line | TL'de %41 arttı, gram altında %3 azaldı. | Up 41% in lira, down 3% in gold. |
+| Real return | Enflasyona göre ≈ −%4,3 | Against inflation ≈ −4.3% |
 | Small holdings | Diğer | Other |
 | Goal reached | Hedefe ulaştın. | Goal reached. |
 | Offline | Çevrimdışısın. Fiyatlar 3 saat önceki. | You're offline. Prices are from 3 hours ago. |
