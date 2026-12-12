@@ -1,33 +1,36 @@
-import { Directory, File } from 'expo-file-system';
+import type { Directory } from 'expo-file-system';
 import { toIsoDate } from '@/features/ledger/format';
 import { useLedger } from '@/features/ledger/store';
 import { useGoals } from '@/features/goals/store';
 import { useYardstick } from '@/features/yardstick/store';
 import { useLanguage } from '@/shared/i18n/language';
 import { fileName, parse, serialize, type Backup, type ImportError } from './format';
+import { PickerCancelled, PickerUnavailable, pickFile, pickFolder } from './picker';
 import { readBackup, replaceAll } from './repository';
-
-/** The system picker rejects with a coded error when the user backs out (research R2). */
-const isCancel = (e: unknown): boolean => {
-  const { code, message } = (e ?? {}) as { code?: unknown; message?: unknown };
-  return (
-    (typeof code === 'string' && code.includes('CANCEL')) ||
-    (typeof message === 'string' && message.toLowerCase().includes('cancel'))
-  );
-};
 
 export type ExportOutcome =
   | { kind: 'cancelled' }
+  | { kind: 'unavailable' }
   | { kind: 'written'; file: string; transactions: number; goals: number }
   | { kind: 'failed' };
+
+/** Cancel and the lost-dialog case get their own outcome; anything else is `other`. */
+function dialogOutcome<T>(
+  e: unknown,
+  other: T,
+): { kind: 'cancelled' } | { kind: 'unavailable' } | T {
+  if (e instanceof PickerCancelled) return { kind: 'cancelled' };
+  if (e instanceof PickerUnavailable) return { kind: 'unavailable' };
+  return other;
+}
 
 /** Asks for a folder and writes the file there (spec US1); never throws. */
 export async function exportData(): Promise<ExportOutcome> {
   let folder: Directory;
   try {
-    folder = await Directory.pickDirectoryAsync();
+    folder = await pickFolder();
   } catch (e) {
-    return isCancel(e) ? { kind: 'cancelled' } : { kind: 'failed' };
+    return dialogOutcome(e, { kind: 'failed' as const });
   }
   try {
     const now = new Date();
@@ -49,6 +52,7 @@ export async function exportData(): Promise<ExportOutcome> {
 
 export type PickOutcome =
   | { kind: 'cancelled' }
+  | { kind: 'unavailable' }
   | { kind: 'unreadable' }
   | { kind: 'refused'; error: ImportError }
   | { kind: 'ready'; backup: Backup };
@@ -58,13 +62,10 @@ export async function pickImport(): Promise<PickOutcome> {
   let text: string;
   try {
     // Some file apps label JSON as plain text or as a generic download.
-    const picked = await File.pickFileAsync({
-      mimeTypes: ['application/json', 'text/plain', 'application/octet-stream'],
-    });
-    if (picked.canceled) return { kind: 'cancelled' };
-    text = await picked.result.text();
+    const file = await pickFile(['application/json', 'text/plain', 'application/octet-stream']);
+    text = await file.text();
   } catch (e) {
-    return isCancel(e) ? { kind: 'cancelled' } : { kind: 'unreadable' };
+    return dialogOutcome(e, { kind: 'unreadable' as const });
   }
   const parsed = parse(text);
   return parsed.ok

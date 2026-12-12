@@ -248,6 +248,8 @@ export const en = {
   'backup.import': 'Import data',
   'backup.exported': '{counts} written to {file}.',
   'backup.exportFailed': 'The file could not be written. Your data is unchanged.',
+  'backup.dialogUnavailable':
+    'The file dialog could not open. It works again once you close and reopen the app; your data is unchanged.',
   'backup.readFailed': 'The file could not be opened. Nothing changed.',
   'backup.confirmTitle': 'Replace your data?',
   'backup.confirmFile': 'This file is from {date} and holds {counts}.',

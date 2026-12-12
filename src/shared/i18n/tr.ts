@@ -249,6 +249,8 @@ export const tr: Catalog = {
   'backup.import': 'İçe aktar',
   'backup.exported': '{counts} {file} dosyasına yazıldı.',
   'backup.exportFailed': 'Dosya yazılamadı. Verilerin olduğu gibi duruyor.',
+  'backup.dialogUnavailable':
+    'Dosya penceresi açılamadı. Uygulamayı kapatıp yeniden açınca çalışır; verilerin olduğu gibi duruyor.',
   'backup.readFailed': 'Dosya açılamadı. Hiçbir şey değişmedi.',
   'backup.confirmTitle': 'Veriler değiştirilsin mi?',
   'backup.confirmFile': 'Bu dosya {date} tarihli ve içinde {counts} var.',

@@ -49,6 +49,8 @@ export function BackupSection() {
         });
       } else if (outcome.kind === 'failed') {
         setMessage({ text: (l) => l.t('backup.exportFailed'), problem: true });
+      } else if (outcome.kind === 'unavailable') {
+        setMessage({ text: (l) => l.t('backup.dialogUnavailable'), problem: true });
       }
     });
 
@@ -56,7 +58,9 @@ export function BackupSection() {
     run(async () => {
       const outcome = await pickImport();
       if (outcome.kind === 'ready') setPending(outcome.backup);
-      else if (outcome.kind === 'unreadable') {
+      else if (outcome.kind === 'unavailable') {
+        setMessage({ text: (l) => l.t('backup.dialogUnavailable'), problem: true });
+      } else if (outcome.kind === 'unreadable') {
         setMessage({ text: (l) => l.t('backup.readFailed'), problem: true });
       } else if (outcome.kind === 'refused') {
         setMessage({ text: (l) => errorText(outcome.error, l), problem: true });

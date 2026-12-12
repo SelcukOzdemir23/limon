@@ -61,6 +61,8 @@ export function Onboarding() {
       } else if (outcome.kind === 'refused') {
         const { error } = outcome;
         setProblem(() => (l: I18n) => errorText(error, l));
+      } else if (outcome.kind === 'unavailable') {
+        setProblem(() => (l: I18n) => l.t('backup.dialogUnavailable'));
       } else if (outcome.kind === 'unreadable') {
         setProblem(() => (l: I18n) => l.t('backup.readFailed'));
       }
