@@ -3,6 +3,7 @@ import { AccessibilityInfo, BackHandler, ScrollView, StyleSheet, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/shared/components/Button';
 import { SegmentedControl } from '@/shared/components/SegmentedControl';
+import { StatusBarScrim } from '@/shared/components/StatusBarScrim';
 import { Text } from '@/shared/components/Text';
 import { useI18n, type I18n } from '@/shared/i18n';
 import { useLanguage } from '@/shared/i18n/language';
@@ -134,6 +135,7 @@ export function Onboarding() {
           </>
         ) : null}
       </ScrollView>
+      <StatusBarScrim />
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + space[5] }]}>
         <Button
