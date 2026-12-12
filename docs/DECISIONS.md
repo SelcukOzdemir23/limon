@@ -84,7 +84,8 @@ The yardstick needs each purchase's date price. Asking a source for one date at 
 would tell it the user's purchase dates, so history comes in two fixed requests that are
 the same for every user: the whole ECB series since 2005 (Frankfurter, 230 KB) and the
 whole monthly gold file (36 KB). They are kept raw in SQLite and refreshed at most every
-12 or 24 hours, only when a unit other than lira is chosen. From install on, the app also
+12 or 24 hours, only when a unit other than lira is chosen or a backdated transaction
+is being entered (its price hint uses the same history; the requests stay the same). From install on, the app also
 keeps one price a day of the dollar, euro and gram gold from its own fetches, which
 replaces the monthly gold approximation for those days (003 research R1–R6). Constitution
 1.1.2 allows such derived values when labelled approximate with their inputs named.
