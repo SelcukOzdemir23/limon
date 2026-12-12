@@ -8,6 +8,7 @@ import { Text } from '@/shared/components/Text';
 import { useI18n, type I18n } from '@/shared/i18n';
 import { radius, space, touchTarget } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
+import { useKeyboardVisible } from '@/shared/useKeyboardVisible';
 import { assetById, type AssetId } from '@/features/prices/assets';
 import { AssetChips } from '@/features/prices/components/AssetChips';
 import { sourceById } from '@/features/prices/sources';
@@ -53,6 +54,7 @@ export function TransactionSheet({
   const i18n = useI18n();
   const { t, locale } = i18n;
   const { c } = useTheme();
+  const keyboard = useKeyboardVisible();
   const quotes = usePrices((s) => s.quotes);
   const transactions = useLedger((s) => s.transactions);
   const editing = mode?.kind === 'edit' ? mode.tx : null;
@@ -201,7 +203,38 @@ export function TransactionSheet({
     }
   }
 
-  const footer = (
+  const totalText = (
+    <Text variant="figureM" numberOfLines={1} adjustsFontSizeToFit style={styles.shrink}>
+      {total ?? '—'}
+    </Text>
+  );
+  const saveButton = (
+    <Button
+      label={t('sheet.save')}
+      onPress={() => void save()}
+      disabled={busy}
+      style={styles.primary}
+    />
+  );
+  // With the keyboard up, one row: the total and Kaydet, so the fields keep their room.
+  const footer = keyboard ? (
+    <View style={styles.footer}>
+      {refusalLine ? (
+        <Text color="loss" accessibilityLiveRegion="assertive">
+          {refusalLine}
+        </Text>
+      ) : null}
+      <View style={styles.actions}>
+        <View style={styles.compactTotal} accessibilityLiveRegion="polite">
+          <Text variant="caption" color="inkDim">
+            {t('sheet.totalLabel')}
+          </Text>
+          {totalText}
+        </View>
+        {saveButton}
+      </View>
+    </View>
+  ) : (
     <View style={styles.footer}>
       {refusalLine ? (
         <Text color="loss" accessibilityLiveRegion="assertive">
@@ -212,9 +245,7 @@ export function TransactionSheet({
         <Text variant="label" color="inkDim">
           {t('sheet.totalLabel')}
         </Text>
-        <Text variant="figureM" numberOfLines={1} adjustsFontSizeToFit style={styles.shrink}>
-          {total ?? '—'}
-        </Text>
+        {totalText}
       </View>
       <View style={styles.actions}>
         {editing ? (
@@ -228,12 +259,7 @@ export function TransactionSheet({
         ) : (
           <Button label={t('sheet.close')} variant="tonal" onPress={onClose} style={styles.grow} />
         )}
-        <Button
-          label={t('sheet.save')}
-          onPress={() => void save()}
-          disabled={busy}
-          style={styles.primary}
-        />
+        {saveButton}
       </View>
     </View>
   );
@@ -360,7 +386,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: space[3],
   },
-  actions: { flexDirection: 'row', gap: space[3] },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  compactTotal: { flex: 1 },
   grow: { flex: 1 },
   primary: { flex: 2 },
   shrink: { flexShrink: 1 },
