@@ -37,7 +37,7 @@
 ## Phase 5: Polish
 
 - [X] T017 Gates: npm ci, tsc, lint, jest, prettier
-- [ ] T018 Release APK on the emulator: quickstart 1–12, results in checklists/device-validation.md
+- [X] T018 Release APK on the emulator: quickstart 1–12, results in checklists/device-validation.md
 - [ ] T019 arm64 release APK to the owner's phone; push; PR
 
 ## Dependencies
