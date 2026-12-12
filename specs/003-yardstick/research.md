@@ -34,8 +34,10 @@ EVDS (needs an API key, i.e. an account); fetching whole months of TCMB bulletin
 as in 001 research R2.
 
 **Approximation (spec FR-009):** gram gold in lira for month M =
-`price(M) × avgUSDTRY(M) ÷ 31.1035`, where `avgUSDTRY(M)` is the mean of R1's daily
-dollar rates on the ECB days of M. A month counts only when both inputs exist. The
+`price(M) × usdTry(M) ÷ 31.1035`, where `usdTry(M)` is the cross of the month's mean
+euro rates from R1: mean(EUR→TRY) ÷ mean(EUR→USD) over the ECB days of M. (The mean of
+the daily crosses differs by far less than a kuruş per gram and makes every later sum
+hundreds of times larger; see R7.) A month counts only when both inputs exist. The
 explanation sheet names the month, "World Bank monthly gold price (datasets/gold-prices)"
 and "ECB reference rate (Frankfurter)".
 
@@ -45,7 +47,7 @@ and "ECB reference rate (Frankfurter)".
 basis }` or `{ missing: 'notYet' | 'beforeData' }`, rate in lira per unit as a fraction:
 
 1. **Published** (dollar, euro): the R1 day equal to `date`, or the nearest earlier one,
-   only when `date` is before the Istanbul date on which the history was fetched. A date
+   only when `date` is before the local date on which the history was fetched. A date
    on or after that day may still get its own rate, so it is not final.
 2. **Record**: the app's own daily record for exactly `date` (R5).
 3. **Approximate** (gram gold): R2's month of `date`.
@@ -71,7 +73,8 @@ minus what the money paid would have bought then. Other holdings: lira value at 
 ## R5. The app's own daily record
 
 **Decision:** after every successful price refresh, upsert one row per yardstick asset
-(`USD`, `EUR`, `GOLD_GRAM`) for the Istanbul calendar date: midpoint and source. The
+(`USD`, `EUR`, `GOLD_GRAM`) for the local calendar date of the fetch (the same calendar
+transactions are dated in): `bid + ask` and source. The
 last refresh of the day wins. Recorded whatever the chosen yardstick, from the first
 start of this version (spec FR-010).
 
@@ -86,10 +89,12 @@ on. A few rows a day (about 1,100 a year) is negligible.
   the yardstick choice.
 - The raw body is kept and parsed when needed, only when a unit other than lira is
   chosen. Parsing reads numbers from text with the 001 decimal parser (no floats).
-- History is fetched when a unit other than lira is chosen and the cache is missing,
+- Each history source is fetched when a unit other than lira is chosen and its cache is
+  missing,
   or older than 12 hours (dollar and euro) or 24 hours (gold), on the same occasions as
   the price auto-refresh, and on pull-to-refresh. It runs after the price refresh and
-  never blocks today's values (spec FR-013).
+  never blocks today's values (spec FR-013). Fetch errors are kept in memory and shown
+  in the sources list; the cache row's fetch time is the last success.
 - A new body replaces the old one only if it parses, starts no later than 2005-01-03 and
   ends no more than 10 days before now (dollar and euro) or 70 days (gold). Otherwise the
   old one is kept and the source's status records the error (001 source status).
@@ -111,6 +116,19 @@ first missing reason, if any. Quantities and the sale rule are unchanged; valida
 
 All yardstick numbers are exact fractions; rounding happens only at display, at 2
 decimals (spec FR-015).
+
+**Keeping exact fractions small.** Hundreds of amounts with different rate denominators
+make reduced sums expensive (Euclid on thousand-digit numbers: 140 ms for 500 dollar
+buys in V8, several times that in Hermes). So:
+- fractions are reduced only while both parts are under 2^128; larger ones stay exact
+  but unreduced, and equality compares cross products;
+- add and subtract use the smaller denominator when one divides the other;
+- after a sale the remaining cost is `cost × (held − sold) ÷ held`, one product;
+- realised gain is `proceeds − (paid − remaining cost)`, the same value as summing each
+  sale's gain, without one denominator per sale.
+
+Measured over 500 mixed transactions (V8): lira 2 ms, dollars 3 ms, gold 11 ms;
+denominators stay under 10,000 bits.
 
 **Totals:** the yardstick total value covers holdings with a current price, as in 002.
 The total cost and gain cover holdings whose cost is available; holdings without it are

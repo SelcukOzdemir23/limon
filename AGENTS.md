@@ -32,6 +32,9 @@ src/features/prices/ Fiyat katmanı: sources/ (her kaynak bir adaptör), http.ts
                      çıkan TEK dosya), refresh (yedekleme), cache, store, components
 src/features/ledger/ İşlemler ve varlıklar: fraction (BigInt tam kesir), ledger (ortalama
                      maliyet, satış kuralı), holdings, input, format, repository, store
+src/features/yardstick/ Ölçü birimi (₺ $ € gr): units, rates (tarih fiyatı kuralı),
+                     convert (birimde değer/maliyet/kazanç), contrast, store, components
+src/features/prices/sources/history/ Geçmiş fiyat kaynakları (Frankfurter, aylık altın)
 scripts/             build-icon.py: ikon ve açılış görseli token'lardan çizilir
 specs/NNN-…/         Spec Kit belgeleri
 ```
@@ -41,6 +44,8 @@ specs/NNN-…/         Spec Kit belgeleri
 - Uygulama adı tek kaynakta: `src/shared/product.json`. Ad tasarıma yansımaz.
 - Para float değil, Minor4 tam sayı (1/10.000 ₺); kaynak metninden doğrudan ayrıştırılır.
   Hesaplar BigInt kesirle tamdır, yuvarlama yalnızca gösterimde (`ledger/format.ts`).
+- Geçmiş fiyat istekleri sabit URL'dir, herkes için aynıdır; kullanıcının tarihini veya
+  varlığını asla içermez (003 FR-012). Yaklaşık değerler "≈" ile işaretlenir.
 - Varlıklar saklanmaz, her seferinde işlemlerden türetilir; satış, o tarihteki miktarı
   aşamaz (`ledger.ts` `applyChange`, her ekleme/düzenleme/silmeden önce).
 - F-Droid'de yayınlanacak: Google bağımlılığı yok (Play Services, Firebase, Play Core,

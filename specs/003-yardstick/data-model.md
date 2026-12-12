@@ -28,18 +28,19 @@ One row per history source (research R1, R2); the raw body is parsed when needed
 |---|---|---|---|
 | source | `source_id` | `'frankfurter' \| 'goldMonthly'` | primary key |
 | body | `body` | text | the last accepted response, unchanged |
-| fetchedAt | `fetched_at` | integer, ms | when it was fetched; its Istanbul date bounds "published" (R3) |
+| fetchedAt | `fetched_at` | integer, ms | when it was fetched; its local date bounds "published" (R3) |
 | first | `first_period` | text | first day `YYYY-MM-DD` or month `YYYY-MM` in the body |
 | last | `last_period` | text | last day or month in the body |
 
 Accepted only when it parses, `first` is no later than 2005-01-03 (or 2005-01), and
-`last` is recent (research R6). Its fetch outcome is kept in 001's `source_status`.
+`last` is recent (research R6). The last fetch error is kept in memory for the sources
+list; `fetched_at` is the last success.
 
 ## Daily record (stored, table `daily_records`)
 
 | Field | Column | Type | Rule |
 |---|---|---|---|
-| date | `date` | text `YYYY-MM-DD` | Istanbul calendar date of the refresh |
+| date | `date` | text `YYYY-MM-DD` | local calendar date of the refresh |
 | asset | `asset_id` | `'USD' \| 'EUR' \| 'GOLD_GRAM'` | |
 | bidPlusAsk | `bid_plus_ask` | integer, Minor4 | `bid + ask` of the quote; the midpoint is exactly half of it |
 | source | `source_id` | SourceId | the quote's source |

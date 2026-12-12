@@ -36,7 +36,7 @@ todayRate(quote: Quote): Fraction             // (bid + ask) / 2
 | 8 | USD on `fetchedOn`, no record | missing `notYet` |
 | 9 | EUR on 2004-06-01 | missing `beforeData` |
 | 10 | gram gold, record on that date | `record` |
-| 11 | gram gold, no record, month in data | `approximate`, `usdPerOunce × avg(eurTry/eurUsd over month) ÷ 31.1035` |
+| 11 | gram gold, no record, month in data | `approximate`, `usdPerOunce × (mean eurTry ÷ mean eurUsd over the month) ÷ 31.1035` |
 | 12 | gram gold, month not in data | missing `notYet` |
 
 ## Yardstick fold and holding (`yardstick/convert.ts`)
