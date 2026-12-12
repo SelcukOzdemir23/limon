@@ -70,7 +70,7 @@ refine it on the same screen.
 - [X] T016 Accessibility pass: blocks read as one sentence, sheet fields labelled, largest font, dark theme, TR/EN plurals (FR-011)
 - [X] T017 [P] Update `AGENTS.md` structure (`src/features/goals`), README, `docs/ROADMAP.md` (004 Done)
 - [X] T018 Run all merge gates and the quickstart walkthrough on the emulator (release APK for rows 11 and 13); record results in `specs/004-goals/checklists/device-validation.md`
-- [ ] T019 Build the release APK for `arm64-v8a` and send it to the owner's phone with KDE Connect for testing
+- [X] T019 Build the release APK for `arm64-v8a` and send it to the owner's phone with KDE Connect for testing
 
 ---
 
