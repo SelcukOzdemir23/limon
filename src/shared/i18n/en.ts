@@ -223,6 +223,24 @@ export const en = {
   'month.11': 'November',
   'month.12': 'December',
 
+  'intro.step': 'Step {n} of {total}',
+  'intro.next': 'Next',
+  'intro.start': 'Start',
+  'intro.skip': 'Skip',
+  'intro.languageTitle': 'Language',
+  'intro.1.title': 'Your savings, in your own measure',
+  'intro.1.body':
+    'Record the currency and gold you buy and see what it is worth today at live prices. Purchases from years ago go in at the price you paid.',
+  'intro.2.title': 'Choose your yardstick',
+  'intro.2.body':
+    'See your savings in lira, dollars, euros or grams of gold. Each purchase is converted at the price of its own date, so a gain in lira that is a loss in gold says so.',
+  'intro.2.later': 'You can change this later on Overview, and the language in Settings.',
+  'intro.3.title': 'Your data stays on this phone',
+  'intro.3.body':
+    'No account, no ads, no analytics. The internet is only used to download public prices; nothing about you is sent.',
+  'intro.3.import': 'If you exported a file on another phone, you can load it now.',
+  'intro.3.importButton': 'Import a backup',
+
   'backup.title': 'Your data',
   'backup.body':
     'You can write your transactions, goals and settings to one file and load them back later. The file is saved only where you choose; the app never sends it anywhere. It is not encrypted, so keep it carefully.',
@@ -230,6 +248,8 @@ export const en = {
   'backup.import': 'Import data',
   'backup.exported': '{counts} written to {file}.',
   'backup.exportFailed': 'The file could not be written. Your data is unchanged.',
+  'backup.dialogUnavailable':
+    'The file dialog could not open. It works again once you close and reopen the app; your data is unchanged.',
   'backup.readFailed': 'The file could not be opened. Nothing changed.',
   'backup.confirmTitle': 'Replace your data?',
   'backup.confirmFile': 'This file is from {date} and holds {counts}.',

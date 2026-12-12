@@ -106,3 +106,14 @@ checks the whole file, the sale rule included, then replaces all user data in on
 transaction after a confirmation; it never merges, because rows have no identity
 outside the phone. Cached prices and history are left out and fetched again.
 `expo-file-system` was already in the APK through `expo` (005 research R1).
+
+## D12. File dialogs after Android rebuilds the screen (2026-12-12)
+
+When the font or display size changes while the app runs, Android rebuilds the activity
+and expo-modules-core 56.0.27 does not register its file dialogs again: every dialog
+call fails with "unregistered ActivityResultLauncher" until the app restarts, and
+`File.pickFileAsync` reports that as a cancel. Handling those changes in the activity
+instead left React Native layouts measured at the old size, so that was rejected. The
+app now calls the dialogs through a thin wrapper (`backup/picker.ts`) that tells cancel,
+this case and other failures apart, and says plainly that reopening the app fixes it.
+Revisit when Expo fixes the registration.

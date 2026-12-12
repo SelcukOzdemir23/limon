@@ -224,6 +224,24 @@ export const tr: Catalog = {
   'month.11': 'Kasım',
   'month.12': 'Aralık',
 
+  'intro.step': 'Adım {n} / {total}',
+  'intro.next': 'Devam',
+  'intro.start': 'Başla',
+  'intro.skip': 'Geç',
+  'intro.languageTitle': 'Dil',
+  'intro.1.title': 'Birikimin, kendi ölçünde',
+  'intro.1.body':
+    'Aldığın dövizi ve altını kaydet; bugünkü değerini canlı fiyatlarla görürsün. Yıllar önceki alımlarını da ödediğin fiyatla ekleyebilirsin.',
+  'intro.2.title': 'Ölçü birimini seç',
+  'intro.2.body':
+    'Birikimini Türk lirası, dolar, euro ya da gram altın olarak görebilirsin. Her alım kendi tarihindeki fiyatla çevrilir; TL’de kazanç gibi görünen bir şey altında kayıpsa bunu açıkça görürsün.',
+  'intro.2.later': 'Bunu sonra Genel bakış’ta, dili de Ayarlar’da değiştirebilirsin.',
+  'intro.3.title': 'Verilerin bu telefonda kalır',
+  'intro.3.body':
+    'Hesap yok, reklam yok, analitik yok. İnternet yalnızca herkese açık fiyatları indirmek için kullanılır; senin hakkında hiçbir şey gönderilmez.',
+  'intro.3.import': 'Başka bir telefondan dışa aktardığın bir dosya varsa şimdi yükleyebilirsin.',
+  'intro.3.importButton': 'Yedeği içe aktar',
+
   'backup.title': 'Verilerin',
   'backup.body':
     'İşlemlerini, hedeflerini ve ayarlarını tek bir dosyaya yazıp sonra geri yükleyebilirsin. Dosya yalnızca senin seçtiğin yere kaydedilir, uygulama onu hiçbir yere göndermez. Dosya şifreli değildir; onu dikkatli sakla.',
@@ -231,6 +249,8 @@ export const tr: Catalog = {
   'backup.import': 'İçe aktar',
   'backup.exported': '{counts} {file} dosyasına yazıldı.',
   'backup.exportFailed': 'Dosya yazılamadı. Verilerin olduğu gibi duruyor.',
+  'backup.dialogUnavailable':
+    'Dosya penceresi açılamadı. Uygulamayı kapatıp yeniden açınca çalışır; verilerin olduğu gibi duruyor.',
   'backup.readFailed': 'Dosya açılamadı. Hiçbir şey değişmedi.',
   'backup.confirmTitle': 'Veriler değiştirilsin mi?',
   'backup.confirmFile': 'Bu dosya {date} tarihli ve içinde {counts} var.',
