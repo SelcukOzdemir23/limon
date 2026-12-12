@@ -17,10 +17,13 @@ export function GoalBlock({
   goal,
   progress,
   onPress,
+  onDelete,
 }: {
   goal: Goal;
   progress: GoalProgress;
   onPress: () => void;
+  /** The screen-reader alternative to swiping left (007 FR-005). */
+  onDelete?: () => void;
 }) {
   const i18n = useI18n();
   const { c } = useTheme();
@@ -34,6 +37,15 @@ export function GoalBlock({
       accessibilityRole="button"
       accessibilityLabel={month ? `${spoken} ${month}.` : spoken}
       accessibilityHint={i18n.t('goal.editHint')}
+      accessibilityActions={
+        onDelete
+          ? [{ name: 'activate' }, { name: 'delete', label: i18n.t('swipe.delete') }]
+          : undefined
+      }
+      onAccessibilityAction={(e) => {
+        if (e.nativeEvent.actionName === 'delete') onDelete?.();
+        else if (e.nativeEvent.actionName === 'activate') onPress();
+      }}
       style={[styles.block, { backgroundColor: c.surface }]}
     >
       <Text variant="title" numberOfLines={2}>

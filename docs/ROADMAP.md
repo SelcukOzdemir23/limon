@@ -13,7 +13,7 @@ Features are specified, planned and built one at a time with Spec Kit
 | — | Fix: a backdated transaction shows that date's approximate price under the price field, filled in with one tap; Delete stands out in `loss` | Done |
 | 005 | Export and import: all user data to a JSON file in a folder you pick, and back, replacing what is on the phone after a check and a confirmation | Done |
 | 006 | Onboarding: three steps on a first run with no data (what it does and the language, the yardstick, privacy and importing a backup) | Done |
-| — | Swipe a goal (and maybe a transaction) to edit or delete, with accessible alternatives | Planned, v1 |
+| 007 | Swipe to edit or delete: goals and an asset's transactions; left deletes with Undo (sale rule kept), right edits; screen-reader Delete action | Done |
 | — | Interface pass: an easier transaction sheet, a bolder use of colour (DESIGN.md change, to be discussed with the owner), status bar over scrolled content | Planned, v1 |
 | — | Real returns against inflation (CPI) | Planned, lowest priority |
 | — | Settings: language choice (phone, Türkçe, English) | Done |

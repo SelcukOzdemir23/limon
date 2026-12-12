@@ -17,10 +17,13 @@ export function TransactionRow({
   tx,
   showAsset,
   onPress,
+  onDelete,
 }: {
   tx: Transaction;
   showAsset?: boolean;
   onPress: () => void;
+  /** The screen-reader alternative to swiping left (007 FR-005). */
+  onDelete?: () => void;
 }) {
   const { c } = useTheme();
   const large = useLargeText();
@@ -58,6 +61,13 @@ export function TransactionRow({
         (unitSpoken ? ` ${unitSpoken}.` : '') +
         (tx.note ? ` ${tx.note}` : '')
       }
+      accessibilityActions={
+        onDelete ? [{ name: 'activate' }, { name: 'delete', label: t('swipe.delete') }] : undefined
+      }
+      onAccessibilityAction={(e) => {
+        if (e.nativeEvent.actionName === 'delete') onDelete?.();
+        else if (e.nativeEvent.actionName === 'activate') onPress();
+      }}
       android_ripple={{ color: c.line }}
       style={[styles.row, large && styles.stacked, { borderBottomColor: c.line }]}
     >

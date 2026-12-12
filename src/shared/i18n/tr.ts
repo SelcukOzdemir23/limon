@@ -224,6 +224,9 @@ export const tr: Catalog = {
   'month.11': 'Kasım',
   'month.12': 'Aralık',
 
+  'swipe.edit': 'Düzenle',
+  'swipe.delete': 'Sil',
+
   'intro.step': 'Adım {n} / {total}',
   'intro.next': 'Devam',
   'intro.start': 'Başla',

@@ -2,6 +2,7 @@ import { assetById, type AssetId } from '@/features/prices/assets';
 import type { I18n, MessageKey } from '@/shared/i18n';
 import {
   direction,
+  formatDate,
   formatQuantity,
   formatSignedMoney,
   formatSignedPercent,
@@ -37,4 +38,17 @@ export function gainSpoken(
 export function monthText({ t }: I18n, month: string): string {
   const [y, m] = month.split('-');
   return `${t(`month.${Number(m)}` as MessageKey)} ${y}`;
+}
+
+/** Why a change was refused by the sale rule (002 FR-006), for a delete or an edit. */
+export function refusalText(
+  i18n: I18n,
+  refusal: { asset: AssetId; date: string; held: bigint; selling: bigint },
+  key: 'refusal.sell' | 'refusal.change' = 'refusal.change',
+): string {
+  return i18n.t(key, {
+    date: formatDate(refusal.date, i18n.locale),
+    held: quantityText(i18n, refusal.asset, refusal.held),
+    selling: quantityText(i18n, refusal.asset, refusal.selling),
+  });
 }

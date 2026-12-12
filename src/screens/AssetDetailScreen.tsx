@@ -15,7 +15,8 @@ import { GainText } from '@/features/ledger/components/GainText';
 import { TransactionRow } from '@/features/ledger/components/TransactionRow';
 import { TransactionSheet, type SheetMode } from '@/features/ledger/components/TransactionSheet';
 import { UndoSnackbar } from '@/shared/components/UndoSnackbar';
-import { quantityText } from '@/features/ledger/components/text';
+import { quantityText, refusalText } from '@/features/ledger/components/text';
+import { SwipeRow } from '@/shared/components/SwipeRow';
 import { useLedger } from '@/features/ledger/store';
 import { ApproxSheet } from '@/features/yardstick/components/ApproxSheet';
 import { gapText, unitMoney } from '@/features/yardstick/components/money';
@@ -44,6 +45,8 @@ export function AssetDetailScreen({
   const asset = route.params.asset;
   const [sheet, setSheet] = useState<SheetMode | null>(null);
   const [approxOpen, setApproxOpen] = useState(false);
+  // Why a swipe-delete was refused (007 FR-003), shown where the eye is: at the bottom.
+  const [refused, setRefused] = useState<{ text: string } | null>(null);
   const unit = useYardstick((s) => s.unit);
   const holding = useUnitHoldings().find((h) => h.asset === asset);
   const money = (f: Fraction | null, approximate = false) =>
@@ -130,9 +133,26 @@ export function AssetDetailScreen({
             {t('detail.transactions')}
           </Text>
           {rows.length === 0 ? <Text color="inkDim">{t('transactions.empty')}</Text> : null}
-          {rows.map((tx) => (
-            <TransactionRow key={tx.id} tx={tx} onPress={() => setSheet({ kind: 'edit', tx })} />
-          ))}
+          {rows.map((tx) => {
+            const edit = () => setSheet({ kind: 'edit', tx });
+            const remove = async () => {
+              const outcome = await useLedger.getState().remove(tx.id);
+              setRefused(outcome.ok ? null : { text: refusalText(i18n, outcome.refusal) });
+              return outcome.ok;
+            };
+            return (
+              <SwipeRow
+                key={tx.id}
+                opaque
+                editLabel={t('swipe.edit')}
+                deleteLabel={t('swipe.delete')}
+                onEdit={edit}
+                onDelete={remove}
+              >
+                <TransactionRow tx={tx} onPress={edit} onDelete={() => void remove()} />
+              </SwipeRow>
+            );
+          })}
         </View>
       </Screen>
       <TransactionSheet mode={sheet} onClose={() => setSheet(null)} />
@@ -142,7 +162,13 @@ export function AssetDetailScreen({
         onClose={() => setApproxOpen(false)}
       />
       <UndoSnackbar
-        token={lastDeleted}
+        token={refused}
+        message={refused?.text ?? ''}
+        onExpire={() => setRefused(null)}
+      />
+      <UndoSnackbar
+        // The refusal takes the place while it shows; the undo comes back after it.
+        token={refused ? null : lastDeleted}
         message={t('undo.deleted')}
         onUndo={() => void useLedger.getState().undo()}
         onExpire={() => useLedger.getState().dropUndo()}
