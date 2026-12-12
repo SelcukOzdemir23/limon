@@ -82,14 +82,14 @@ a target date of June 2028. Later they delete a goal they gave up on.
 **Why this priority**: Goals change; a goal that cannot be edited is soon wrong.
 
 **Independent Test**: Edit each field of a goal, check the block updates; delete a goal
-after confirming and check it is gone after restart, with holdings untouched.
+and check it is gone after restart, with holdings untouched.
 
 **Acceptance Scenarios**:
 
 1. **Given** a goal, **When** the user taps it, **Then** they can change its name,
    asset, target and target date.
-2. **Given** the user deletes a goal and confirms, **Then** it disappears and no
-   transaction or holding changes.
+2. **Given** the user deletes a goal, **Then** it disappears, can be undone for a few
+   seconds, and no transaction or holding changes.
 3. **Given** a goal with a target date, **Then** the date is shown in the block as plain
    text ("Haziran 2028'e kadar"); no reminder or notification is ever sent.
 4. **Given** the app is closed and reopened, **Then** every goal is as the user left it.
@@ -131,7 +131,8 @@ after confirming and check it is gone after restart, with holdings untouched.
 - **FR-006**: Adding, editing or deleting a transaction MUST update every goal on its
   asset without other action.
 - **FR-007**: The user MUST be able to add, edit (name, asset, target, target month) and
-  delete a goal; deleting asks for confirmation and never changes transactions.
+  delete a goal; a deletion can be undone for a few seconds, as with transactions, and
+  never changes transactions.
 - **FR-008**: Goals MUST be stored only on the device and kept across restarts.
 - **FR-009**: The target month, when set, MUST be shown as plain text; the app MUST NOT
   send reminders or notifications.
