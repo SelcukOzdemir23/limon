@@ -9,6 +9,7 @@ import { ErrorBoundary } from '@/shared/components/ErrorBoundary';
 import { useTheme } from '@/shared/theme/useTheme';
 import { usePrices } from '@/features/prices/store';
 import { useLedger } from '@/features/ledger/store';
+import { useYardstick } from '@/features/yardstick/store';
 import { RootStack } from '@/navigation/RootStack';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -27,20 +28,48 @@ function usePriceSync() {
   }, []);
 }
 
+/**
+ * The yardstick follows the prices: every accepted quote becomes the day's record, and
+ * every finished price refresh may bring newer history (003 research R5, R6).
+ */
+function useYardstickSync() {
+  useEffect(() => {
+    void useYardstick
+      .getState()
+      .load()
+      .then(async () => {
+        const yard = useYardstick.getState();
+        await yard.record(usePrices.getState().quotes.values());
+        await yard.refreshHistory();
+      })
+      .catch(() => undefined); // a failed record write is retried with the next quotes
+    return usePrices.subscribe((state, prev) => {
+      const yard = useYardstick.getState();
+      if (!yard.loaded) return;
+      if (state.quotes !== prev.quotes) void yard.record(state.quotes.values());
+      if (prev.refreshing && !state.refreshing) void yard.refreshHistory();
+    });
+  }, []);
+}
+
 export default function App() {
   const { c, scheme } = useTheme();
   const pricesLoaded = usePrices((s) => s.loaded);
   const ledgerLoaded = useLedger((s) => s.loaded);
+  const yardstickLoaded = useYardstick((s) => s.loaded);
   usePriceSync();
+  useYardstickSync();
 
   useEffect(() => {
     void useLedger.getState().load();
   }, []);
 
-  // The splash stays until prices and transactions are read, so nothing flashes empty.
+  // The splash stays until prices, transactions and the unit are read, so nothing flashes.
   useEffect(() => {
-    if (pricesLoaded && ledgerLoaded) SplashScreen.hideAsync().catch(() => undefined);
-  }, [pricesLoaded, ledgerLoaded]);
+    if (pricesLoaded && ledgerLoaded && yardstickLoaded) {
+      SplashScreen.hideAsync().catch(() => undefined);
+    }
+  }, [pricesLoaded, ledgerLoaded, yardstickLoaded]);
 
   const navTheme = useMemo<Theme>(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;

@@ -8,7 +8,7 @@ Features are specified, planned and built one at a time with Spec Kit
 | 001 | Foundation and live prices: app shell, Ledger design, TR/EN, three price sources with fallback, offline cache | Done |
 | — | Constitution 1.1.0: F-Droid compatibility, Google-free dependencies, size budget | Done |
 | 002 | Transactions and holdings: buys and sales, backdated purchases, average cost, realised gain, Overview as your own picture, React Navigation | Done |
-| — | Your yardstick: show value in gram gold, USD or another unit | Planned |
+| 003 | Your yardstick: values, cost and gain in lira, dollars, euros or gram gold, at each purchase date's price; contrast line | Done |
 | — | Goals counted in their own unit | Planned |
 | — | JSON export and import | Planned |
 | — | Real returns against inflation (CPI) | Planned, lowest priority |

@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 import { ASSETS, type AssetId } from '@/features/prices/assets';
 import { usePrices } from '@/features/prices/store';
-import { byCatalogOrder, holding, summary } from './holdings';
+import { byCatalogOrder, holding } from './holdings';
 import { applyChange, fold } from './ledger';
 import * as repo from './repository';
-import type { Holding, Position, Summary, Transaction, Violation } from './types';
+import type { Holding, Position, Transaction, Violation } from './types';
 
 export type Refusal = Violation & { asset: AssetId };
 export type Outcome = { ok: true } | { ok: false; refusal: Refusal };
@@ -118,10 +118,6 @@ export function useHoldings(): Holding[] {
         .sort(byCatalogOrder),
     [positions, quotes],
   );
-}
-
-export function useSummary(holdings: readonly Holding[], now: number): Summary {
-  return useMemo(() => summary(holdings, now), [holdings, now]);
 }
 
 /** Quantity held of `asset` just before a new entry dated `date` (sell hint, US3). */

@@ -6,7 +6,9 @@ currency savings, with no account and no data collection. Free software under GP
 > In development. Record what you bought and sold of the US dollar, euro, British pound
 > and Turkish gold (gram, quarter, half, full, Republic coin), including purchases from
 > years ago at the price you paid, and see what it is worth today at live dealer prices.
-> Goals, other yardsticks and the rest are on the [roadmap](docs/ROADMAP.md).
+> Measure it all in Turkish lira, US dollars, euros or grams of gold: each purchase is
+> converted at the price of its own date, so a gain in lira that is a loss in gold says
+> so. Goals and the rest are on the [roadmap](docs/ROADMAP.md).
 
 ## Privacy
 
@@ -23,6 +25,17 @@ network access anywhere else.
 | [Truncgil Finans](https://finans.truncgil.com) | currencies and gold | first choice |
 | [Altınkaynak](https://www.altinkaynak.com) | currencies and gold | fallback |
 | [TCMB](https://www.tcmb.gov.tr) | currencies | last fallback |
+
+Price history for other yardsticks, each downloaded in one request that is the same for
+every user (so it reveals nothing about your purchases):
+
+| Source | Covers |
+|---|---|
+| [Frankfurter](https://frankfurter.dev) (ECB reference rates) | daily euro and dollar in lira since 2005 |
+| [datasets/gold-prices](https://github.com/datasets/gold-prices) (World Bank) | monthly world gold price |
+
+Gold bought before the app kept its own daily record is converted with the month's
+world gold price and dollar rate, and every such figure is marked approximate.
 
 Holdings are valued at the dealer buying price, the price you would get if you sold
 today. Every price shows its source and when it was fetched. Prices older than an hour are

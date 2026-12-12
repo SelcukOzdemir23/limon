@@ -51,7 +51,7 @@ editing old ones. See `specs/001-foundation-prices/data-model.md`.
 For gold bought before the app was installed, the owner chose a monthly approximation
 (world gold price × TCMB rate), always labelled "approximate". This needs a PATCH
 amendment to constitution Principle II when that feature is specified. No manual price
-entry.
+entry. Carried out in 003 with the ECB dollar rate instead of TCMB's (D9).
 
 ## D7. F-Droid ready, Google-free (2026-12-11)
 
@@ -77,3 +77,22 @@ navigation library is to be revisited in the next feature's plan.
 (002 research R1, constitution 1.1.1), which removes `@expo/ui` and Compose. A release
 APK is now 18.8 MB for arm64-v8a and 19.1 MB for x86_64, with transactions and the date
 picker included.
+
+## D9. Price history in bulk, never per date (2026-12-12)
+
+The yardstick needs each purchase's date price. Asking a source for one date at a time
+would tell it the user's purchase dates, so history comes in two fixed requests that are
+the same for every user: the whole ECB series since 2005 (Frankfurter, 230 KB) and the
+whole monthly gold file (36 KB). They are kept raw in SQLite and refreshed at most every
+12 or 24 hours, only when a unit other than lira is chosen. From install on, the app also
+keeps one price a day of the dollar, euro and gram gold from its own fetches, which
+replaces the monthly gold approximation for those days (003 research R1–R6). Constitution
+1.1.2 allows such derived values when labelled approximate with their inputs named.
+
+## D10. Exact fractions that stay small (2026-12-12)
+
+Converting hundreds of purchases at different rates makes exact sums expensive if every
+step is reduced with Euclid (thousand-digit numbers). Fractions are now reduced only
+while small; the fold keeps the remaining cost as one product and computes realised gain
+as proceeds − (paid − remaining cost). Results are unchanged and still exact; 500 mixed
+transactions convert in a few milliseconds (003 research R7).

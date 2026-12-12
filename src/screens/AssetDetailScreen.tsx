@@ -1,23 +1,25 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Screen } from '@/shared/components/Screen';
 import { ScreenHeader } from '@/shared/components/ScreenHeader';
 import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
-import { space } from '@/shared/theme/tokens';
+import { space, touchTarget } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { useLargeText } from '@/shared/useLargeText';
 import { assetById } from '@/features/prices/assets';
-import { formatMoney } from '@/features/ledger/format';
-import { isZero } from '@/features/ledger/fraction';
+import { isZero, type Fraction } from '@/features/ledger/fraction';
 import { ledgerOrder } from '@/features/ledger/ledger';
 import { GainText } from '@/features/ledger/components/GainText';
 import { TransactionRow } from '@/features/ledger/components/TransactionRow';
 import { TransactionSheet, type SheetMode } from '@/features/ledger/components/TransactionSheet';
 import { UndoSnackbar } from '@/features/ledger/components/UndoSnackbar';
 import { quantityText } from '@/features/ledger/components/text';
-import { useHoldings, useLedger } from '@/features/ledger/store';
+import { useLedger } from '@/features/ledger/store';
+import { ApproxSheet } from '@/features/yardstick/components/ApproxSheet';
+import { gapText, unitMoney } from '@/features/yardstick/components/money';
+import { useUnitHoldings, useYardstick } from '@/features/yardstick/store';
 import type { RootStackParamList } from '@/navigation/types';
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
@@ -38,10 +40,14 @@ export function AssetDetailScreen({
   route,
 }: NativeStackScreenProps<RootStackParamList, 'AssetDetail'>) {
   const i18n = useI18n();
-  const { t, locale } = i18n;
+  const { t } = i18n;
   const asset = route.params.asset;
   const [sheet, setSheet] = useState<SheetMode | null>(null);
-  const holding = useHoldings().find((h) => h.asset === asset);
+  const [approxOpen, setApproxOpen] = useState(false);
+  const unit = useYardstick((s) => s.unit);
+  const holding = useUnitHoldings().find((h) => h.asset === asset);
+  const money = (f: Fraction | null, approximate = false) =>
+    f ? unitMoney(i18n, f, unit, approximate) : holding?.gap ? gapText(i18n, holding.gap) : '';
   const transactions = useLedger((s) => s.transactions);
   const rows = useMemo(
     () => ledgerOrder(transactions.filter((tx) => tx.asset === asset)).reverse(),
@@ -60,21 +66,27 @@ export function AssetDetailScreen({
             {holding.quantity > 0n ? (
               <>
                 <Fact label={t('detail.cost')}>
-                  <Text variant="figureM">{formatMoney(holding.cost, locale)}</Text>
+                  <Text variant="figureM">{money(holding.cost, holding.approximate)}</Text>
                 </Fact>
                 {holding.averageCost ? (
                   <Fact label={t('detail.average')}>
-                    <Text variant="figureM">{formatMoney(holding.averageCost, locale)}</Text>
+                    <Text variant="figureM">{money(holding.averageCost, holding.approximate)}</Text>
                   </Fact>
                 ) : null}
                 <Fact label={t('detail.value')}>
                   <Text variant="figureM">
-                    {holding.value ? formatMoney(holding.value, locale) : t('prices.missing')}
+                    {holding.value ? money(holding.value) : t('prices.missing')}
                   </Text>
                 </Fact>
                 {holding.gain ? (
                   <Fact label={t('detail.gain')}>
-                    <GainText gain={holding.gain} percent={holding.gainPercent} variant="label" />
+                    <GainText
+                      gain={holding.gain}
+                      percent={holding.gainPercent}
+                      variant="label"
+                      unit={unit}
+                      approximate={holding.approximate}
+                    />
                   </Fact>
                 ) : null}
               </>
@@ -85,12 +97,29 @@ export function AssetDetailScreen({
             )}
             {rows.some((r) => r.side === 'sell') ? (
               <Fact label={t('detail.realised')}>
-                {isZero(holding.realised) ? (
-                  <Text variant="figureM">{formatMoney(holding.realised, locale)}</Text>
+                {!holding.realised || isZero(holding.realised) ? (
+                  <Text variant="figureM">{money(holding.realised, holding.approximate)}</Text>
                 ) : (
-                  <GainText gain={holding.realised} percent={null} variant="label" />
+                  <GainText
+                    gain={holding.realised}
+                    percent={null}
+                    variant="label"
+                    unit={unit}
+                    approximate={holding.approximate}
+                  />
                 )}
               </Fact>
+            ) : null}
+            {holding.approximate ? (
+              <Pressable
+                onPress={() => setApproxOpen(true)}
+                accessibilityRole="button"
+                style={styles.approx}
+              >
+                <Text variant="caption" color="inkDim">
+                  {t('yard.approxNote')}
+                </Text>
+              </Pressable>
             ) : null}
           </View>
         ) : null}
@@ -106,6 +135,11 @@ export function AssetDetailScreen({
         </View>
       </Screen>
       <TransactionSheet mode={sheet} onClose={() => setSheet(null)} />
+      <ApproxSheet
+        bases={holding?.bases ?? []}
+        visible={approxOpen}
+        onClose={() => setApproxOpen(false)}
+      />
       <UndoSnackbar />
     </View>
   );
@@ -124,5 +158,6 @@ const styles = StyleSheet.create({
   factLabel: { flex: 1 },
   stacked: { flexDirection: 'column', alignItems: 'flex-start' },
   none: { paddingVertical: space[3] },
+  approx: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
   section: { paddingBottom: space[2] },
 });

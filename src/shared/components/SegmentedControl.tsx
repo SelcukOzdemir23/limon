@@ -3,7 +3,8 @@ import { radius, space, touchTarget } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { Text } from './Text';
 
-type Option<T extends string> = { value: T; label: string };
+/** `a11yLabel` when the visible label is a symbol ("$") that reads badly aloud. */
+type Option<T extends string> = { value: T; label: string; a11yLabel?: string };
 
 /** DESIGN.md segmented control: tint track, full radius, selected segment ink with bg text. */
 export function SegmentedControl<T extends string>({
@@ -35,7 +36,7 @@ export function SegmentedControl<T extends string>({
             onPress={() => onChange(o.value)}
             accessibilityRole="radio"
             accessibilityState={{ checked: selected }}
-            accessibilityLabel={o.label}
+            accessibilityLabel={o.a11yLabel ?? o.label}
             style={[
               wrap ? styles.chip : styles.segment,
               { backgroundColor: selected ? c.ink : wrap ? c.tint : 'transparent' },

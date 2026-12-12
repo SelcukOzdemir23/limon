@@ -7,18 +7,21 @@ import { useTheme } from '@/shared/theme/useTheme';
 import { useLargeText } from '@/shared/useLargeText';
 import { assetById } from '@/features/prices/assets';
 import { ageOf, isStale } from '@/features/prices/freshness';
-import { formatMoney } from '../format';
-import type { Holding } from '../types';
+import type { UnitHolding } from '@/features/yardstick/convert';
+import { gapText, unitMoney, unitMoneySpoken } from '@/features/yardstick/components/money';
+import type { YardstickId } from '@/features/yardstick/units';
 import { GainText } from './GainText';
 import { gainSpoken, quantityText } from './text';
 
-/** DESIGN.md holding row: swatch, name and quantity; value and change; opens the detail. */
+/** DESIGN.md holding row: swatch, name and quantity; value and change in the unit. */
 export function HoldingRow({
   holding: h,
+  unit,
   now,
   onPress,
 }: {
-  holding: Holding;
+  holding: UnitHolding;
+  unit: YardstickId;
   now: number;
   onPress: () => void;
 }) {
@@ -31,17 +34,21 @@ export function HoldingRow({
   const quantity = quantityText(i18n, h.asset, h.quantity);
   const stale = h.quote ? isStale(h.quote.fetchedAt, now) : false;
   const age = h.quote && stale ? formatAge(locale, ageOf(h.quote.fetchedAt, now)) : '';
+  const gain = h.gain
+    ? gainSpoken(i18n, h.gain, h.gainPercent, unit)
+    : h.gap
+      ? gapText(i18n, h.gap)
+      : '';
 
-  const label =
-    h.value && h.gain
-      ? t('holding.a11y', {
-          name,
-          quantity,
-          value: formatMoney(h.value, locale),
-          gain: gainSpoken(i18n, h.gain, h.gainPercent),
-          age,
-        }).trim()
-      : t('holding.a11yNoPrice', { name, quantity });
+  const label = h.value
+    ? t('holding.a11y', {
+        name,
+        quantity,
+        value: unitMoneySpoken(i18n, h.value, unit),
+        gain: h.approximate ? `${t('yard.approx')} ${gain}` : gain,
+        age,
+      }).trim()
+    : t('holding.a11yNoPrice', { name, quantity });
 
   return (
     <Pressable
@@ -59,10 +66,21 @@ export function HoldingRow({
         </Text>
       </View>
       <View style={[styles.value, large && styles.valueStacked]}>
-        {h.value && h.gain ? (
+        {h.value ? (
           <>
-            <Text variant="figureM">{formatMoney(h.value, locale)}</Text>
-            <GainText gain={h.gain} percent={h.gainPercent} />
+            <Text variant="figureM">{unitMoney(i18n, h.value, unit)}</Text>
+            {h.gain ? (
+              <GainText
+                gain={h.gain}
+                percent={h.gainPercent}
+                unit={unit}
+                approximate={h.approximate}
+              />
+            ) : h.gap ? (
+              <Text variant="caption" color="inkDim">
+                {gapText(i18n, h.gap)}
+              </Text>
+            ) : null}
             {stale ? (
               <View style={styles.age}>
                 <Glyph name="ring" color={c.inkDim} size={12} />

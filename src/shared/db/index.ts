@@ -31,6 +31,22 @@ const migrations: readonly string[] = [
      created_at INTEGER NOT NULL
    );
    CREATE INDEX transactions_by_asset ON transactions (asset_id, date, created_at);`,
+  // 003 data-model.md Setting, History cache, Daily record.
+  `CREATE TABLE settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+   CREATE TABLE history_cache (
+     source_id TEXT PRIMARY KEY NOT NULL,
+     body TEXT NOT NULL,
+     fetched_at INTEGER NOT NULL,
+     first_period TEXT NOT NULL,
+     last_period TEXT NOT NULL
+   );
+   CREATE TABLE daily_records (
+     date TEXT NOT NULL,
+     asset_id TEXT NOT NULL,
+     bid_plus_ask INTEGER NOT NULL CHECK (bid_plus_ask > 0),
+     source_id TEXT NOT NULL,
+     PRIMARY KEY (date, asset_id)
+   );`,
 ];
 
 let opening: Promise<SQLiteDatabase> | null = null;

@@ -1,6 +1,12 @@
 import { assetById, type AssetId } from '@/features/prices/assets';
 import type { I18n } from '@/shared/i18n';
-import { direction, formatQuantity, formatSignedMoney, formatSignedPercent } from '../format';
+import {
+  direction,
+  formatQuantity,
+  formatSignedMoney,
+  formatSignedPercent,
+  type MoneyUnit,
+} from '../format';
 import type { Fraction } from '../fraction';
 
 /** `10,5 gr`, `3 adet`, `100 USD` in the asset's unit. */
@@ -13,11 +19,16 @@ export function quantityText({ t, locale }: I18n, asset: AssetId, scaled: bigint
 }
 
 /** A gain for a screen reader: direction in words, signed amount and percent (FR-010). */
-export function gainSpoken({ t, locale }: I18n, gain: Fraction, percent: Fraction | null): string {
+export function gainSpoken(
+  { t, locale }: I18n,
+  gain: Fraction,
+  percent: Fraction | null,
+  unit: MoneyUnit = 'TRY',
+): string {
   const dir = direction(gain);
   return t('gain.a11y', {
     direction: t(dir === 'up' ? 'gain.up' : dir === 'down' ? 'gain.down' : 'gain.flat'),
-    amount: formatSignedMoney(gain, locale),
+    amount: formatSignedMoney(gain, locale, unit),
     percent: percent ? formatSignedPercent(percent, locale) : '',
   }).replace(/, $/, '');
 }

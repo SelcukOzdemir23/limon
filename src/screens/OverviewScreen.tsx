@@ -15,7 +15,10 @@ import { usePrices } from '@/features/prices/store';
 import { HoldingRow } from '@/features/ledger/components/HoldingRow';
 import { PortfolioFigure } from '@/features/ledger/components/PortfolioFigure';
 import { TransactionSheet, type SheetMode } from '@/features/ledger/components/TransactionSheet';
-import { useHoldings, useLedger, useSummary } from '@/features/ledger/store';
+import { useLedger } from '@/features/ledger/store';
+import { ApproxSheet } from '@/features/yardstick/components/ApproxSheet';
+import { YardstickSwitch } from '@/features/yardstick/components/YardstickSwitch';
+import { useUnitHoldings, useUnitSummary, useYardstick } from '@/features/yardstick/store';
 
 /** A quiet link row: text and a chevron, 48dp tall (DESIGN.md quiet button). */
 function LinkRow({ label, onPress }: { label: string; onPress: () => void }) {
@@ -43,10 +46,13 @@ export function OverviewScreen() {
   const now = useNow();
   const [sheet, setSheet] = useState<SheetMode | null>(null);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [approxOpen, setApproxOpen] = useState(false);
   const offline = usePrices((s) => s.offline);
   const hasTransactions = useLedger((s) => s.transactions.length > 0);
-  const holdings = useHoldings();
-  const summary = useSummary(holdings, now);
+  const unit = useYardstick((s) => s.unit);
+  const loadingHistory = useYardstick((s) => s.loadingHistory);
+  const holdings = useUnitHoldings();
+  const { summary, contrast } = useUnitSummary(holdings, now);
   const held = holdings.filter((h) => h.quantity > 0n);
 
   const prices = (
@@ -76,9 +82,13 @@ export function OverviewScreen() {
       <Screen contentContainerStyle={styles.fabRoom}>
         <PortfolioFigure
           summary={summary}
+          contrast={contrast}
+          loadingHistory={loadingHistory}
           offline={offline}
           now={now}
           onStampPress={() => setSourcesOpen(true)}
+          onApproxPress={() => setApproxOpen(true)}
+          control={<YardstickSwitch />}
         />
         {held.length > 0 ? (
           <View>
@@ -86,6 +96,7 @@ export function OverviewScreen() {
               <HoldingRow
                 key={h.asset}
                 holding={h}
+                unit={unit}
                 now={now}
                 onPress={() => navigation.navigate('AssetDetail', { asset: h.asset })}
               />
@@ -103,6 +114,11 @@ export function OverviewScreen() {
       <Fab label={t('overview.add')} onPress={() => setSheet({ kind: 'add' })} bottom={space[5]} />
       <TransactionSheet mode={sheet} onClose={() => setSheet(null)} />
       <SourcesSheet visible={sourcesOpen} onClose={() => setSourcesOpen(false)} now={now} />
+      <ApproxSheet
+        bases={summary.bases}
+        visible={approxOpen}
+        onClose={() => setApproxOpen(false)}
+      />
     </View>
   );
 }
