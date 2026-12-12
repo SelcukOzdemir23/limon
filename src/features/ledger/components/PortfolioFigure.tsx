@@ -40,6 +40,7 @@ export function PortfolioFigure({
   // Lira needs some asset price; another unit also needs its own price today.
   const priced = summary.priced && (summary.quotes.length > 0 || summary.value.n !== 0n);
   const value = unitMoney(i18n, summary.value, unit);
+  const [whole, fraction] = splitFraction(value);
   // No holding has a cost in the unit yet: there is no gain to show at all.
   const allMissing = summary.missingCost.length > 0 && summary.cost.n === 0n;
   const firstGap = summary.missingCost[0]?.gap;
@@ -68,7 +69,18 @@ export function PortfolioFigure({
           numberOfLines={1}
           adjustsFontSizeToFit
         >
-          {priced ? value : noPrice}
+          {priced ? (
+            <>
+              {whole}
+              {fraction ? (
+                <Text variant="title" color="inkDim" style={styles.fraction}>
+                  {fraction}
+                </Text>
+              ) : null}
+            </>
+          ) : (
+            noPrice
+          )}
         </Text>
       </View>
       <View style={styles.row}>
@@ -125,7 +137,17 @@ export function PortfolioFigure({
   );
 }
 
+/**
+ * "2.601.336,57 ₺" → ["2.601.336", ",57 ₺"]: the kuruş and unit are set smaller (DESIGN.md
+ * overview header). Only a one- or two-digit tail counts, so "1.000" stays whole.
+ */
+export function splitFraction(text: string): [string, string] {
+  const m = /^(.*\d)([.,]\d{1,2}(?!\d).*)$/.exec(text);
+  return m ? [m[1]!, m[2]!] : [text, ''];
+}
+
 const styles = StyleSheet.create({
+  fraction: { fontSize: 22, letterSpacing: 0 },
   figure: { gap: space[2] },
   row: {
     flexDirection: 'row',

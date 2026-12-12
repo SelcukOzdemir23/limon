@@ -17,6 +17,9 @@
   jar direction was tried and dropped as cluttered. Function must not be lost, everything
   must stay readable, and the screen must be used efficiently.
 - Q: How are goals laid out? → A: Stacked, one per row, full width; never side by side.
+- Q: The first build felt cramped ("boğucu"); what changes? → A: Option A of the second
+  round: soft field colours, rounded everything (tiles 20, strips full), 8dp gaps, a map
+  that does not fill the screen, and Nunito in place of Archivo.
 - Q: Navigation bar? → A: Floating and translucent; labels appear only for the selected
   tab, to save space. Modern, comfortable use comes first.
 
@@ -120,7 +123,7 @@ at or above 3:1.
   chooses (US2). A bundled font must be free (OFL) and cover Turkish. DESIGN.md MUST
   be amended in the same branch, before the screens change.
 - **FR-009**: No new permission; no package added except the bundled font, which
-  replaces the current one (Geist → Archivo, both OFL). All strings in TR and EN; all
+  replaces the current one (Geist → Nunito, both OFL). All strings in TR and EN; all
   colours and sizes from theme tokens.
 
 ## Success Criteria *(mandatory)*

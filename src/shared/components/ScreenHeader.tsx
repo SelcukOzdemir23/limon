@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useI18n } from '@/shared/i18n';
-import { fields, radius, space, touchTarget, type FieldToken } from '@/shared/theme/tokens';
+import { radius, space, touchTarget, type FieldToken } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { Glyph } from './Glyph';
 import { Text } from './Text';
@@ -11,12 +11,12 @@ import { Text } from './Text';
  * 56dp strip in that field colour (DESIGN.md asset page).
  */
 export function ScreenHeader({ title, field }: { title: string; field?: FieldToken }) {
-  const { c } = useTheme();
+  const { c, f } = useTheme();
   const { t } = useI18n();
   const navigation = useNavigation();
-  const ink = field ? fields[field].text : c.ink;
+  const ink = field ? f[field].text : c.ink;
   return (
-    <View style={[styles.header, field && [styles.strip, { backgroundColor: fields[field].fill }]]}>
+    <View style={[styles.header, field && [styles.strip, { backgroundColor: f[field].fill }]]}>
       <Pressable
         onPress={() => navigation.goBack()}
         accessibilityRole="button"
@@ -47,5 +47,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: { flex: 1 },
-  strip: { minHeight: 56, marginLeft: 0, paddingRight: space[4], borderRadius: radius.map },
+  strip: { minHeight: 56, marginLeft: 0, paddingRight: space[4], borderRadius: radius.row },
 });

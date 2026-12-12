@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/shared/components/Text';
 import { useI18n, type I18n } from '@/shared/i18n';
-import { fields, map, radius, space, touchTarget, type FieldToken } from '@/shared/theme/tokens';
+import { map, radius, space, touchTarget } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { assetById, type AssetId } from '@/features/prices/assets';
 import { formatPercent } from '@/features/ledger/format';
@@ -14,6 +14,8 @@ import type { YardstickId } from '@/features/yardstick/units';
 import { groupSmall, squarify, type Tile } from '../treemap';
 
 /** Layout weight only: exact money stays in the Fraction. */
+const MIN_HEIGHT = 280;
+
 const weightOf = (f: Fraction) => Number(f.n) / Number(f.d);
 
 const ratio = (part: Fraction, whole: Fraction): Fraction | null =>
@@ -47,8 +49,9 @@ export function PayMap({
   onOther: (assets: AssetId[]) => void;
 }) {
   const i18n = useI18n();
-  const { c } = useTheme();
-  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [width, setWidth] = useState(0);
+  // A little taller than wide, never the whole screen: room to breathe (DESIGN.md).
+  const size = { w: width, h: Math.max(MIN_HEIGHT, Math.round(width * 1.15)) };
 
   const byId = useMemo(() => new Map(holdings.map((h) => [h.asset, h])), [holdings]);
   const priced = holdings.filter((h) => h.value && h.value.n > 0n);
@@ -60,10 +63,7 @@ export function PayMap({
 
   return (
     <View style={styles.root}>
-      <View
-        style={[styles.map, { backgroundColor: c.bg }]}
-        onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
-      >
+      <View style={{ height: size.h }} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
         {tiles.map((tile) => (
           <MapTile
             key={tile.id}
@@ -110,7 +110,8 @@ function MapTile({
   const i18n = useI18n();
   const { t } = i18n;
   const asset = assetById(tile.id);
-  const field = fields[asset.field];
+  const { f } = useTheme();
+  const field = f[asset.field];
   const value = holding.value!;
   const name = t(asset.nameKey);
   const share = shareText(i18n, value, total);
@@ -122,15 +123,15 @@ function MapTile({
     gain: holding.approximate && gain ? `${t('yard.approx')} ${gain}` : gain,
   }).trim();
 
-  // The 2dp gap sits inside each tile's rectangle; outer corners follow the map.
+  // The gap sits inside each tile's rectangle, except along the map's edges.
   const half = map.gap / 2;
   const left = tile.x + (tile.x > 0 ? half : 0);
   const top = tile.y + (tile.y > 0 ? half : 0);
   const right = tile.x + tile.w - (tile.x + tile.w < width - 0.5 ? half : 0);
   const bottom = tile.y + tile.h - (tile.y + tile.h < height - 0.5 ? half : 0);
-  const small = tile.w < 120 || tile.h < 96;
+  const small = right - left < 130 || bottom - top < 100;
   // Too narrow for a whole amount: name and share; the value is still read aloud.
-  const narrow = tile.w < 100;
+  const narrow = right - left < 100;
   const color = { color: field.text };
 
   return (
@@ -146,13 +147,6 @@ function MapTile({
           width: right - left,
           height: bottom - top,
           backgroundColor: field.fill,
-          borderTopLeftRadius: tile.x < 1 && tile.y < 1 ? radius.map : radius.tile,
-          borderTopRightRadius:
-            tile.x + tile.w > width - 1 && tile.y < 1 ? radius.map : radius.tile,
-          borderBottomLeftRadius:
-            tile.x < 1 && tile.y + tile.h > height - 1 ? radius.map : radius.tile,
-          borderBottomRightRadius:
-            tile.x + tile.w > width - 1 && tile.y + tile.h > height - 1 ? radius.map : radius.tile,
         },
         pressed && styles.pressed,
       ]}
@@ -203,8 +197,8 @@ function OtherStrip({
   onPress: () => void;
 }) {
   const { t } = useI18n();
-  const field: FieldToken = 'other';
-  const color = { color: fields[field].text };
+  const { f } = useTheme();
+  const color = { color: f.other.text };
   const list = names.join(', ');
   return (
     <Pressable
@@ -216,7 +210,7 @@ function OtherStrip({
       }).trim()}
       style={({ pressed }) => [
         styles.strip,
-        { backgroundColor: fields[field].fill },
+        { backgroundColor: f.other.fill },
         pressed && styles.pressed,
       ]}
     >
@@ -233,10 +227,10 @@ function OtherStrip({
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, gap: map.gap },
-  map: { flex: 1, minHeight: 280 - touchTarget, borderRadius: radius.map },
+  root: { gap: map.gap },
   tile: {
     position: 'absolute',
+    borderRadius: radius.tile,
     padding: space[3],
     justifyContent: 'space-between',
     overflow: 'hidden',
@@ -245,8 +239,8 @@ const styles = StyleSheet.create({
   smallFigure: { fontSize: 15, lineHeight: 19 },
   strip: {
     minHeight: touchTarget,
-    borderRadius: radius.map,
-    paddingHorizontal: space[4],
+    borderRadius: radius.full,
+    paddingHorizontal: space[5],
     flexDirection: 'row',
     alignItems: 'center',
     gap: space[3],

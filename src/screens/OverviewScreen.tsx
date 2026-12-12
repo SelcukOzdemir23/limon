@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   empty: {
     flex: 1,
     minHeight: 280,
-    borderRadius: radius.map,
+    borderRadius: radius.row,
     padding: space[5],
     gap: space[5],
     justifyContent: 'center',

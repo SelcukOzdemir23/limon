@@ -36,8 +36,8 @@ const config: ExpoConfig = {
     [
       'expo-font',
       {
-        fonts: ['400Regular', '500Medium', '700Bold'].map(
-          (w) => `node_modules/@expo-google-fonts/archivo/${w}/Archivo_${w}.ttf`,
+        fonts: ['400Regular', '600SemiBold', '800ExtraBold'].map(
+          (w) => `node_modules/@expo-google-fonts/nunito/${w}/Nunito_${w}.ttf`,
         ),
       },
     ],

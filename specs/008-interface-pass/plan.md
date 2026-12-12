@@ -11,13 +11,13 @@ shows its label, with the lemon add button at its right end. Goals become stacke
 The asset page gets a field-coloured header strip. The transaction sheet becomes one
 screen: asset chips, unit in the quantity field, Bugün/Dün chips, an offer row, a
 collapsed note, and a footer with the total above Kaydet. Tokens change to the new
-palette and Archivo replaces Geist. No data, storage or network change.
+palette and Nunito replaces Geist. No data, storage or network change.
 
 ## Technical Context
 
 **Language/Version**: TypeScript 6 (strict), React Native 0.85, Expo SDK 56
 
-**Primary Dependencies**: `@expo-google-fonts/archivo` replaces
+**Primary Dependencies**: `@expo-google-fonts/nunito` replaces
 `@expo-google-fonts/geist` (research R1). react-native-svg (already present) draws the
 glyphs. No gesture or animation package.
 

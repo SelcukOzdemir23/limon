@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Glyph } from '@/shared/components/Glyph';
 import { Text } from '@/shared/components/Text';
 import { useI18n, type MessageKey } from '@/shared/i18n';
-import { fields, radius, space, touchTarget } from '@/shared/theme/tokens';
+import { radius, space, touchTarget } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { ASSETS, type AssetId } from '../assets';
 
@@ -21,12 +21,12 @@ export function AssetChips({
   label: string;
 }) {
   const { t } = useI18n();
-  const { c } = useTheme();
+  const { c, f } = useTheme();
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.grid}>
       {ASSETS.map((a) => {
         const selected = a.id === value;
-        const field = fields[a.field];
+        const field = f[a.field];
         return (
           <Pressable
             key={a.id}

@@ -2,15 +2,14 @@
 
 ## R1. Typeface
 
-- **Decision**: Archivo 400/500/700 (`@expo-google-fonts/archivo`), bundled through the
-  `expo-font` config plugin as Geist is today. It replaces Geist.
-- **Rationale**: a grotesque with some width and character, not a default. OFL. Checked
-  with fontTools: it has ₺ (U+20BA), the `tnum` feature and every Turkish letter
-  (ğ Ğ ı İ ş Ş ç Ç ö Ö ü Ü). Three files about 120 KB each: about 85 KB more than Geist.
-- **Alternatives**: the npm builds of Funnel Display/Sans, Hanken Grotesk, Instrument
-  Sans, Figtree and Sora have no ₺ glyph (a browser hid this with a fallback font).
-  Schibsted Grotesk has wide tabular digits. Inter Tight, Manrope and Space Grotesk are
-  all common machine-made defaults.
+- **Decision**: Nunito 400/600/800 (`@expo-google-fonts/nunito`), bundled through the
+  `expo-font` config plugin. It replaces Geist.
+- **Rationale**: the owner asked for a rounded look after the first build (Archivo) felt
+  cramped. Nunito has rounded terminals and is OFL. Checked with fontTools: it has ₺
+  (U+20BA) and every Turkish letter, and its digits are tabular by default.
+- **Alternatives**: Quicksand (digits not tabular), M PLUS Rounded 1c (no ₺), Varela
+  Round (one weight), Plus Jakarta Sans (shown to the owner, sharper), Archivo (first
+  build, too tight).
 
 ## R2. Treemap layout
 

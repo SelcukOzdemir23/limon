@@ -28,39 +28,46 @@ colors:
     lemon: "#E8CB34"
     on-lemon: "#151515"
     scrim: "#000000B3"
-  fields:                # same in both themes; text colour fixed per field
-    gold-gram: { fill: "#E3A521", text: "#151515" }
-    gold-coin: { fill: "#F4D27C", text: "#151515" }   # quarter, half, full, Republic
-    usd:       { fill: "#1E7A55", text: "#FFFFFF" }
-    eur:       { fill: "#2D58CF", text: "#FFFFFF" }
-    gbp:       { fill: "#9C3F7A", text: "#FFFFFF" }
-    other:     { fill: "#8C8C86", text: "#151515" }
+  fields:                # soft fills; `text` is also the field's mark colour
+    light:
+      gold-gram: { fill: "#F6D98A", text: "#4A3505" }
+      gold-coin: { fill: "#FBEDC4", text: "#4A3505" }   # quarter, half, full, Republic
+      usd:       { fill: "#CDEBD9", text: "#0E4A30" }
+      eur:       { fill: "#D9E3FB", text: "#1A3A8F" }
+      gbp:       { fill: "#F2DCE8", text: "#6A2251" }
+      other:     { fill: "#ECECE6", text: "#45453F" }
+    dark:
+      gold-gram: { fill: "#4E3D12", text: "#F7DC8F" }
+      gold-coin: { fill: "#3B3322", text: "#F4E2B0" }
+      usd:       { fill: "#173D2B", text: "#A9DFC0" }
+      eur:       { fill: "#1D2D57", text: "#C0D0F8" }
+      gbp:       { fill: "#401F34", text: "#EDC6DC" }
+      other:     { fill: "#2A2A27", text: "#D2D2CB" }
 typography:
-  family: Archivo (SIL OFL 1.1), static instances
+  family: Nunito (SIL OFL 1.1), static instances
   files:
-    - Archivo-Regular    # wght 400
-    - Archivo-Medium     # wght 500
-    - Archivo-Bold       # wght 700
+    - Nunito-Regular     # wght 400
+    - Nunito-SemiBold    # wght 600, the "Medium" role below
+    - Nunito-ExtraBold   # wght 800, the "Bold" role below
   scale:
-    figure-xl: { weight: Bold, size: 40, lineHeight: 1.05, letterSpacing: -0.03, tabular: true }
-    figure-l:  { weight: Bold, size: 24, lineHeight: 1.1, letterSpacing: -0.02, tabular: true }
-    figure-m:  { weight: Medium, size: 17, lineHeight: 1.25, tabular: true }
-    headline:  { weight: Bold, size: 26, lineHeight: 1.15, letterSpacing: -0.02 }
+    figure-xl: { weight: Bold, size: 38, lineHeight: 1.1, letterSpacing: -0.02, tabular: true }
+    figure-l:  { weight: Bold, size: 24, lineHeight: 1.15, letterSpacing: -0.01, tabular: true }
+    figure-m:  { weight: Bold, size: 17, lineHeight: 1.25, tabular: true }
+    headline:  { weight: Bold, size: 26, lineHeight: 1.2, letterSpacing: -0.01 }
     title:     { weight: Medium, size: 16, lineHeight: 1.3 }
     body:      { weight: Regular, size: 16, lineHeight: 1.45 }
     label:     { weight: Medium, size: 14, lineHeight: 1.3 }
     caption:   { weight: Regular, size: 13, lineHeight: 1.35 }
 spacing: [0, 4, 8, 12, 16, 20, 24, 32, 40, 56]
 radius:
-  input: 10
-  tile: 6       # pay haritası tiles (outer corners of the map: 16)
-  map: 16
-  row: 16       # goal rows
-  sheet: 24     # top corners of bottom sheets only
+  input: 14
+  tile: 20      # pay haritası tiles, every corner
+  row: 20       # goal rows, the asset page strip
+  sheet: 28     # top corners of bottom sheets only
   full: 999     # buttons, chips, segmented control, tracks
 map:
-  gap: 2          # bg-coloured gap between tiles
-  minShare: 0.05  # holdings under 5% join one "Diğer" tile when there are more than 4
+  gap: 8          # bg-coloured gap between tiles
+  minShare: 0.05  # holdings under 5% join one "Diğer" strip when there are more than 4
   minSide: 56     # a tile narrower or shorter than this shows its share only
 touchTarget: 48
 motion:
@@ -104,18 +111,19 @@ with these tokens so it never looks like an unstyled library.
 - **Neutrals carry the UI:** `bg`, `tint`, `ink`, `ink-dim`, `line`.
   - Primary buttons are filled with `ink` and labelled in `bg`.
   - `tint` is the ground for inputs, chips, segmented controls, tracks and goal rows.
-- **Fields** are the asset colours. They fill map tiles, asset chips in the transaction
-  sheet, the swatch before an asset's name, and goal tracks. Each field has a fixed text
-  colour chosen for contrast; text on a field always uses it. All gold coins share
-  `gold-coin`; gram gold has its own deeper `gold-gram`, so the two never blur together.
-  Fields are the same in both themes.
+- **Fields** are the asset colours, soft so the map is calm rather than loud. They fill
+  map tiles and asset chips. Each field has a text colour, its own deep shade, used for
+  text on the field and as the field's mark colour: goal tracks and the swatch before an
+  asset's name. All gold coins share `gold-coin`; gram gold has its own deeper
+  `gold-gram`, so the two never blur together. Dark theme has its own set: deep fills
+  with light text.
 - **Lemon** marks two things only: the add button and the selected yardstick segment.
   Text on lemon is `on-lemon`.
 - **Gain and loss** colour only change figures, their glyphs and the one destructive
   action (Delete). Never a row, never a background. Direction is always also shown by the
   glyph (▲ ▼ drawn in-project) and a sign.
 - **Stale prices** get no colour of their own: `ink-dim`, a hollow dot and words.
-- **Dark theme** is a near-black ground; the fields stay as they are and read as lit.
+- **Dark theme** is a near-black ground with deep, quiet fields.
 - The theme follows the system setting.
 
 ### Verified contrast (WCAG 2.1)
@@ -129,23 +137,24 @@ with these tokens so it never looks like an unstyled library.
 | loss / bg | 6.6 | 7.8 |
 | bg / ink (primary button) | 18.3 | 17.1 |
 | on-lemon / lemon | 12.5 | 11.3 |
-| text / gold-gram | 8.4 | 8.4 |
-| text / gold-coin | 12.5 | 12.5 |
-| text / usd | 5.3 | 5.3 |
-| text / eur | 6.2 | 6.2 |
-| text / gbp | 6.2 | 6.2 |
-| text / other | 5.4 | 5.4 |
+| text / gold-gram fill | 8.4 | 7.8 |
+| text / gold-coin fill | 10.0 | 9.7 |
+| text / usd fill | 8.1 | 8.1 |
+| text / eur fill | 8.0 | 8.7 |
+| text / gbp fill | 8.3 | 9.4 |
+| text / other fill | 8.1 | 9.5 |
+| field marks / bg (lowest) | 9.7 | 12.4 |
 
-Every text pair must stay at or above 4.5:1. A map tile is always labelled inside or
-read aloud as a sentence, so its edge against `bg` carries no meaning on its own; a goal
-track's fill must stay at or above 3:1 against `tint`, or the track gets a 1px `ink-dim`
-outline. Re-check whenever a colour changes.
+Every text pair must stay at or above 4.5:1, every mark at or above 3:1. A map tile is
+always labelled inside or read aloud as a sentence, so its edge against `bg` carries no
+meaning on its own. Re-check whenever a colour changes.
 
 ## 3. Typography
 
-**Archivo is the only family**, bundled as three static instances (React Native on
-Android cannot set variable-font axes). It is a grotesque made for headlines and data:
-tight, firm figures that stay readable small. It covers Turkish and the lira sign.
+**Nunito is the only family**, bundled as three static instances (React Native on
+Android cannot set variable-font axes). Its rounded terminals match the rounded shapes:
+soft, open and plain. Its digits are tabular by default, and it covers Turkish and the
+lira sign.
 
 - Every figure uses tabular digits (`tnum`), so numbers don't jump when prices update.
 - Figures are formatted for the active locale: `12.480,50 ₺` in Turkish, `₺12,480.50` in
@@ -162,8 +171,8 @@ tight, firm figures that stay readable small. It covers Turkish and the lira sig
 - **Spacing:** 4-point scale from the front matter. Screen side padding is 16. Gaps
   between sibling groups use `gap`, not margins. Vertical rhythm is tight: 8 between a
   figure and its caption, 16 between groups.
-- **Radius by role:** map 16 (outer), tiles 6, goal rows 16, inputs 10, sheet 24 (top
-  corners), buttons, chips and tracks full.
+- **Rounded by default:** tiles and goal rows 20, inputs 14, sheet 28 (top corners);
+  buttons, chips, strips, the bar and tracks full. No square corner anywhere.
 - **Depth:** no shadows and no elevation. Layers are separated by tone (`bg` → `tint`) or
   a 1px `line`, and sheets by the `scrim`.
 - **No nesting:** a block never contains another block.
@@ -172,23 +181,23 @@ tight, firm figures that stay readable small. It covers Turkish and the lira sig
 
 **Overview header.** Compact, no band:
 - one `label` line: what is measured ("Birikimin, Türk lirası olarak")
-- the total in `figure-xl` with its unit
+- the total in `figure-xl`, the decimals and unit set smaller in `ink-dim`
 - one row: the change (`figure-m`, glyph, signed amount, percent, "bugün") on the left,
   the yardstick switch on the right
 - the yardstick contrast line, only when true, in `caption`
 The source stamp moves to the foot of the map.
 
 **Pay haritası (the map).** A squarified treemap of the holdings in the current
-yardstick, filling all the height between the header and the navigation bar (at least
-280dp; the screen scrolls only if it can't).
-- Tiles are separated by a 2dp `bg` gap; tile radius 6, map outer radius 16.
+yardstick, a little taller than wide (1.15 × its width, at least 280dp). It never fills
+the whole screen: what is left stays empty, so the page breathes.
+- Tiles are separated by an 8dp `bg` gap, every corner rounded (20).
 - Inside each tile, top left: name (`label`); bottom left: value (`figure-m`, its size
   stepping down to 15 in small tiles) and share (`caption`). Text uses the field's text
   colour.
 - A tile narrower or shorter than 56dp shows only its share; one narrower than 100dp
   shows its name and share. The value is always read aloud and shown on the asset page.
-- With more than four holdings, those under 5% join one "Diğer" tile in the `other`
-  field. Tapping it lists them.
+- With more than four holdings, those under 5% join one "Diğer" strip (a full-radius
+  pill in the `other` field) under the map. Tapping it lists them.
 - Tapping a tile opens the asset page. Each tile is a button whose label is the full
   sentence ("Gram altın, 1.031.250 lira, birikiminin yüzde 40'ı, bugün yüzde 4,2 arttı").
 - Under the map: the source stamp on the left, "Tüm işlemler" and "Fiyatlar" as quiet
@@ -204,11 +213,11 @@ boxes: value (the screen's `figure-xl`), quantity, average cost, gain. Then toda
 and sell price on one line, then the transactions as a tight list: date, side, quantity
 and amount in aligned tabular columns, rows 48dp, separated by `line`.
 
-**Goal row.** Goals are stacked, one per row, full width, on `tint` with radius 16 and a
+**Goal row.** Goals are stacked, one per row, full width, on `tint` with radius 20 and a
 12dp gap:
 - first line: the goal's name (`title`) on the left, progress in its own unit on the
   right (`figure-l` for the amount held, `ink-dim` for "/ 20 çeyrek")
-- a full-width 8dp track on `bg`, filled with the asset's field colour
+- a full-width 8dp track on `bg`, filled with the field's mark colour
 - one `caption` line: what is left ("8 çeyrek kaldı"), or "Hedefe ulaştın." when full,
   and the target date on the right when set
 About 92dp per goal, so six goals fit on one screen.
@@ -242,8 +251,7 @@ when you tap it (`standard` motion, off with reduce motion). Every destination k
 end: a 44dp lemon circle with a plus, labelled "Ekle" for screen readers. On screens
 without the bar (asset page, lists), the add action is a lemon pill in the same place.
 Scrolling content passes under the bar, and every scroll view ends with bottom padding
-equal to the bar's height plus its margin, so nothing is ever left hidden behind it. The
-Overview map stops 8dp above the bar.
+equal to the bar's height plus its margin, so nothing is ever left hidden behind it.
 
 **Glyphs.** Drawn in-project as SVG, 2dp stroke, rounded joins: overview, goals,
 settings, add, check, direction arrows, source, export. No icon library used as-is.

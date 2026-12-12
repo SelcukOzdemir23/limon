@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
-import { fields, radius, space } from '@/shared/theme/tokens';
+import { radius, space } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { assetById } from '@/features/prices/assets';
 import { formatQuantity } from '@/features/ledger/format';
@@ -28,9 +28,8 @@ export function GoalBlock({
   onDelete?: () => void;
 }) {
   const i18n = useI18n();
-  const { c, scheme } = useTheme();
+  const { c, f } = useTheme();
   const field = assetById(goal.asset).field;
-  const outline = scheme === 'light' && field === 'goldCoin' && progress.fill > 0;
   const decimals = assetById(goal.asset).quantityDecimals;
   const held = formatQuantity(progress.held, decimals, i18n.locale);
   const target = amountText(i18n, goal.asset, progress.target);
@@ -76,11 +75,10 @@ export function GoalBlock({
           style={[
             styles.fill,
             {
-              backgroundColor: fields[field].fill,
+              // The field's text colour is its mark colour: 3:1 on bg (DESIGN.md §2).
+              backgroundColor: f[field].text,
               width: `${progress.fill * 100}%`,
             },
-            // Light coin gold is under 3:1 on white: outline it (DESIGN.md §2).
-            outline && { borderWidth: 1, borderColor: c.inkDim },
           ]}
         />
       </View>
