@@ -41,7 +41,7 @@ Accepted only when it parses, `first` is no later than 2005-01-03 (or 2005-01), 
 |---|---|---|---|
 | date | `date` | text `YYYY-MM-DD` | Istanbul calendar date of the refresh |
 | asset | `asset_id` | `'USD' \| 'EUR' \| 'GOLD_GRAM'` | |
-| mid | `mid` | integer, Minor4 ×2 | `bid + ask` of the quote, so the midpoint is `mid / 2` exactly |
+| bidPlusAsk | `bid_plus_ask` | integer, Minor4 | `bid + ask` of the quote; the midpoint is exactly half of it |
 | source | `source_id` | SourceId | the quote's source |
 
 Primary key `(date, asset_id)`; the last refresh of a day replaces earlier ones (R5).
@@ -58,7 +58,7 @@ CREATE TABLE history_cache (
 CREATE TABLE daily_records (
   date TEXT NOT NULL,
   asset_id TEXT NOT NULL,
-  mid INTEGER NOT NULL CHECK (mid > 0),
+  bid_plus_ask INTEGER NOT NULL CHECK (bid_plus_ask > 0),
   source_id TEXT NOT NULL,
   PRIMARY KEY (date, asset_id)
 );

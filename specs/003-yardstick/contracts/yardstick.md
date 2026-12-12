@@ -32,7 +32,7 @@ todayRate(quote: Quote): Fraction             // (bid + ask) / 2
 |---|---|---|
 | 5 | USD on an ECB day before `fetchedOn` | `published`, `eurTry / eurUsd` of that day |
 | 6 | USD on a Saturday | `published`, Friday's rate |
-| 7 | USD on `fetchedOn`, record exists | `record`, `mid / 2` |
+| 7 | USD on `fetchedOn`, record exists | `record`, `bidPlusAsk / 2` |
 | 8 | USD on `fetchedOn`, no record | missing `notYet` |
 | 9 | EUR on 2004-06-01 | missing `beforeData` |
 | 10 | gram gold, record on that date | `record` |
