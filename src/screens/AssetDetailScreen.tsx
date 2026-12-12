@@ -14,7 +14,7 @@ import { ledgerOrder } from '@/features/ledger/ledger';
 import { GainText } from '@/features/ledger/components/GainText';
 import { TransactionRow } from '@/features/ledger/components/TransactionRow';
 import { TransactionSheet, type SheetMode } from '@/features/ledger/components/TransactionSheet';
-import { UndoSnackbar } from '@/features/ledger/components/UndoSnackbar';
+import { UndoSnackbar } from '@/shared/components/UndoSnackbar';
 import { quantityText } from '@/features/ledger/components/text';
 import { useLedger } from '@/features/ledger/store';
 import { ApproxSheet } from '@/features/yardstick/components/ApproxSheet';
@@ -49,6 +49,7 @@ export function AssetDetailScreen({
   const money = (f: Fraction | null, approximate = false) =>
     f ? unitMoney(i18n, f, unit, approximate) : holding?.gap ? gapText(i18n, holding.gap) : '';
   const transactions = useLedger((s) => s.transactions);
+  const lastDeleted = useLedger((s) => s.lastDeleted);
   const rows = useMemo(
     () => ledgerOrder(transactions.filter((tx) => tx.asset === asset)).reverse(),
     [transactions, asset],
@@ -140,7 +141,12 @@ export function AssetDetailScreen({
         visible={approxOpen}
         onClose={() => setApproxOpen(false)}
       />
-      <UndoSnackbar />
+      <UndoSnackbar
+        token={lastDeleted}
+        message={t('undo.deleted')}
+        onUndo={() => void useLedger.getState().undo()}
+        onExpire={() => useLedger.getState().dropUndo()}
+      />
     </View>
   );
 }
