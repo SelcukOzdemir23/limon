@@ -12,7 +12,8 @@ export const UNDO_MS = 6000;
 /**
  * "Transaction deleted. Undo" while the last delete can be undone (002 research R6,
  * 004 research R4). `token` is the deleted item: the offer lasts UNDO_MS from each new
- * one, and leaving the screen ends it.
+ * one, and leaving the screen ends it. Without `onUndo` it is a plain notice for the same
+ * time, e.g. why a swipe-delete was refused (007 FR-003).
  */
 export function UndoSnackbar({
   token,
@@ -22,7 +23,7 @@ export function UndoSnackbar({
 }: {
   token: object | null;
   message: string;
-  onUndo: () => void;
+  onUndo?: () => void;
   onExpire: () => void;
 }) {
   const { c } = useTheme();
@@ -48,16 +49,18 @@ export function UndoSnackbar({
       <Text color="bg" style={styles.text}>
         {message}
       </Text>
-      <Pressable
-        onPress={onUndo}
-        accessibilityRole="button"
-        accessibilityLabel={t('undo.action')}
-        style={styles.action}
-      >
-        <Text variant="label" color="bg">
-          {t('undo.action')}
-        </Text>
-      </Pressable>
+      {onUndo ? (
+        <Pressable
+          onPress={onUndo}
+          accessibilityRole="button"
+          accessibilityLabel={t('undo.action')}
+          style={styles.action}
+        >
+          <Text variant="label" color="bg">
+            {t('undo.action')}
+          </Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -72,7 +75,7 @@ const styles = StyleSheet.create({
     paddingLeft: space[4],
     borderRadius: radius.input,
   },
-  text: { flex: 1, paddingVertical: space[3] },
+  text: { flex: 1, paddingVertical: space[3], paddingRight: space[4] },
   action: {
     minHeight: touchTarget,
     minWidth: touchTarget,

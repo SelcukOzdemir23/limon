@@ -18,7 +18,7 @@ import { frac } from '../fraction';
 import { parsePrice, parseQuantity, toInputText, type InputError, type Parsed } from '../input';
 import { heldOn, useLedger, type Refusal } from '../store';
 import type { Side, Transaction } from '../types';
-import { monthText, quantityText } from './text';
+import { monthText, quantityText, refusalText } from './text';
 
 export type SheetMode = { kind: 'add'; asset?: AssetId } | { kind: 'edit'; tx: Transaction };
 
@@ -140,16 +140,13 @@ export function TransactionSheet({
   const quantityError = submitted && !q.ok ? inputError(t, q.error, decimals) : null;
   const priceError = submitted && !p.ok ? inputError(t, p.error, 2) : null;
 
-  const refusalText = refusal
-    ? t(
+  const refusalLine = refusal
+    ? refusalText(
+        i18n,
+        refusal.refusal,
         refusal.kind === 'save' && side === 'sell' && refusal.refusal.asset === asset
           ? 'refusal.sell'
           : 'refusal.change',
-        {
-          date: formatDate(refusal.refusal.date, locale),
-          held: quantityText(i18n, refusal.refusal.asset, refusal.refusal.held),
-          selling: quantityText(i18n, refusal.refusal.asset, refusal.refusal.selling),
-        },
       )
     : null;
 
@@ -189,9 +186,9 @@ export function TransactionSheet({
 
   const footer = (
     <View style={styles.footer}>
-      {refusalText ? (
+      {refusalLine ? (
         <Text color="loss" accessibilityLiveRegion="assertive">
-          {refusalText}
+          {refusalLine}
         </Text>
       ) : null}
       <Button label={t('sheet.save')} onPress={() => void save()} disabled={busy} />

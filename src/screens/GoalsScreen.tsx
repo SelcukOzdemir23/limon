@@ -6,7 +6,8 @@ import { Screen } from '@/shared/components/Screen';
 import { Text } from '@/shared/components/Text';
 import { UndoSnackbar } from '@/shared/components/UndoSnackbar';
 import { useI18n } from '@/shared/i18n';
-import { space } from '@/shared/theme/tokens';
+import { SwipeRow } from '@/shared/components/SwipeRow';
+import { radius, space } from '@/shared/theme/tokens';
 import { GoalBlock } from '@/features/goals/components/GoalBlock';
 import { GoalSheet, type GoalSheetMode } from '@/features/goals/components/GoalSheet';
 import { useGoalProgress, useGoals } from '@/features/goals/store';
@@ -30,14 +31,30 @@ export function GoalsScreen() {
             <Button label={t('goals.addFirst')} onPress={() => setSheet({ kind: 'add' })} />
           </View>
         ) : (
-          items.map(({ goal, progress }) => (
-            <GoalBlock
-              key={goal.id}
-              goal={goal}
-              progress={progress}
-              onPress={() => setSheet({ kind: 'edit', goal })}
-            />
-          ))
+          items.map(({ goal, progress }) => {
+            const edit = () => setSheet({ kind: 'edit', goal });
+            const remove = async () => {
+              await useGoals.getState().remove(goal.id);
+              return true;
+            };
+            return (
+              <SwipeRow
+                key={goal.id}
+                radius={radius.block}
+                editLabel={t('swipe.edit')}
+                deleteLabel={t('swipe.delete')}
+                onEdit={edit}
+                onDelete={remove}
+              >
+                <GoalBlock
+                  goal={goal}
+                  progress={progress}
+                  onPress={edit}
+                  onDelete={() => void remove()}
+                />
+              </SwipeRow>
+            );
+          })
         )}
       </Screen>
       {items.length > 0 ? (

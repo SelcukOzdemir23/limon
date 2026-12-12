@@ -223,6 +223,9 @@ export const en = {
   'month.11': 'November',
   'month.12': 'December',
 
+  'swipe.edit': 'Edit',
+  'swipe.delete': 'Delete',
+
   'intro.step': 'Step {n} of {total}',
   'intro.next': 'Next',
   'intro.start': 'Start',
