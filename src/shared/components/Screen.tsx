@@ -26,7 +26,7 @@ export function Screen({
           styles.content,
           {
             paddingTop: insets.top + space[6],
-            paddingBottom: (bar || insets.bottom + touchTarget + space[4]) + space[5],
+            paddingBottom: bar ? bar + space[2] : insets.bottom + touchTarget + space[4] + space[5],
           },
           contentContainerStyle,
         ]}

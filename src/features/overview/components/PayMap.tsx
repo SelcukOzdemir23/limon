@@ -129,6 +129,8 @@ function MapTile({
   const right = tile.x + tile.w - (tile.x + tile.w < width - 0.5 ? half : 0);
   const bottom = tile.y + tile.h - (tile.y + tile.h < height - 0.5 ? half : 0);
   const small = tile.w < 120 || tile.h < 96;
+  // Too narrow for a whole amount: name and share; the value is still read aloud.
+  const narrow = tile.w < 100;
   const color = { color: field.text };
 
   return (
@@ -165,15 +167,18 @@ function MapTile({
             {name}
           </Text>
           <View style={styles.foot}>
-            <Text
-              variant="figureM"
-              style={[color, small && styles.smallFigure]}
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              maxFontSizeMultiplier={1.2}
-            >
-              {unitMoney(i18n, value, unit)}
-            </Text>
+            {narrow ? null : (
+              <Text
+                variant="figureM"
+                style={[color, small && styles.smallFigure]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+                maxFontSizeMultiplier={1.2}
+              >
+                {unitMoney(i18n, value, unit)}
+              </Text>
+            )}
             <Text variant="caption" style={color} numberOfLines={1} maxFontSizeMultiplier={1.2}>
               {share}
             </Text>

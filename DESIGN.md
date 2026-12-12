@@ -185,8 +185,8 @@ yardstick, filling all the height between the header and the navigation bar (at 
 - Inside each tile, top left: name (`label`); bottom left: value (`figure-m`, its size
   stepping down to 15 in small tiles) and share (`caption`). Text uses the field's text
   colour.
-- A tile narrower or shorter than 56dp shows only its share; the name and value are read
-  aloud and shown in the list below the map.
+- A tile narrower or shorter than 56dp shows only its share; one narrower than 100dp
+  shows its name and share. The value is always read aloud and shown on the asset page.
 - With more than four holdings, those under 5% join one "Diğer" tile in the `other`
   field. Tapping it lists them.
 - Tapping a tile opens the asset page. Each tile is a button whose label is the full

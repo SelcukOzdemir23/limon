@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { LayoutAnimation, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { createBottomTabNavigator, type BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Glyph, type GlyphName } from '@/shared/components/Glyph';
@@ -24,6 +24,7 @@ const ITEMS: Record<keyof TabParamList, { glyph: GlyphName; label: MessageKey }>
 const BAR_HEIGHT = 56;
 const BAR_MARGIN = space[3];
 const ADD_SIZE = 44;
+const PILL = 40;
 
 /**
  * DESIGN.md navigation bar: a floating translucent pill. Destinations are glyphs; the
@@ -34,20 +35,6 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
   const { t } = useI18n();
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
-  const reduce = useReduceMotion();
-  const first = useRef(true);
-
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    if (!reduce)
-      LayoutAnimation.configureNext(
-        LayoutAnimation.create(motion.standard, 'easeInEaseOut', 'scaleXY'),
-      );
-  }, [state.index, reduce]);
-
   const current = state.routes[state.index]?.name as keyof TabParamList;
   const onGoals = current === 'Goals';
   const addLabel = t(onGoals ? 'goals.add' : 'overview.add');
@@ -84,19 +71,13 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
                 accessibilityLabel={label}
                 style={styles.target}
               >
-                <View
-                  style={[
-                    styles.pill,
-                    focused && { backgroundColor: c.tint, paddingHorizontal: space[4] },
-                  ]}
-                >
-                  <Glyph name={item.glyph} color={focused ? c.ink : c.inkDim} />
-                  {focused ? (
-                    <Text variant="label" numberOfLines={1} maxFontSizeMultiplier={1.3}>
-                      {label}
-                    </Text>
-                  ) : null}
-                </View>
+                {focused ? (
+                  <SelectedPill glyph={item.glyph} label={label} />
+                ) : (
+                  <View style={styles.pill}>
+                    <Glyph name={item.glyph} color={c.inkDim} />
+                  </View>
+                )}
               </Pressable>
             );
           })}
@@ -116,6 +97,31 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
         </Pressable>
       </View>
     </View>
+  );
+}
+
+/** The selected destination: a tint pill with glyph and label, faded in (`standard`). */
+function SelectedPill({ glyph, label }: { glyph: GlyphName; label: string }) {
+  const { c } = useTheme();
+  const reduce = useReduceMotion();
+  const opacity = useRef(new Animated.Value(reduce ? 1 : 0)).current;
+  useEffect(() => {
+    if (reduce) return opacity.setValue(1);
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: motion.standard,
+      useNativeDriver: true,
+    }).start();
+  }, [opacity, reduce]);
+  return (
+    <Animated.View
+      style={[styles.pill, { backgroundColor: c.tint, paddingHorizontal: space[4], opacity }]}
+    >
+      <Glyph name={glyph} color={c.ink} />
+      <Text variant="label" numberOfLines={1} maxFontSizeMultiplier={1.3}>
+        {label}
+      </Text>
+    </Animated.View>
   );
 }
 
@@ -143,7 +149,7 @@ export function Tabs() {
 
 const styles = StyleSheet.create({
   // Out of the layout flow, so screens run under it (Guardrail 6: they pad for it).
-  wrap: { position: 'absolute', left: space[4], right: space[4] },
+  wrap: { position: 'absolute', left: space[4], right: space[4], zIndex: 10 },
   bar: {
     height: BAR_HEIGHT,
     borderRadius: radius.full,
@@ -156,9 +162,9 @@ const styles = StyleSheet.create({
   tabs: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' },
   target: { minWidth: touchTarget, minHeight: touchTarget, justifyContent: 'center' },
   pill: {
-    height: 40,
+    height: PILL,
     minWidth: touchTarget,
-    borderRadius: radius.full,
+    borderRadius: PILL / 2,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
