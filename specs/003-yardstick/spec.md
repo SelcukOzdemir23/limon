@@ -6,6 +6,15 @@
 
 **Status**: Draft
 
+## Clarifications
+
+### Session 2026-12-12
+
+- Q: Which price converts values into the yardstick? → A: The midpoint of buying and
+  selling (or the published reference rate) on both ends, today and on past dates.
+- Q: Do transaction rows show the yardstick too? → A: Yes. The lira amount paid stays,
+  and under it the total converted at that unit's price on the transaction's date.
+
 **Input**: User description: "Your yardstick. The user chooses the unit their savings are measured in: Turkish lira (default), US dollar, euro or gram gold. A segmented switch directly under the Overview figure (₺ · $ · € · gr) changes every value on every screen at once: total value, holding values, cost, gain or loss in amount and percent, asset detail and transaction amounts. No screen may silently fall back to lira, and every figure shows its unit. The choice is remembered on the device. Today's values convert at today's prices, shown with their source and age and marked when stale; this works offline with the last known prices. Cost and gain in the yardstick are computed from what was actually paid, converted at the yardstick's price on each transaction's date (constitution Principle III): for USD and EUR the TCMB daily bulletin of that date (nearest earlier published day); for gram gold the monthly approximation already decided by the owner (World Bank monthly gold USD per troy ounce × TCMB USD/TRY ÷ 31.1035, see specs/001-foundation-prices/research.md R2), always labelled approximate with its inputs named, together with the PATCH amendment to Principle II that this decision requires. From install onward the app keeps one price per asset per day from its own fetches and prefers that exact record over the approximation for those dates. Historical rates are fetched once from those public sources, kept on the device for offline use, and never guessed: when a needed historical rate is not available yet (offline, first use) the yardstick cost and gain are shown as not available yet, with the lira values unchanged. The yardstick contrast line (for example "TL'de %41 arttı, gram altında %3 azaldı.") appears under the change line only when the change in lira and the change in the yardstick point in different directions. Goals, export and import, and inflation remain later features."
 
 ## User Scenarios & Testing *(mandatory)*
@@ -171,8 +180,9 @@ offline, restart, and check every yardstick figure is still shown.
   show its unit.
 - **FR-004**: Transaction entry and the record of each transaction stay in lira (what was
   actually paid). In the asset detail view and the All transactions list, each
-  transaction's total MUST also be shown in the chosen yardstick, converted at that
-  unit's price on its date, when a unit other than lira is chosen. Today's price list
+  transaction row MUST keep its lira total and, when a unit other than lira is chosen,
+  show under it the total in that unit, converted at that unit's price on its date
+  (marked approximate or "not available yet" under FR-008 and FR-009). Today's price list
   (feature 001) stays a list of lira prices.
 - **FR-005**: Today's value in the yardstick MUST be the lira value (feature 002, dealer
   buying price) divided by the yardstick's current price, which MUST be shown with its

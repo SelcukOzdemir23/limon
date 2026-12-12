@@ -35,4 +35,4 @@
   at both ends (FR-006), transactions stay in lira with a yardstick equivalent (FR-004),
   the price list stays in lira, bulk historical requests instead of per-date bulletins
   (FR-012, a change from the description for privacy), data from 2005 onward.
-  `/speckit-clarify` should confirm the midpoint and FR-004 choices with the owner.
+  The midpoint and FR-004 choices were confirmed by the owner in `/speckit-clarify` (2026-12-12).
