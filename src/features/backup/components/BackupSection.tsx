@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { BottomSheet } from '@/shared/components/BottomSheet';
 import { Button } from '@/shared/components/Button';
 import { Text } from '@/shared/components/Text';
-import { useI18n } from '@/shared/i18n';
+import { useI18n, type I18n } from '@/shared/i18n';
 import { space } from '@/shared/theme/tokens';
 import { formatDate, toIsoDate } from '@/features/ledger/format';
 import { useLedger } from '@/features/ledger/store';
@@ -12,7 +12,8 @@ import { applyImport, exportData, pickImport } from '../actions';
 import type { Backup } from '../format';
 import { countsText, errorText } from '../text';
 
-type Message = { text: string; problem: boolean } | null;
+/** Written at render, so an import that changes the language shows it in the new one. */
+type Message = { text: (i18n: I18n) => string; problem: boolean } | null;
 
 /** Settings → Your data (spec FR-001): export, import, and the outcome in one line. */
 export function BackupSection() {
@@ -39,14 +40,15 @@ export function BackupSection() {
       const outcome = await exportData();
       if (outcome.kind === 'written') {
         setMessage({
-          text: t('backup.exported', {
-            counts: countsText(outcome.transactions, outcome.goals, i18n),
-            file: outcome.file,
-          }),
+          text: (l) =>
+            l.t('backup.exported', {
+              counts: countsText(outcome.transactions, outcome.goals, l),
+              file: outcome.file,
+            }),
           problem: false,
         });
       } else if (outcome.kind === 'failed') {
-        setMessage({ text: t('backup.exportFailed'), problem: true });
+        setMessage({ text: (l) => l.t('backup.exportFailed'), problem: true });
       }
     });
 
@@ -55,9 +57,9 @@ export function BackupSection() {
       const outcome = await pickImport();
       if (outcome.kind === 'ready') setPending(outcome.backup);
       else if (outcome.kind === 'unreadable') {
-        setMessage({ text: t('backup.readFailed'), problem: true });
+        setMessage({ text: (l) => l.t('backup.readFailed'), problem: true });
       } else if (outcome.kind === 'refused') {
-        setMessage({ text: errorText(outcome.error, i18n), problem: true });
+        setMessage({ text: (l) => errorText(outcome.error, l), problem: true });
       }
     });
 
@@ -70,12 +72,13 @@ export function BackupSection() {
       setMessage(
         ok
           ? {
-              text: t('backup.imported', {
-                counts: countsText(backup.transactions.length, backup.goals.length, i18n),
-              }),
+              text: (l) =>
+                l.t('backup.imported', {
+                  counts: countsText(backup.transactions.length, backup.goals.length, l),
+                }),
               problem: false,
             }
-          : { text: t('backup.importFailed'), problem: true },
+          : { text: (l) => l.t('backup.importFailed'), problem: true },
       );
     });
   };
@@ -104,7 +107,7 @@ export function BackupSection() {
       </View>
       {message ? (
         <Text color={message.problem ? 'loss' : 'inkDim'} accessibilityLiveRegion="polite">
-          {message.text}
+          {message.text(i18n)}
         </Text>
       ) : null}
 

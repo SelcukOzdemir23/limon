@@ -35,8 +35,8 @@ quickstart.md.
 ## Phase 5: Polish
 
 - [X] T012 Gates: `npx tsc --noEmit`, `npm run lint`, `npx jest`, `npx prettier --check .`
-- [ ] T013 Emulator walkthrough, record in specs/005-export-import/checklists/device-validation.md
-- [ ] T014 README, AGENTS.md structure, docs/ROADMAP.md, docs/DECISIONS.md
+- [X] T013 Emulator walkthrough, record in specs/005-export-import/checklists/device-validation.md
+- [X] T014 README, AGENTS.md structure, docs/ROADMAP.md, docs/DECISIONS.md
 
 ## Dependencies
 

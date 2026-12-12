@@ -35,19 +35,26 @@ export async function replaceAll(backup: Backup): Promise<void> {
   const db = await getDb();
   await db.withExclusiveTransactionAsync(async (tx) => {
     await tx.execAsync('DELETE FROM transactions; DELETE FROM goals; DELETE FROM daily_records;');
-    for (const t of backup.transactions) {
-      await tx.runAsync(
-        `INSERT INTO transactions (id, asset_id, side, date, quantity, unit_price, note, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-        t.id,
-        t.asset,
-        t.side,
-        t.date,
-        t.quantity,
-        t.unitPrice,
-        t.note,
-        t.createdAt,
-      );
+    // One prepared statement for the many rows (SC-002).
+    const insert = await tx.prepareAsync(
+      `INSERT INTO transactions (id, asset_id, side, date, quantity, unit_price, note, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    );
+    try {
+      for (const t of backup.transactions) {
+        await insert.executeAsync(
+          t.id,
+          t.asset,
+          t.side,
+          t.date,
+          t.quantity,
+          t.unitPrice,
+          t.note,
+          t.createdAt,
+        );
+      }
+    } finally {
+      await insert.finalizeAsync();
     }
     for (const g of backup.goals) {
       await tx.runAsync(
