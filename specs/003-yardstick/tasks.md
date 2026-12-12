@@ -104,7 +104,7 @@ US2, so its data layer sits in Phase 2 and its visible parts in Phase 6.
 - [X] T028 Accessibility pass: switch, ≈ figures, contrast line, sheet with TalkBack, largest font, dark theme, TR/EN (FR-017)
 - [X] T029 [P] Update `AGENTS.md` structure (`src/features/yardstick`, history sources), README, `docs/ROADMAP.md` (003 Done) and `docs/DECISIONS.md` (history sources, privacy of bulk requests)
 - [X] T030 Run all merge gates and the quickstart walkthrough on the emulator (release APK for rows 9 and 15); record results in `specs/003-yardstick/checklists/device-validation.md`
-- [ ] T031 Build the release APK for `arm64-v8a` and send it to the owner's phone with KDE Connect for testing
+- [X] T031 Build the release APK for `arm64-v8a` and send it to the owner's phone with KDE Connect for testing
 
 ---
 
