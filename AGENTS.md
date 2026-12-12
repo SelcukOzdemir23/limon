@@ -36,6 +36,8 @@ src/features/yardstick/ Ölçü birimi (₺ $ € gr): units, rates (tarih fiyat
                      convert (birimde değer/maliyet/kazanç), contrast, store, components
 src/features/goals/  Hedefler: kendi biriminde, elde tutulan miktardan türetilir
                      (progress, text, repository, store, components); saklanan tek şey hedefin kendisi
+src/features/backup/ Dışa/içe aktarma: format (JSON biçimi ve tüm denetimler, saf),
+                     repository (tek işlemde yerine koyma), actions (sistem dosya penceresi)
 src/features/prices/sources/history/ Geçmiş fiyat kaynakları (Frankfurter, aylık altın)
 scripts/             build-icon.py: ikon ve açılış görseli token'lardan çizilir
 specs/NNN-…/         Spec Kit belgeleri

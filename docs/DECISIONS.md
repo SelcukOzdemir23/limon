@@ -97,3 +97,12 @@ step is reduced with Euclid (thousand-digit numbers). Fractions are now reduced 
 while small; the fold keeps the remaining cost as one product and computes realised gain
 as proceeds − (paid − remaining cost). Results are unchanged and still exact; 500 mixed
 transactions convert in a few milliseconds (003 research R7).
+
+## D11. Export replaces, through the system file dialog (2026-12-12)
+
+Export writes one plain JSON file (`limon-export`, version 1) with exact integers to a
+folder picked in Android's own dialog, so no storage permission and no upload. Import
+checks the whole file, the sale rule included, then replaces all user data in one
+transaction after a confirmation; it never merges, because rows have no identity
+outside the phone. Cached prices and history are left out and fetched again.
+`expo-file-system` was already in the APK through `expo` (005 research R1).
