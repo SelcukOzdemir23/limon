@@ -47,6 +47,15 @@ const migrations: readonly string[] = [
      source_id TEXT NOT NULL,
      PRIMARY KEY (date, asset_id)
    );`,
+  // 004 data-model.md Goal.
+  `CREATE TABLE goals (
+     id INTEGER PRIMARY KEY,
+     name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 60),
+     asset_id TEXT NOT NULL,
+     target INTEGER NOT NULL CHECK (target > 0),
+     target_month TEXT CHECK (target_month IS NULL OR target_month GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]'),
+     created_at INTEGER NOT NULL
+   );`,
 ];
 
 let opening: Promise<SQLiteDatabase> | null = null;

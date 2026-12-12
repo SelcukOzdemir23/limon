@@ -8,6 +8,7 @@ import { I18nProvider } from '@/shared/i18n';
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary';
 import { useTheme } from '@/shared/theme/useTheme';
 import { usePrices } from '@/features/prices/store';
+import { useGoals } from '@/features/goals/store';
 import { useLedger } from '@/features/ledger/store';
 import { useYardstick } from '@/features/yardstick/store';
 import { RootStack } from '@/navigation/RootStack';
@@ -57,19 +58,21 @@ export default function App() {
   const pricesLoaded = usePrices((s) => s.loaded);
   const ledgerLoaded = useLedger((s) => s.loaded);
   const yardstickLoaded = useYardstick((s) => s.loaded);
+  const goalsLoaded = useGoals((s) => s.loaded);
   usePriceSync();
   useYardstickSync();
 
   useEffect(() => {
     void useLedger.getState().load();
+    void useGoals.getState().load();
   }, []);
 
-  // The splash stays until prices, transactions and the unit are read, so nothing flashes.
+  // The splash stays until prices, transactions, the unit and goals are read, so nothing flashes.
   useEffect(() => {
-    if (pricesLoaded && ledgerLoaded && yardstickLoaded) {
+    if (pricesLoaded && ledgerLoaded && yardstickLoaded && goalsLoaded) {
       SplashScreen.hideAsync().catch(() => undefined);
     }
-  }, [pricesLoaded, ledgerLoaded, yardstickLoaded]);
+  }, [pricesLoaded, ledgerLoaded, yardstickLoaded, goalsLoaded]);
 
   const navTheme = useMemo<Theme>(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;

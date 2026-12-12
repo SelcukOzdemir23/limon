@@ -7,12 +7,13 @@ import { Text } from './Text';
 
 /**
  * A date on the input ground; tapping opens Android's own date dialog, which does not
- * offer days after `max` (research R7).
+ * offer days outside `min`–`max` (002 research R7).
  */
 export function DateField({
   label,
   value,
   text,
+  min,
   max,
   onChange,
   accessibilityLabel,
@@ -22,7 +23,8 @@ export function DateField({
   value: Date;
   /** The date as the locale writes it. */
   text: string;
-  max: Date;
+  min?: Date;
+  max?: Date;
   onChange: (date: Date) => void;
   accessibilityLabel: string;
   error?: string | null;
@@ -32,6 +34,7 @@ export function DateField({
     DateTimePickerAndroid.open({
       value,
       mode: 'date',
+      minimumDate: min,
       maximumDate: max,
       onValueChange: (_event, date) => onChange(date),
     });
