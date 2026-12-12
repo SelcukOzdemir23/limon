@@ -102,7 +102,7 @@ export function GoalSheet({ mode, onClose }: { mode: GoalSheetMode | null; onClo
         {editing ? (
           <Button
             label={t('sheet.delete')}
-            variant="quiet"
+            variant="destructive"
             onPress={() => void remove()}
             disabled={busy}
             style={styles.grow}

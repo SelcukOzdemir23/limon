@@ -10,10 +10,15 @@ Features are specified, planned and built one at a time with Spec Kit
 | 002 | Transactions and holdings: buys and sales, backdated purchases, average cost, realised gain, Overview as your own picture, React Navigation | Done |
 | 003 | Your yardstick: values, cost and gain in lira, dollars, euros or gram gold, at each purchase date's price; contrast line | Done |
 | 004 | Goals counted in their own unit: target in an asset's own unit, progress from what is held | Done |
-| — | Fix: a backdated transaction shows that date's approximate price under the price field, filled in with one tap | Planned, next after 004 |
-| — | Transaction sheet: easier and clearer to use (to be discussed with the owner) | Planned |
+| — | Fix: a backdated transaction shows that date's approximate price under the price field, filled in with one tap; Delete stands out in `loss` | Done |
+| — | Onboarding: a short first-run introduction | Planned, v1 |
+| — | Swipe a goal (and maybe a transaction) to edit or delete, with accessible alternatives | Planned, v1 |
+| — | Interface pass: an easier transaction sheet, a bolder use of colour (DESIGN.md change, to be discussed with the owner), status bar over scrolled content | Planned, v1 |
 | — | JSON export and import | Planned |
 | — | Real returns against inflation (CPI) | Planned, lowest priority |
+| — | Settings: language choice (phone, Türkçe, English) | Done |
+| — | Settings: other preferences | Planned, v2 |
+| — | Monthly money management: salary, rent, groceries, shopping beside savings | Direction, after v1.0 |
 
 Numbers are assigned when a feature is specified.
 
@@ -25,7 +30,7 @@ This is an R&D project; these notes steer choices without fixing them.
   free software, with small per-ABI builds (DECISIONS D7, D8).
 - **The home screen is not a rate board.** Since 002, Overview shows the user's own
   savings; today's prices are one step away.
-- **It may grow into money tracking.** Monthly budget and spending ("this much money
+- **It may grow into money tracking (owner, 2026-12-12: after v1.0).** Monthly budget and spending ("this much money
   this month, spent like this") may follow if it sets the app apart and proves useful in
   daily use. It is added only when how it will be used is clear.
 - **Name, icon, font and interface may change.** "Limon" is a working name kept in one

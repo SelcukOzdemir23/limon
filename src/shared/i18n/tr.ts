@@ -122,6 +122,11 @@ export const tr: Catalog = {
   'sheet.priceBuy': 'Bugünkü satış fiyatı, {source}. Ödediğin fiyatla değiştirebilirsin.',
   'sheet.priceSell': 'Bugünkü alış fiyatı, {source}. Aldığın fiyatla değiştirebilirsin.',
   'sheet.priceNone': 'Henüz fiyat yok. Birim fiyatı yaz.',
+  'sheet.priceToday': 'Bu fiyat bugünün ({source}). O günkü fiyatı yaz.',
+  'sheet.pastPublished': 'O gün ≈ {price} (ECB kuru).',
+  'sheet.pastRecord': 'O gün ≈ {price} ({source}, uygulamanın kaydı).',
+  'sheet.pastMonthly': '{month} ortalaması ≈ {price} (yaklaşık).',
+  'sheet.pastUse': 'Bu fiyatı kullan',
   'sheet.note': 'Not (isteğe bağlı)',
   'sheet.total': 'Toplam: {total}',
   'sheet.held': 'Bu tarihte elinde {quantity} var.',
@@ -220,6 +225,8 @@ export const tr: Catalog = {
   'month.12': 'Aralık',
 
   'settings.title': 'Ayarlar',
+  'settings.languageTitle': 'Dil',
+  'settings.languageSystem': 'Telefonun dili',
   'settings.privacyTitle': 'Gizlilik',
   'settings.privacy':
     'Hiçbir verin bu telefondan çıkmaz. İnternet yalnızca fiyatlar için: uygulama herkese açık fiyatları indirir, senin hakkında hiçbir şey göndermez. Hesap yok, analitik yok, reklam yok.',

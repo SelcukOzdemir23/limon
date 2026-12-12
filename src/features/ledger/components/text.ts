@@ -1,5 +1,5 @@
 import { assetById, type AssetId } from '@/features/prices/assets';
-import type { I18n } from '@/shared/i18n';
+import type { I18n, MessageKey } from '@/shared/i18n';
 import {
   direction,
   formatQuantity,
@@ -31,4 +31,10 @@ export function gainSpoken(
     amount: formatSignedMoney(gain, locale, unit),
     percent: percent ? formatSignedPercent(percent, locale) : '',
   }).replace(/, $/, '');
+}
+
+/** "Haziran 2028" from `2028-06`, month names from the TR/EN catalog (004 research R7). */
+export function monthText({ t }: I18n, month: string): string {
+  const [y, m] = month.split('-');
+  return `${t(`month.${Number(m)}` as MessageKey)} ${y}`;
 }

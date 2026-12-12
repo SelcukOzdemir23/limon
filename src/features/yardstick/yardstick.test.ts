@@ -5,6 +5,7 @@ import type { Transaction } from '@/features/ledger/types';
 import type { Quote } from '@/features/prices/types';
 import type { AssetId } from '@/features/prices/assets';
 import { contrast } from './contrast';
+import { pastPrice } from './pastPrice';
 import { fromLiraSummary, unitHolding, unitSummary, type UnitSummary } from './convert';
 import { buildHistory, rateOn, todayRate, type History } from './rates';
 
@@ -217,5 +218,24 @@ describe('contrast (contracts/yardstick.md 19–21)', () => {
       ),
     ).toBeNull();
     expect(contrast(lira, { ...yard(-3), unit: 'TRY' })).toBeNull();
+  });
+});
+
+describe('pastPrice (backdated price hint)', () => {
+  test('dollar on an ECB day: that rate in whole kuruş', () => {
+    expect(pastPrice(history, 'USD', '2024-03-04')).toEqual({
+      minor4: 360_000,
+      basis: { kind: 'published', unit: 'USD', day: '2024-03-04' },
+    });
+  });
+  test('gram gold without a record: the monthly approximation, rounded to kuruş', () => {
+    const p = pastPrice(history, 'GOLD_GRAM', '2024-03-20');
+    expect(p?.basis.kind).toBe('approximate');
+    expect((p?.minor4 ?? 1) % 100).toBe(0);
+  });
+  test('assets without history and days before 2005 offer nothing', () => {
+    expect(pastPrice(history, 'GBP', '2024-03-04')).toBeNull();
+    expect(pastPrice(history, 'GOLD_QUARTER', '2024-03-04')).toBeNull();
+    expect(pastPrice(history, 'USD', '2004-06-01')).toBeNull();
   });
 });

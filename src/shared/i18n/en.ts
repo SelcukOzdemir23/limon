@@ -121,6 +121,11 @@ export const en = {
   'sheet.priceBuy': "Today's dealer selling price from {source}. Change it to what you paid.",
   'sheet.priceSell': "Today's dealer buying price from {source}. Change it to what you received.",
   'sheet.priceNone': 'No price yet. Type the price for one.',
+  'sheet.priceToday': "This is today's price ({source}). Type that day's price.",
+  'sheet.pastPublished': 'That day ≈ {price} (ECB rate).',
+  'sheet.pastRecord': "That day ≈ {price} ({source}, the app's record).",
+  'sheet.pastMonthly': '{month} average ≈ {price} (approximate).',
+  'sheet.pastUse': 'Use this price',
   'sheet.note': 'Note (optional)',
   'sheet.total': 'Total: {total}',
   'sheet.held': 'On this date you hold {quantity}.',
@@ -219,6 +224,8 @@ export const en = {
   'month.12': 'December',
 
   'settings.title': 'Settings',
+  'settings.languageTitle': 'Language',
+  'settings.languageSystem': 'Phone language',
   'settings.privacyTitle': 'Privacy',
   'settings.privacy':
     'None of your data leaves this phone. The internet is only for prices: the app downloads public prices and sends nothing about you. No accounts, no analytics, no ads.',

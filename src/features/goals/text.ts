@@ -1,5 +1,6 @@
 import { assetById, type AssetId } from '@/features/prices/assets';
 import { formatQuantity } from '@/features/ledger/format';
+export { monthText } from '@/features/ledger/components/text';
 import type { I18n, MessageKey } from '@/shared/i18n';
 import type { GoalProgress } from './types';
 
@@ -24,12 +25,6 @@ export function captionText(i18n: I18n, asset: AssetId, p: GoalProgress): string
   if (p.state === 'short') return i18n.t('goal.left', { amount: amountText(i18n, asset, p.left) });
   if (p.state === 'reached') return i18n.t('goal.reached');
   return i18n.t('goal.over', { amount: amountText(i18n, asset, p.over) });
-}
-
-/** "Haziran 2028" from `2028-06` (research R7). */
-export function monthText({ t }: I18n, month: string): string {
-  const [y, m] = month.split('-');
-  return `${t(`month.${Number(m)}` as MessageKey)} ${y}`;
 }
 
 /** The block as one sentence for a screen reader (FR-011). */

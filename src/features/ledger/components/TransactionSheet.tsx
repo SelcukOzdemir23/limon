@@ -11,12 +11,14 @@ import { space } from '@/shared/theme/tokens';
 import { ASSETS, assetById, type AssetId } from '@/features/prices/assets';
 import { sourceById } from '@/features/prices/sources';
 import { usePrices } from '@/features/prices/store';
+import { pastPrice } from '@/features/yardstick/pastPrice';
+import { useYardstick } from '@/features/yardstick/store';
 import { formatDate, formatMoney, fromIsoDate, toIsoDate } from '../format';
 import { frac } from '../fraction';
 import { parsePrice, parseQuantity, toInputText, type InputError, type Parsed } from '../input';
 import { heldOn, useLedger, type Refusal } from '../store';
 import type { Side, Transaction } from '../types';
-import { quantityText } from './text';
+import { monthText, quantityText } from './text';
 
 export type SheetMode = { kind: 'add'; asset?: AssetId } | { kind: 'edit'; tx: Transaction };
 
@@ -95,6 +97,25 @@ export function TransactionSheet({
   const p: Parsed = parsePrice(price, locale);
   const today = toIsoDate(new Date());
   const future = date > today;
+  const past = date < today;
+
+  // A backdated entry needs that day's price: load history while the sheet shows one.
+  const history = useYardstick((st) => st.history);
+  useEffect(() => {
+    if (mode && past) void useYardstick.getState().ensureHistory();
+  }, [mode, past]);
+  const offer = past ? pastPrice(history, asset, date) : null;
+  const offerText = offer
+    ? (() => {
+        const price = formatMoney(frac(BigInt(offer.minor4)), locale);
+        const b = offer.basis;
+        if (b.kind === 'approximate')
+          return t('sheet.pastMonthly', { month: monthText(i18n, b.month), price });
+        if (b.kind === 'record')
+          return t('sheet.pastRecord', { price, source: sourceById(b.source).name });
+        return t('sheet.pastPublished', { price });
+      })()
+    : null;
 
   const total =
     q.ok && p.ok
@@ -109,9 +130,11 @@ export function TransactionSheet({
     priceTyped || editing
       ? null
       : quote
-        ? t(side === 'buy' ? 'sheet.priceBuy' : 'sheet.priceSell', {
-            source: sourceById(quote.source).name,
-          })
+        ? past
+          ? t('sheet.priceToday', { source: sourceById(quote.source).name })
+          : t(side === 'buy' ? 'sheet.priceBuy' : 'sheet.priceSell', {
+              source: sourceById(quote.source).name,
+            })
         : t('sheet.priceNone');
 
   const quantityError = submitted && !q.ok ? inputError(t, q.error, decimals) : null;
@@ -177,7 +200,7 @@ export function TransactionSheet({
         {editing ? (
           <Button
             label={t('sheet.delete')}
-            variant="quiet"
+            variant="destructive"
             onPress={() => void remove()}
             disabled={busy}
             style={styles.grow}
@@ -261,6 +284,24 @@ export function TransactionSheet({
         error={priceError}
         hint={priceHint}
       />
+      {offer && offerText ? (
+        <View style={styles.offer}>
+          <Text variant="caption" color="inkDim">
+            {offerText}
+          </Text>
+          <Button
+            label={t('sheet.pastUse')}
+            variant="tonal"
+            accessibilityLabel={`${t('sheet.pastUse')}: ${offerText}`}
+            onPress={() => {
+              setPrice(toInputText(offer.minor4 / 100, 2, locale));
+              setPriceTyped(true);
+              setRefusal(null);
+            }}
+            style={styles.use}
+          />
+        </View>
+      ) : null}
       {total ? (
         <Text variant="figureM" accessibilityLiveRegion="polite">
           {t('sheet.total', { total })}
@@ -276,4 +317,6 @@ const styles = StyleSheet.create({
   footer: { gap: space[3] },
   secondary: { flexDirection: 'row', gap: space[3] },
   grow: { flex: 1 },
+  offer: { gap: space[2], marginTop: -space[2] },
+  use: { alignSelf: 'flex-start' },
 });

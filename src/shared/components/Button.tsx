@@ -3,17 +3,23 @@ import { radius, space, touchTarget } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { Text } from './Text';
 
-type Variant = 'primary' | 'tonal' | 'quiet';
+type Variant = 'primary' | 'tonal' | 'quiet' | 'destructive';
 
 export type ButtonProps = Omit<PressableProps, 'children'> & {
   label: string;
   variant?: Variant;
 };
 
-/** DESIGN.md §5 buttons: full radius, Material ripple, no fade. */
+/** DESIGN.md §5 buttons: full radius, Material ripple, no fade; destructive = delete. */
 export function Button({ label, variant = 'primary', style, ...rest }: ButtonProps) {
   const { c } = useTheme();
-  const background = variant === 'primary' ? c.ink : variant === 'tonal' ? c.tint : 'transparent';
+  const background =
+    variant === 'primary'
+      ? c.ink
+      : variant === 'tonal' || variant === 'destructive'
+        ? c.tint
+        : 'transparent';
+  const labelColor = variant === 'primary' ? 'bg' : variant === 'destructive' ? 'loss' : 'ink';
   return (
     <Pressable
       accessibilityRole="button"
@@ -27,7 +33,7 @@ export function Button({ label, variant = 'primary', style, ...rest }: ButtonPro
       ]}
       {...rest}
     >
-      <Text variant="label" color={variant === 'primary' ? 'bg' : 'ink'}>
+      <Text variant="label" color={labelColor}>
         {label}
       </Text>
     </Pressable>
