@@ -95,6 +95,7 @@ export function PortfolioFigure({
             </Text>
           ) : priced ? (
             <GainText
+              fit
               gain={summary.gain}
               percent={summary.gainPercent}
               variant="label"
@@ -150,12 +151,12 @@ const styles = StyleSheet.create({
   fraction: { fontSize: 22, letterSpacing: 0 },
   figure: { gap: space[2] },
   row: {
+    // One line always: the switch stays put on the right whatever the change text is.
     flexDirection: 'row',
-    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: space[2],
   },
-  change: { flexShrink: 1 },
+  change: { flex: 1, minWidth: 0 },
   approx: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
 });

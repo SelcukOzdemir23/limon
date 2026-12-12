@@ -18,6 +18,7 @@ export function GainText({
   variant = 'caption',
   unit = 'TRY',
   approximate = false,
+  fit = false,
 }: {
   gain: Fraction;
   percent: Fraction | null;
@@ -25,6 +26,8 @@ export function GainText({
   unit?: MoneyUnit;
   /** "≈" before the amount, read as "approximately" (003 research R9). */
   approximate?: boolean;
+  /** One line, shrinking to fit the space it is given. */
+  fit?: boolean;
 }) {
   const { c } = useTheme();
   const i18n = useI18n();
@@ -40,7 +43,15 @@ export function GainText({
       accessibilityLabel={approximate ? `${i18n.t('yard.approx')} ${spoken}` : spoken}
     >
       <Glyph name={dir} color={c[color]} size={variant === 'caption' ? 12 : 16} />
-      <Text variant={variant} color={color} tabular>
+      <Text
+        variant={variant}
+        color={color}
+        tabular
+        numberOfLines={fit ? 1 : undefined}
+        adjustsFontSizeToFit={fit}
+        minimumFontScale={0.7}
+        style={fit ? styles.fit : undefined}
+      >
         {parts.join(' · ')}
       </Text>
     </View>
@@ -49,4 +60,5 @@ export function GainText({
 
 const styles = StyleSheet.create({
   line: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  fit: { flexShrink: 1 },
 });
