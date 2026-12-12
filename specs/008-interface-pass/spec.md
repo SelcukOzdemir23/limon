@@ -17,6 +17,8 @@
   jar direction was tried and dropped as cluttered. Function must not be lost, everything
   must stay readable, and the screen must be used efficiently.
 - Q: How are goals laid out? → A: Stacked, one per row, full width; never side by side.
+- Q: Navigation bar? → A: Floating and translucent; labels appear only for the selected
+  tab, to save space. Modern, comfortable use comes first.
 
 **Input**: roadmap "Interface pass: an easier transaction sheet, a bolder use of colour
 (DESIGN.md change, to be discussed with the owner)" (v1).
@@ -83,7 +85,7 @@ at or above 3:1.
 - **Edit mode**: the asset groups still show, with the current asset selected; Delete
   stays in the footer.
 - **Sell with nothing held**: the "held on that day" hint still sits under quantity.
-- **TalkBack**: the groups are announced with their names ("Döviz", "Altın"). The offer
+- **TalkBack**: each chip is announced with its name and selected state. The offer
   row reads its whole sentence and the action. The "Not ekle" link announces that it
   opens a field.
 - **"Dün" on the 1st of a month or year**: it is plain calendar arithmetic, in the
@@ -102,8 +104,10 @@ at or above 3:1.
   than four holdings, those under 5% MUST be grouped in one "Diğer" strip below the map.
   Each tile MUST open its asset page and be read as one sentence by screen readers.
 - **FR-011**: Goals MUST be stacked one per row, full width (about 92 dp each).
-- **FR-012**: The navigation bar MUST be docked (never over content) and carry the add
-  action on every tab.
+- **FR-012**: The navigation bar MUST float as a translucent pill showing glyphs only,
+  with the selected destination's label revealed; it MUST carry the add action on every
+  tab and never leave content hidden at rest (scroll views end with its height as
+  padding).
 - **FR-003**: The quantity field MUST show the selected asset's unit.
 - **FR-004**: The total MUST show in the sheet footer above the primary button once it
   can be computed, and be announced politely to screen readers.
@@ -115,8 +119,9 @@ at or above 3:1.
 - **FR-008**: Type, layout, shape, motion and colour MUST follow the direction the owner
   chooses (US2). A bundled font must be free (OFL) and cover Turkish. DESIGN.md MUST
   be amended in the same branch, before the screens change.
-- **FR-009**: No new package or permission. All strings in TR and EN; all colours and
-  sizes from theme tokens.
+- **FR-009**: No new permission; no package added except the bundled font, which
+  replaces the current one (Geist → Archivo, both OFL). All strings in TR and EN; all
+  colours and sizes from theme tokens.
 
 ## Success Criteria *(mandatory)*
 
@@ -127,7 +132,7 @@ at or above 3:1.
 - **SC-002**: Taps to add a purchase drop from 5 or more to 4 (open, asset, Kaydet, plus
   typing), when the asset is not preselected.
 - **SC-003**: All contrast pairs in DESIGN.md hold after the colour change.
-- **SC-004**: APK growth stays under 30 KB.
+- **SC-004**: APK growth stays under 120 KB (the font swap is about 85 KB of it).
 
 ## Assumptions
 

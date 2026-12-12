@@ -233,10 +233,17 @@ add, asset, quantity, Kaydet.
 - Quiet: text only, `ink`, underlined, 48dp hit area.
 - Destructive: `tint` fill, `loss` text, full radius. Only for Delete.
 
-**Navigation bar.** Docked, 72dp, `bg` with a 1px `line` on top; never floats over
-content. Three destinations (Overview, Goals, Settings) and the add button on the right:
-a 48dp lemon pill with a plus and "Ekle". Selected destination: `ink` glyph in a `tint`
-pill; labels always shown.
+**Navigation bar.** A floating pill, 56dp tall, 12dp above the bottom edge (plus the
+system inset), 16 from the sides. Ground `bg` at 90% opacity with a 1px `line` outline; no
+blur, no shadow. Three destinations (Overview, Goals, Settings) shown as glyphs only;
+the selected one grows into a `tint` pill with its glyph and label, so the label appears
+when you tap it (`standard` motion, off with reduce motion). Every destination keeps a
+48dp target and its label as the screen-reader name. The add button sits at the right
+end: a 44dp lemon circle with a plus, labelled "Ekle" for screen readers. On screens
+without the bar (asset page, lists), the add action is a lemon pill in the same place.
+Scrolling content passes under the bar, and every scroll view ends with bottom padding
+equal to the bar's height plus its margin, so nothing is ever left hidden behind it. The
+Overview map stops 8dp above the bar.
 
 **Glyphs.** Drawn in-project as SVG, 2dp stroke, rounded joins: overview, goals,
 settings, add, check, direction arrows, source, export. No icon library used as-is.
@@ -287,11 +294,13 @@ off. No looping animation, no parallax, nothing animates on load.
 4. No charts other than the map and goal tracks. A chart has to answer a question the
    figure doesn't.
 5. No illustrations or mascots. Type, numbers and the map carry the personality.
-6. Nothing floats over content; every screen's last row is reachable and uncovered.
+6. Only the navigation bar floats, and nothing rests under it: every screen's last row
+   is reachable and uncovered.
 
 ## 9. Forbidden
 
-- Gradients of any kind, glassmorphism, blur.
+- Gradients of any kind, glassmorphism, blur (the navigation bar's 90% ground is plain
+  opacity, not blur).
 - Shadows or `elevation`.
 - Cards inside cards; decorative cards around lists.
 - Pie and donut charts, sparklines as decoration, candlesticks.
