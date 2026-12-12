@@ -223,6 +223,38 @@ export const en = {
   'month.11': 'November',
   'month.12': 'December',
 
+  'backup.title': 'Your data',
+  'backup.body':
+    'You can write your transactions, goals and settings to one file and load them back later. The file is saved only where you choose; the app never sends it anywhere. It is not encrypted, so keep it carefully.',
+  'backup.export': 'Export data',
+  'backup.import': 'Import data',
+  'backup.exported': '{counts} written to {file}.',
+  'backup.exportFailed': 'The file could not be written. Your data is unchanged.',
+  'backup.readFailed': 'The file could not be opened. Nothing changed.',
+  'backup.confirmTitle': 'Replace your data?',
+  'backup.confirmFile': 'This file is from {date} and holds {counts}.',
+  'backup.confirmPhone': 'They will replace the {counts} on this phone. This cannot be undone.',
+  'backup.confirmHint': 'To keep a copy of what is here, cancel and export first.',
+  'backup.replace': 'Replace',
+  'backup.cancel': 'Cancel',
+  'backup.imported': 'Imported {counts}.',
+  'backup.importFailed': 'The import failed. Nothing changed.',
+  'backup.counts': '{transactions} and {goals}',
+  'backup.tx.one': '{n} transaction',
+  'backup.tx.other': '{n} transactions',
+  'backup.goal.one': '{n} goal',
+  'backup.goal.other': '{n} goals',
+  'backup.errorNotLimon': 'This is not a file exported by this app. Nothing changed.',
+  'backup.errorNewer':
+    'This file was made by a newer version of the app. Update the app and try again. Nothing changed.',
+  'backup.errorSale':
+    'In the file, the {asset} sale on {date} is more than was held that day. Nothing changed.',
+  'backup.errorAt.transactions': 'Transaction {n} in the file could not be read. Nothing changed.',
+  'backup.errorAt.goals': 'Goal {n} in the file could not be read. Nothing changed.',
+  'backup.errorAt.dailyRecords':
+    'Daily price record {n} in the file could not be read. Nothing changed.',
+  'backup.errorList': 'Part of the file could not be read. Nothing changed.',
+
   'settings.title': 'Settings',
   'settings.languageTitle': 'Language',
   'settings.languageSystem': 'Phone language',

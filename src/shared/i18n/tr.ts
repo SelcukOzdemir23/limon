@@ -224,6 +224,39 @@ export const tr: Catalog = {
   'month.11': 'Kasım',
   'month.12': 'Aralık',
 
+  'backup.title': 'Verilerin',
+  'backup.body':
+    'İşlemlerini, hedeflerini ve ayarlarını tek bir dosyaya yazıp sonra geri yükleyebilirsin. Dosya yalnızca senin seçtiğin yere kaydedilir, uygulama onu hiçbir yere göndermez. Dosya şifreli değildir; onu dikkatli sakla.',
+  'backup.export': 'Dışa aktar',
+  'backup.import': 'İçe aktar',
+  'backup.exported': '{counts} {file} dosyasına yazıldı.',
+  'backup.exportFailed': 'Dosya yazılamadı. Verilerin olduğu gibi duruyor.',
+  'backup.readFailed': 'Dosya açılamadı. Hiçbir şey değişmedi.',
+  'backup.confirmTitle': 'Veriler değiştirilsin mi?',
+  'backup.confirmFile': 'Bu dosya {date} tarihli ve içinde {counts} var.',
+  'backup.confirmPhone': 'Bunlar telefondaki {counts} yerine geçecek. Bu geri alınamaz.',
+  'backup.confirmHint': 'Şimdiki verilerin bir kopyasını istersen vazgeç ve önce dışa aktar.',
+  'backup.replace': 'Yerine koy',
+  'backup.cancel': 'Vazgeç',
+  'backup.imported': '{counts} içe aktarıldı.',
+  'backup.importFailed': 'İçe aktarılamadı. Hiçbir şey değişmedi.',
+  'backup.counts': '{transactions} ve {goals}',
+  'backup.tx.one': '{n} işlem',
+  'backup.tx.other': '{n} işlem',
+  'backup.goal.one': '{n} hedef',
+  'backup.goal.other': '{n} hedef',
+  'backup.errorNotLimon':
+    'Bu, bu uygulamanın dışa aktardığı bir dosya değil. Hiçbir şey değişmedi.',
+  'backup.errorNewer':
+    'Bu dosya uygulamanın daha yeni bir sürümüyle yapılmış. Uygulamayı güncelleyip yeniden dene. Hiçbir şey değişmedi.',
+  'backup.errorSale':
+    'Dosyada {date} tarihli {asset} satışı, o gün eldekinden fazla. Hiçbir şey değişmedi.',
+  'backup.errorAt.transactions': 'Dosyadaki {n}. işlem okunamadı. Hiçbir şey değişmedi.',
+  'backup.errorAt.goals': 'Dosyadaki {n}. hedef okunamadı. Hiçbir şey değişmedi.',
+  'backup.errorAt.dailyRecords':
+    'Dosyadaki {n}. günlük fiyat kaydı okunamadı. Hiçbir şey değişmedi.',
+  'backup.errorList': 'Dosyanın bir bölümü okunamadı. Hiçbir şey değişmedi.',
+
   'settings.title': 'Ayarlar',
   'settings.languageTitle': 'Dil',
   'settings.languageSystem': 'Telefonun dili',
