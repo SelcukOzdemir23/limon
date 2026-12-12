@@ -1,6 +1,9 @@
 <!--
 Sync Impact Report
-- Version: 1.1.0 → 1.1.1 (PATCH: stack line, Expo Router → React Navigation; owner
+- Version: 1.1.1 → 1.1.2 (PATCH: Principle II allows values derived from sourced data
+  when labelled approximate with their inputs named; owner approved 2026-12-11, see
+  specs/001-foundation-prices/research.md R2 and specs/003-yardstick/research.md R10)
+- Earlier, 1.1.0 → 1.1.1 (PATCH: stack line, Expo Router → React Navigation; owner
   approved 2026-12-11, see specs/002-transactions-holdings/research.md R1)
 - Earlier, 1.0.0 → 1.1.0 (MINOR: rules added to Principle I and to scope)
 - Principle I: Google-free / F-Droid-ready dependencies
@@ -49,7 +52,9 @@ it independently.
 - The app MUST work offline with the last known prices, saying so.
 - Historical prices (for past-dated transactions and returns) follow the same rule: each
   has a source. A feature that needs historical prices no free, reliable source provides
-  MUST NOT ship; prices are never guessed or filled in by hand.
+  MUST NOT ship; prices are never guessed or filled in by hand. A value derived from
+  sourced data (for example a monthly gold price times a dollar rate) is allowed when it
+  is labelled approximate and names its inputs.
 - Transactions are the single source of truth. Holdings, totals and returns MUST be derived
   from them, never stored separately.
 - Money and quantity math MUST NOT use binary floating point for stored values. Rounding
@@ -213,4 +218,4 @@ needed, neither should become busywork.
 - Every plan MUST pass the Constitution Check. Every PR review MUST confirm compliance.
   Any deviation MUST be justified in the plan's Complexity Tracking.
 
-**Version**: 1.1.1 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
+**Version**: 1.1.2 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-12
