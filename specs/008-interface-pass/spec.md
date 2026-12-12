@@ -13,8 +13,10 @@
 - Q: Who decides the transaction sheet changes? → A: The owner left them to the
   implementer ("bunları kendin yönetebilirsin"). They are fixed below (US1) and can
   still be changed.
-- Q: Which design direction? → A: 2 "Kavanozlar" (jars), combined with anti-slop rules.
-  Function must not be lost and everything must stay readable.
+- Q: Which design direction? → A: "Pay haritası" (a treemap of the savings), after the
+  jar direction was tried and dropped as cluttered. Function must not be lost, everything
+  must stay readable, and the screen must be used efficiently.
+- Q: How are goals laid out? → A: Stacked, one per row, full width; never side by side.
 
 **Input**: roadmap "Interface pass: an easier transaction sheet, a bolder use of colour
 (DESIGN.md change, to be discussed with the owner)" (v1).
@@ -23,8 +25,7 @@
 
 ### User Story 1 - Add a purchase without reading the whole sheet (Priority: P1)
 
-The person bought 5 quarters today. They tap the add button, tap "Çeyrek" in the gold
-group (the sheet moves to its second step), type 5, and see "Toplam 58.000,00 ₺" right above "Kaydet". Today's price is
+The person bought 5 quarters today. They tap "Ekle", tap the "Çeyrek" chip, type 5, and see "Toplam 58.000,00 ₺" right above "Kaydet". Today's price is
 already filled in. One more tap saves it. The note field is not in the way, and the
 person does not have to scroll on a normal phone.
 
@@ -36,11 +37,9 @@ four taps plus typing, without scrolling the sheet.
 
 **Acceptance Scenarios**:
 
-1. **Given** the sheet opens to add, **Then** step 1 ("Ne aldın?") shows buy/sell and
-   the assets in two labelled groups of large chips: currencies (USD, EUR, GBP) and gold
-   (gram, quarter, half, full, Republic). Tapping an asset opens step 2 ("Kaç?") with
-   quantity, date and price. Opened from an asset page, step 1 is skipped; edit opens on
-   step 2. The chosen asset stays visible on step 2 and one tap goes back.
+1. **Given** the sheet opens to add, **Then** one screen shows buy/sell, the assets as a
+   4×2 grid of chips in their map colours, quantity, date chips and price; no steps.
+   Opened from an asset page, that asset is preselected.
 2. **Given** a quantity is typed, **Then** the field shows the asset's unit (adet, gr,
    USD…) next to the number.
 3. **Given** a quantity and a price, **Then** the total shows in the footer directly
@@ -71,7 +70,7 @@ at or above 3:1.
 
 **Acceptance Scenarios**:
 
-1. **Given** the chosen direction "Kavanozlar" (jars), **Then**
+1. **Given** the chosen direction "Pay haritası" (treemap), **Then**
    DESIGN.md is amended first, and the screens follow the amended rules.
 2. **Given** either theme, **Then** contrast meets the DESIGN.md table, re-checked for
    every new pair.
@@ -94,10 +93,17 @@ at or above 3:1.
 
 ### Functional Requirements
 
-- **FR-001**: The add/edit sheet MUST have two steps: (1) side and asset, (2) quantity,
-  date, price, past-price offer, note. Step 1 is skipped when the asset is known.
-- **FR-002**: Assets MUST appear in two labelled groups (currency, gold) of chips with
-  48 dp touch targets.
+- **FR-001**: The add/edit sheet MUST be one screen: side, asset chips, quantity, date,
+  price, past-price offer, note link, and a fixed footer with total and Kaydet.
+- **FR-002**: Assets MUST appear as 48 dp chips in their field colours, the selected one
+  marked by a ring and a check glyph (not by colour alone).
+- **FR-010**: Overview MUST show the holdings as a squarified treemap in the current
+  yardstick, filling the height between header and navigation bar (min 280 dp); with more
+  than four holdings, those under 5% MUST be grouped in one "Diğer" strip below the map.
+  Each tile MUST open its asset page and be read as one sentence by screen readers.
+- **FR-011**: Goals MUST be stacked one per row, full width (about 92 dp each).
+- **FR-012**: The navigation bar MUST be docked (never over content) and carry the add
+  action on every tab.
 - **FR-003**: The quantity field MUST show the selected asset's unit.
 - **FR-004**: The total MUST show in the sheet footer above the primary button once it
   can be computed, and be announced politely to screen readers.

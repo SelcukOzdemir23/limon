@@ -1,76 +1,72 @@
 ---
 version: 2.0.0
-direction: "Kavanozlar" — savings you can see filling
+direction: "Pay haritası" — your savings, drawn to scale
 description: >
-  Every holding and every goal is a jar, filled to a level that means something: a
-  holding's share of the savings, or how far a goal has come. One lemon field carries the
-  app's identity; ink carries everything else. Numbers stay large, aligned and outside
-  the fill, so the picture never costs readability.
+  The overview is a map of the savings: every holding is a field of its own colour, sized
+  by its value. Colour is data, never decoration. Everything else is plain white and ink,
+  set tight, so the screen is spent on the answer rather than on chrome.
 colors:
   light:
-    bg: "#FFFDF2"
-    surface: "#FFFFFF"
-    glass: "#F1ECD2"     # inside of an empty jar; ground for inputs, chips, tracks
-    lemon: "#F6DF45"     # the identity field and the add action
-    on-lemon: "#1F1C0C"
-    ink: "#1F1C0C"
-    ink-dim: "#605A43"
-    line: "#E4DEC2"
+    bg: "#FFFFFF"
+    tint: "#F1F1EC"      # ground for inputs, chips, tracks, goal rows
+    ink: "#151515"
+    ink-dim: "#5E5E58"
+    line: "#E4E4DE"
     gain: "#17723F"
     loss: "#B42318"
-    asset-gold: "#B07A06"
-    asset-1: "#2E7D57"
-    asset-2: "#3D63B8"
-    asset-3: "#A2477F"
-    scrim: "#1F1C0C99"
+    lemon: "#F2D53C"     # the add action and the selected yardstick
+    on-lemon: "#151515"
+    scrim: "#15151599"
   dark:
-    bg: "#14130C"
-    surface: "#1D1B13"
-    glass: "#262419"
-    lemon: "#E2CB3C"
-    on-lemon: "#1F1C0C"
-    ink: "#F6F1DA"
-    ink-dim: "#B4AE95"
-    line: "#34311F"
+    bg: "#0F0F0E"
+    tint: "#1F1F1D"
+    ink: "#F2F2EE"
+    ink-dim: "#A6A6A0"
+    line: "#2A2A27"
     gain: "#4DC48B"
     loss: "#FF8070"
-    asset-gold: "#E0AE3E"
-    asset-1: "#6FC39A"
-    asset-2: "#8FAEF0"
-    asset-3: "#E394C5"
+    lemon: "#E8CB34"
+    on-lemon: "#151515"
     scrim: "#000000B3"
+  fields:                # same in both themes; text colour fixed per field
+    gold-gram: { fill: "#E3A521", text: "#151515" }
+    gold-coin: { fill: "#F4D27C", text: "#151515" }   # quarter, half, full, Republic
+    usd:       { fill: "#1E7A55", text: "#FFFFFF" }
+    eur:       { fill: "#2D58CF", text: "#FFFFFF" }
+    gbp:       { fill: "#9C3F7A", text: "#FFFFFF" }
+    other:     { fill: "#8C8C86", text: "#151515" }
 typography:
-  family: Onest (SIL OFL 1.1), static instances
+  family: Archivo (SIL OFL 1.1), static instances
   files:
-    - Onest-Regular    # wght 400
-    - Onest-Medium     # wght 500
-    - Onest-Bold       # wght 700
+    - Archivo-Regular    # wght 400
+    - Archivo-Medium     # wght 500
+    - Archivo-Bold       # wght 700
   scale:
-    figure-xl: { weight: Bold, size: 44, lineHeight: 1.05, letterSpacing: -0.03, tabular: true }
-    figure-l:  { weight: Bold, size: 28, lineHeight: 1.1, letterSpacing: -0.02, tabular: true }
-    figure-m:  { weight: Medium, size: 18, lineHeight: 1.25, tabular: true }
+    figure-xl: { weight: Bold, size: 40, lineHeight: 1.05, letterSpacing: -0.03, tabular: true }
+    figure-l:  { weight: Bold, size: 24, lineHeight: 1.1, letterSpacing: -0.02, tabular: true }
+    figure-m:  { weight: Medium, size: 17, lineHeight: 1.25, tabular: true }
     headline:  { weight: Bold, size: 26, lineHeight: 1.15, letterSpacing: -0.02 }
-    title:     { weight: Medium, size: 17, lineHeight: 1.3 }
+    title:     { weight: Medium, size: 16, lineHeight: 1.3 }
     body:      { weight: Regular, size: 16, lineHeight: 1.45 }
     label:     { weight: Medium, size: 14, lineHeight: 1.3 }
     caption:   { weight: Regular, size: 13, lineHeight: 1.35 }
 spacing: [0, 4, 8, 12, 16, 20, 24, 32, 40, 56]
 radius:
   input: 10
-  block: 24     # goal rows, the overview band's lower corners
-  sheet: 28     # top corners of bottom sheets only
-  full: 999     # buttons, chips, segmented control, navigation bar
-jar:
-  stroke: 2       # outline in ink-dim
-  lid: 6          # lid height; lid radius 3
-  shoulder: 14    # body top corner radius
-  base: 10        # body bottom corner radius
+  tile: 6       # pay haritası tiles (outer corners of the map: 16)
+  map: 16
+  row: 16       # goal rows
+  sheet: 24     # top corners of bottom sheets only
+  full: 999     # buttons, chips, segmented control, tracks
+map:
+  gap: 2          # bg-coloured gap between tiles
+  minShare: 0.05  # holdings under 5% join one "Diğer" tile when there are more than 4
+  minSide: 56     # a tile narrower or shorter than this shows its share only
 touchTarget: 48
 motion:
   quick: 120ms
   standard: 250ms
   figure: 400ms
-  fill: spring    # damping 18, stiffness 160; settles in about 300ms
   easing: emphasized-decelerate   # cubic-bezier(0.05, 0.7, 0.1, 1.0)
 ---
 
@@ -80,88 +76,81 @@ This file defines how the app looks and speaks. It sits under the constitution
 (`.specify/memory/constitution.md`, Principles VI and VII). The front matter holds the
 tokens; `src/shared/theme/` is their TypeScript mirror and must not drift from it.
 
-The product name is not part of the visual language. The lemon is a colour, not a logo:
-nothing here may depend on the name, so it can change without a redesign.
+The product name is not part of the visual language. Nothing here (colour, glyph, copy)
+may depend on it, so the name can change without a redesign.
 
 ## 1. The idea
 
-People save in jars: a jar of quarters for the house, a jar of dollars for a trip. This
-app draws those jars. You see at a glance what you hold, how much of it is which, and how
-far each goal has come. The number is still the answer; the jar is how you find it.
+The question the app answers is "what are my savings made of, and how much are they
+worth?" The overview answers it with one picture: a map of the savings, every holding a
+field sized by its value. Big field, big share. You see it before you read it.
 
 Four rules carry the whole system:
 
-1. **A jar's level always means something.** On Overview it is the holding's share of
-   the savings. On Goals it is the progress to the target. A jar is never decoration and
-   never filled at random.
-2. **Numbers sit outside the fill.** Names, values and percentages are set on plain
-   ground, above or beside the jar, never on top of colour. The picture can't hurt
-   readability.
-3. **The yardstick is always visible.** A figure is never shown without its unit, and
-   the unit is the one the user chose.
-4. **One lemon field per screen, at most.** Lemon is the identity. It marks the overview
-   band and the add action. Ink does every other job.
+1. **Colour is data.** A field's colour says which asset it is; its area says how much.
+   Nothing else on screen is coloured, except gain and loss and the one lemon action.
+2. **The screen is spent on the answer.** No hero bands, no decorative cards, no empty
+   headers. The map takes all the height between the total and the navigation bar. Lists
+   are tight, single rows. Goals are stacked, one per row, full width.
+3. **The yardstick is always visible.** A figure is never shown without its unit, and the
+   unit is the one the user chose. The map itself is drawn in that unit.
+4. **One large figure per screen.** Everything else supports it.
 
 Structure follows Material 3 (navigation bar, bottom sheets, segmented buttons), restyled
 with these tokens so it never looks like an unstyled library.
 
 ## 2. Color
 
-- **Neutrals carry the UI:** `bg`, `surface`, `glass`, `ink`, `ink-dim`, `line`.
+- **Neutrals carry the UI:** `bg`, `tint`, `ink`, `ink-dim`, `line`.
   - Primary buttons are filled with `ink` and labelled in `bg`.
-  - `glass` is the inside of an empty jar. It is also the ground for inputs, chips,
-    segmented controls and progress tracks, so "empty" looks the same everywhere.
-- **Lemon** fills two things only:
-  - the overview band
-  - the add button in the navigation bar
-  Text on lemon is always `on-lemon`, in both themes.
-- **Gain and loss** colour only the change line, its glyph and the one destructive action
-  (Delete). Never a row, never a background. Direction is always also shown by the glyph
-  (▲ ▼ drawn in-project) and a sign.
-- **Asset colours** are graphical. They appear only on:
-  - the fill of a jar
-  - the small swatch before an asset's name in lists
-  All gold forms share `asset-gold`. Each currency has one fixed asset colour, set once in
-  the asset catalog.
+  - `tint` is the ground for inputs, chips, segmented controls, tracks and goal rows.
+- **Fields** are the asset colours. They fill map tiles, asset chips in the transaction
+  sheet, the swatch before an asset's name, and goal tracks. Each field has a fixed text
+  colour chosen for contrast; text on a field always uses it. All gold coins share
+  `gold-coin`; gram gold has its own deeper `gold-gram`, so the two never blur together.
+  Fields are the same in both themes.
+- **Lemon** marks two things only: the add button and the selected yardstick segment.
+  Text on lemon is `on-lemon`.
+- **Gain and loss** colour only change figures, their glyphs and the one destructive
+  action (Delete). Never a row, never a background. Direction is always also shown by the
+  glyph (▲ ▼ drawn in-project) and a sign.
 - **Stale prices** get no colour of their own: `ink-dim`, a hollow dot and words.
-- **Dark theme** is the same idea at night: a warm near-black, the lemon slightly
-  deeper, fills lighter so they don't sink.
+- **Dark theme** is a near-black ground; the fields stay as they are and read as lit.
 - The theme follows the system setting.
 
 ### Verified contrast (WCAG 2.1)
 
 | Pair | Light | Dark |
 |---|---|---|
-| ink / bg | 16.7 | 16.4 |
-| ink / glass | 14.4 | 13.7 |
-| ink / surface | 17.1 | 15.2 |
-| ink-dim / bg | 6.8 | 8.4 |
-| ink-dim / glass | 5.8 | 7.0 |
-| on-lemon / lemon | 12.7 | 10.4 |
-| gain / bg | 5.9 | 8.5 |
-| loss / bg | 6.4 | 7.6 |
-| loss / glass | 5.5 | 6.4 |
-| bg / ink (primary button) | 16.7 | 16.4 |
-| asset-gold fill / glass | 3.1 | 7.6 |
-| asset-1 fill / glass | 4.2 | 7.4 |
-| asset-2 fill / glass | 4.8 | 7.0 |
-| asset-3 fill / glass | 4.7 | 6.9 |
-| jar outline (ink-dim) / bg | 6.8 | 8.4 |
+| ink / bg | 18.3 | 17.1 |
+| ink-dim / bg | 6.5 | 7.8 |
+| ink-dim / tint | 5.8 | 6.7 |
+| gain / bg | 6.0 | 8.8 |
+| loss / bg | 6.6 | 7.8 |
+| bg / ink (primary button) | 18.3 | 17.1 |
+| on-lemon / lemon | 12.5 | 11.3 |
+| text / gold-gram | 8.4 | 8.4 |
+| text / gold-coin | 12.5 | 12.5 |
+| text / usd | 5.3 | 5.3 |
+| text / eur | 6.2 | 6.2 |
+| text / gbp | 6.2 | 6.2 |
+| text / other | 5.4 | 5.4 |
 
-Every text pair must stay at or above 4.5:1; graphical marks at or above 3:1. Re-check
-whenever a colour changes.
+Every text pair must stay at or above 4.5:1. A map tile is always labelled inside or
+read aloud as a sentence, so its edge against `bg` carries no meaning on its own; a goal
+track's fill must stay at or above 3:1 against `tint`, or the track gets a 1px `ink-dim`
+outline. Re-check whenever a colour changes.
 
 ## 3. Typography
 
-**Onest is the only family**, bundled as three static instances (React Native on Android
-cannot set variable-font axes). It is rounded enough to be warm and plain enough to read
-small, and it covers Turkish fully.
+**Archivo is the only family**, bundled as three static instances (React Native on
+Android cannot set variable-font axes). It is a grotesque made for headlines and data:
+tight, firm figures that stay readable small. It covers Turkish and the lira sign.
 
 - Every figure uses tabular digits (`tnum`), so numbers don't jump when prices update.
 - Figures are formatted for the active locale: `12.480,50 ₺` in Turkish, `₺12,480.50` in
   English. Grams show up to two decimals; coin counts show none.
-- The unit sits after the figure in `title` size and `ink-dim`, on the same baseline:
-  **3,24** gr altın.
+- The unit sits after the figure in `title` size and `ink-dim`, on the same baseline.
 - Weight carries hierarchy: Bold for figures and headlines, Medium for names and labels,
   Regular for sentences. Nothing is set below 13.
 - `figure-xl` appears at most once per screen and caps font scaling at 1.3×; body text is
@@ -170,102 +159,98 @@ small, and it covers Turkish fully.
 
 ## 4. Space, shape, depth
 
-- **Spacing:** 4-point scale from the front matter. Screen side padding is 20. Gaps
-  between sibling groups use `gap`, not margins.
-- **Radius by role:**
-
-  | Element | Radius |
-  |---|---|
-  | buttons, chips, segmented control, navigation bar | full |
-  | goal rows, overview band (lower corners) | 24 |
-  | bottom sheets (top corners only) | 28 |
-  | inputs | 10 |
-  | jars | drawn: shoulder 14, base 10 (front matter `jar`) |
-
-- **Depth:** no shadows and no elevation. Layers are separated by tone (`bg` → `surface`
-  → `glass`) or a 1px `line`, and sheets by the `scrim`.
+- **Spacing:** 4-point scale from the front matter. Screen side padding is 16. Gaps
+  between sibling groups use `gap`, not margins. Vertical rhythm is tight: 8 between a
+  figure and its caption, 16 between groups.
+- **Radius by role:** map 16 (outer), tiles 6, goal rows 16, inputs 10, sheet 24 (top
+  corners), buttons, chips and tracks full.
+- **Depth:** no shadows and no elevation. Layers are separated by tone (`bg` → `tint`) or
+  a 1px `line`, and sheets by the `scrim`.
 - **No nesting:** a block never contains another block.
 
 ## 5. Components
 
-**Jar.** The one picture in the app, drawn in-project as SVG.
-- A lid (a short rounded bar), a neck, and a body with rounded shoulders and base.
-- Outline 2dp `ink-dim`; inside `glass`; fill in the asset colour from the bottom up to
-  its level, with a flat top edge. No gloss, no highlight, no gradient, no wobble.
-- Levels below 4% still show a 4% sliver so a small holding is visible; 0 is empty.
-- Sizes: `l` 120dp tall (Overview grid, asset page), `m` 72dp (goal rows), `s` 20dp
-  (inline swatch in the transaction sheet).
-- Screen readers never meet the drawing alone: the jar's container reads the sentence
-  ("Gram altın, birikiminin yüzde 40'ı, 1.031.250 lira").
-
-**Overview band.** The one lemon field. It runs edge to edge under the status bar, with
-24 lower corners:
-- one `label` line: what is measured ("Birikimin, gram altın cinsinden")
+**Overview header.** Compact, no band:
+- one `label` line: what is measured ("Birikimin, Türk lirası olarak")
 - the total in `figure-xl` with its unit
-- the change line in `figure-m` on an `on-lemon` pill in `lemon`: glyph, signed amount,
-  percent, period
-- the yardstick switch
-- the source stamp
-The yardstick contrast line, when true, sits directly under the band on `bg`.
+- one row: the change (`figure-m`, glyph, signed amount, percent, "bugün") on the left,
+  the yardstick switch on the right
+- the yardstick contrast line, only when true, in `caption`
+The source stamp moves to the foot of the map.
 
-**Yardstick switch.** A segmented control, full radius: `₺ · $ · € · gr`. On the band it
-is a 12% `on-lemon` ground with the selected segment in `on-lemon` and lemon text;
-anywhere else `glass` with the selected segment in `ink` and `bg` text.
+**Pay haritası (the map).** A squarified treemap of the holdings in the current
+yardstick, filling all the height between the header and the navigation bar (at least
+280dp; the screen scrolls only if it can't).
+- Tiles are separated by a 2dp `bg` gap; tile radius 6, map outer radius 16.
+- Inside each tile, top left: name (`label`); bottom left: value (`figure-m`, its size
+  stepping down to 15 in small tiles) and share (`caption`). Text uses the field's text
+  colour.
+- A tile narrower or shorter than 56dp shows only its share; the name and value are read
+  aloud and shown in the list below the map.
+- With more than four holdings, those under 5% join one "Diğer" tile in the `other`
+  field. Tapping it lists them.
+- Tapping a tile opens the asset page. Each tile is a button whose label is the full
+  sentence ("Gram altın, 1.031.250 lira, birikiminin yüzde 40'ı, bugün yüzde 4,2 arttı").
+- Under the map: the source stamp on the left, "Tüm işlemler" and "Fiyatlar" as quiet
+  links on the right, all on one line.
 
-**Jar grid.** Overview's holdings: two columns of `l` jars, only assets held, largest
-value first. Above each jar: name (`title`); below it: value in the yardstick
-(`figure-m`) and share with change (`caption`, direction coloured). Tapping opens the
-asset page. At font scale above 1.3, or width under 360dp, it becomes one column of
-rows with an `m` jar on the left.
+**Yardstick switch.** A compact segmented control (36dp tall, 48dp hit area), full
+radius, on `tint`: `₺ · $ · € · gr`. The selected segment is `lemon` with `on-lemon`
+text. Changing it redraws the map and every value in the app.
 
-**Asset page.** An `l` jar beside the key figures (value, quantity, average cost, gain),
-then the transactions as a flat list on `bg`: date, side, quantity and amount in aligned
-tabular columns, separated by `line`. This page is dense on purpose; it is where the
-details live.
+**Asset page.** A slim header strip in the asset's field colour (56dp, the field's text
+colour) with the name and the back action. Under it a 2×2 grid of key figures without
+boxes: value (the screen's `figure-xl`), quantity, average cost, gain. Then today's buy
+and sell price on one line, then the transactions as a tight list: date, side, quantity
+and amount in aligned tabular columns, rows 48dp, separated by `line`.
 
-**Goal row.** `surface`, block radius: an `m` jar on the left, filled to progress; on the
-right the name (`title`), progress in its own unit (`figure-l`: **12** / 20 çeyrek) and
-one `caption` line ("8 çeyrek kaldı"). Reached: the jar is full and the caption says
-"Hedefe ulaştın." Over target: full, caption "3 çeyrek fazlası".
+**Goal row.** Goals are stacked, one per row, full width, on `tint` with radius 16 and a
+12dp gap:
+- first line: the goal's name (`title`) on the left, progress in its own unit on the
+  right (`figure-l` for the amount held, `ink-dim` for "/ 20 çeyrek")
+- a full-width 8dp track on `bg`, filled with the asset's field colour
+- one `caption` line: what is left ("8 çeyrek kaldı"), or "Hedefe ulaştın." when full,
+  and the target date on the right when set
+About 92dp per goal, so six goals fit on one screen.
 
-**Transaction flow.** One bottom sheet, two steps, never more:
-1. **Ne?** Buy/sell segmented control on top, then assets in two labelled groups
-   (Döviz, Altın) as large chips on `glass`. Tapping an asset moves to step 2. Opened
-   from an asset page, this step is skipped.
-2. **Kaç?** The chosen asset as a row with an `s` jar (tap to go back), the quantity as a
-   large input with its unit, date chips (Bugün, Dün, Tarih…), the unit price prefilled
-   from today's quote, and, for a past date, the offer row "O günün fiyatı ≈ … ·
-   Kullan". A "Not ekle" link opens the note. The footer holds the total in
-   `figure-m` directly above the primary button "Kaydet"; it never scrolls away.
-Edit opens on step 2 with Delete in the footer.
+**Transaction sheet.** One bottom sheet, one screen, no steps:
+- Buy/sell segmented control.
+- Assets as a 4×2 grid of 48dp chips, each in its field colour with its fixed text
+  colour; the selected chip gets a 2dp `ink` ring and a check glyph.
+- Quantity as a large input (`figure-xl` within the sheet) with the unit beside it.
+- Date chips: Bugün, Dün, Tarih….
+- Unit price prefilled from today's quote; for a past date the one-tap offer row
+  "O günün fiyatı ≈ … · Kullan".
+- "Not ekle" opens the note.
+- Footer that never scrolls away: the total (`figure-m`) above the primary button
+  "Kaydet". Edit adds Delete beside it.
+Opened from an asset page, that asset is preselected. Today's purchase is four taps:
+add, asset, quantity, Kaydet.
 
 **Buttons.**
 - Primary: `ink` fill, `bg` text, full radius, 52dp tall. At most one per screen.
-- Tonal: `glass` fill, `ink` text, full radius.
-- Quiet: text only, `ink`, 48dp hit area.
-- Destructive: `glass` fill, `loss` text, full radius. Only for Delete.
+- Tonal: `tint` fill, `ink` text, full radius.
+- Quiet: text only, `ink`, underlined, 48dp hit area.
+- Destructive: `tint` fill, `loss` text, full radius. Only for Delete.
 
-**Navigation bar.** A floating `ink` bar, full radius, 16 from the bottom edge, with
-three destinations (Overview, Goals, Settings) and the add button between them. Selected
-item: `bg` pill with `ink` glyph and label; others `bg` at 70%. Labels are always shown.
-The add button is a 48dp lemon circle with an `on-lemon` plus; it opens the transaction
-flow from any tab. Content gets bottom padding so the bar never covers the last row.
+**Navigation bar.** Docked, 72dp, `bg` with a 1px `line` on top; never floats over
+content. Three destinations (Overview, Goals, Settings) and the add button on the right:
+a 48dp lemon pill with a plus and "Ekle". Selected destination: `ink` glyph in a `tint`
+pill; labels always shown.
 
 **Glyphs.** Drawn in-project as SVG, 2dp stroke, rounded joins: overview, goals,
-settings, add, direction arrows, source, export, jar. No icon library used as-is.
+settings, add, check, direction arrows, source, export. No icon library used as-is.
 
-**Empty states.** One sentence, one action and one empty jar outline:
-"Kavanozların boş. İlk alımını ekle; değerini her gün senin seçtiğin birimde
-hesaplarım."
+**Empty states.** One sentence and one action, no illustration. Overview without
+holdings shows the header with 0 and, in place of the map, an empty `tint` field the same
+size with the sentence "Henüz bir şey yok. İlk alımını ekle; haritan burada çizilir."
+and the primary button.
 
 ## 6. Voice
 
-Warm, plain, exact; a grown-up voice, never cute. The app reports; it never cheers,
-warns dramatically or advises.
+Calm, plain, exact. The app reports; it never cheers, warns dramatically or advises.
 
 - Numbers lead, words explain. A sentence never repeats what a figure already says.
-- Questions are allowed where the user is choosing ("Ne aldın?", "Kaç tane?"), and
-  nowhere else.
 - **No advice, no predictions.** Never "iyi zaman", "fırsat", "almalısın" / "good time to
   buy", "opportunity".
 - Speak to the user directly (sen / you), in short sentences.
@@ -277,8 +262,7 @@ warns dramatically or advises.
 |---|---|---|
 | Overview label | Birikimin, gram altın cinsinden | Your savings, in grams of gold |
 | Contrast line | TL'de %41 arttı, gram altında %3 azaldı. | Up 41% in lira, down 3% in gold. |
-| Sheet step 1 | Ne aldın? / Ne sattın? | What did you buy? / What did you sell? |
-| Sheet step 2 | Kaç çeyrek? | How many quarters? |
+| Small holdings | Diğer | Other |
 | Goal reached | Hedefe ulaştın. | Goal reached. |
 | Offline | Çevrimdışısın. Fiyatlar 3 saat önceki. | You're offline. Prices are from 3 hours ago. |
 | Privacy | Hiçbir verin bu telefondan çıkmaz. İnternet yalnızca fiyatlar için. | None of your data leaves this phone. The internet is only for prices. |
@@ -286,35 +270,35 @@ warns dramatically or advises.
 ## 7. Motion
 
 Material 3 emphasized easing. Motion is used only where it tells the user what changed:
-- a jar filling or emptying to its new level after a save, delete or yardstick change
-  (`fill`, a spring that settles in about 300ms)
-- sheet open, close and step change (`standard`)
+- map tiles moving to their new size after a save, delete or yardstick change
+  (`standard`)
+- sheet open and close (`standard`)
 - figures changing value, as a short vertical digit roll (`figure`)
-- press feedback on buttons and chips (`quick`, scale 0.97)
+- press feedback on buttons, chips and tiles (`quick`, scale 0.97)
 
-Only transform and opacity animate, except the jar fill height. The system reduce-motion
-setting turns all of it off. No looping animation, no parallax, nothing animates on load.
+Only transform and opacity animate. The system reduce-motion setting turns all of it
+off. No looping animation, no parallax, nothing animates on load.
 
 ## 8. Guardrails
 
 1. One `figure-xl` per screen.
-2. One lemon field per screen; the add button doesn't count.
-3. No text on a fill. No jar without a meaning.
-4. No charts other than jars and goal progress. A chart has to answer a question the
+2. Colour only for data, direction and the one lemon action.
+3. No text on a field except in the field's fixed text colour.
+4. No charts other than the map and goal tracks. A chart has to answer a question the
    figure doesn't.
-5. The jar is the only drawing. No illustrations, mascots or characters.
-6. Asset colours never colour text, buttons or backgrounds.
+5. No illustrations or mascots. Type, numbers and the map carry the personality.
+6. Nothing floats over content; every screen's last row is reachable and uncovered.
 
 ## 9. Forbidden
 
-- Gradients of any kind, glassmorphism, blur, gloss on jars.
+- Gradients of any kind, glassmorphism, blur.
 - Shadows or `elevation`.
-- Cards inside cards.
+- Cards inside cards; decorative cards around lists.
 - Pie and donut charts, sparklines as decoration, candlesticks.
 - Stock icon libraries used as-is (Lucide, MaterialIcons, etc.).
 - Default React Native look: bordered `TextInput`, `TouchableOpacity` fade, platform
   `Switch`.
-- Emoji as icons or decoration; cute or childish copy.
+- Emoji as icons or decoration.
 - Red/green as the only signal of direction.
 - Hard-coded colours, sizes or font names outside `src/shared/theme/`.
 - Lorem ipsum, "Click here", or any placeholder copy.
