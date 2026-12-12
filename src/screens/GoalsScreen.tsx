@@ -2,7 +2,7 @@ import { Screen } from '@/shared/components/Screen';
 import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
 
-export default function Goals() {
+export function GoalsScreen() {
   const { t } = useI18n();
   return (
     <Screen>

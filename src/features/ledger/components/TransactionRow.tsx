@@ -1,0 +1,74 @@
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/shared/components/Text';
+import { useI18n } from '@/shared/i18n';
+import { space } from '@/shared/theme/tokens';
+import { useTheme } from '@/shared/theme/useTheme';
+import { useLargeText } from '@/shared/useLargeText';
+import { assetById } from '@/features/prices/assets';
+import { formatDate, formatMoney } from '../format';
+import { frac } from '../fraction';
+import type { Transaction } from '../types';
+import { quantityText } from './text';
+
+/** One transaction: date and side, quantity × price, total; with the asset name when listed across assets. */
+export function TransactionRow({
+  tx,
+  showAsset,
+  onPress,
+}: {
+  tx: Transaction;
+  showAsset?: boolean;
+  onPress: () => void;
+}) {
+  const { c } = useTheme();
+  const large = useLargeText();
+  const i18n = useI18n();
+  const { t, locale } = i18n;
+  const asset = assetById(tx.asset);
+  const scale = 10n ** BigInt(asset.quantityDecimals);
+  const quantity = quantityText(i18n, tx.asset, BigInt(tx.quantity));
+  const price = formatMoney(frac(BigInt(tx.unitPrice)), locale);
+  const total = formatMoney(frac(BigInt(tx.quantity) * BigInt(tx.unitPrice), scale), locale);
+  const date = formatDate(tx.date, locale);
+  const side = t(tx.side === 'buy' ? 'side.buy' : 'side.sell');
+  const name = t(asset.nameKey);
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={
+        t('tx.a11y', { date, side, quantity, name, price, total }) + (tx.note ? ` ${tx.note}` : '')
+      }
+      android_ripple={{ color: c.line }}
+      style={[styles.row, large && styles.stacked, { borderBottomColor: c.line }]}
+    >
+      <View style={[styles.left, !large && styles.grow]}>
+        <Text variant="label">{showAsset ? `${side} · ${name}` : side}</Text>
+        <Text variant="caption" color="inkDim" tabular>
+          {`${date} · ${t('tx.line', { quantity, price })}`}
+        </Text>
+        {tx.note ? (
+          <Text variant="caption" color="inkDim" numberOfLines={2}>
+            {tx.note}
+          </Text>
+        ) : null}
+      </View>
+      <Text variant="figureM">{total}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[3],
+    minHeight: 56,
+    paddingVertical: space[3],
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  stacked: { flexDirection: 'column', alignItems: 'flex-start' },
+  left: { gap: 2 },
+  grow: { flex: 1 },
+});

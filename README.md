@@ -3,9 +3,10 @@
 See your savings in your own measure. An Android app for tracking gold and foreign
 currency savings, with no account and no data collection. Free software under GPL-3.0.
 
-> In development. Version 0.1 shows live prices for the US dollar, euro, British pound
-> and Turkish gold (gram, quarter, half, full, Republic coin). Holdings, goals and the
-> rest are on the [roadmap](docs/ROADMAP.md).
+> In development. Record what you bought and sold of the US dollar, euro, British pound
+> and Turkish gold (gram, quarter, half, full, Republic coin), including purchases from
+> years ago at the price you paid, and see what it is worth today at live dealer prices.
+> Goals, other yardsticks and the rest are on the [roadmap](docs/ROADMAP.md).
 
 ## Privacy
 
@@ -23,7 +24,8 @@ network access anywhere else.
 | [Altınkaynak](https://www.altinkaynak.com) | currencies and gold | fallback |
 | [TCMB](https://www.tcmb.gov.tr) | currencies | last fallback |
 
-Every price shows its source and when it was fetched. Prices older than an hour are
+Holdings are valued at the dealer buying price, the price you would get if you sold
+today. Every price shows its source and when it was fetched. Prices older than an hour are
 marked, and the last prices stay available offline.
 
 ## How it is built

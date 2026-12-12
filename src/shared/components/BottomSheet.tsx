@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
@@ -12,10 +12,19 @@ export type BottomSheetProps = {
   closeLabel: string;
   onClose: () => void;
   children: ReactNode;
+  /** Replaces the close button, e.g. a primary action with close beside it. */
+  footer?: ReactNode;
 };
 
 /** Material bottom sheet on tokens: surface ground, scrim behind, back or scrim closes it. */
-export function BottomSheet({ visible, title, closeLabel, onClose, children }: BottomSheetProps) {
+export function BottomSheet({
+  visible,
+  title,
+  closeLabel,
+  onClose,
+  children,
+  footer,
+}: BottomSheetProps) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -26,7 +35,7 @@ export function BottomSheet({ visible, title, closeLabel, onClose, children }: B
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.root}>
+      <KeyboardAvoidingView style={styles.root} behavior="padding">
         <Pressable
           style={[StyleSheet.absoluteFill, { backgroundColor: c.scrim }]}
           onPress={onClose}
@@ -44,10 +53,12 @@ export function BottomSheet({ visible, title, closeLabel, onClose, children }: B
           <Text variant="headline" accessibilityRole="header">
             {title}
           </Text>
-          <ScrollView contentContainerStyle={styles.body}>{children}</ScrollView>
-          <Button label={closeLabel} variant="tonal" onPress={onClose} />
+          <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
+          {footer ?? <Button label={closeLabel} variant="tonal" onPress={onClose} />}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

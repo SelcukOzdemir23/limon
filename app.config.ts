@@ -4,7 +4,6 @@ import product from './src/shared/product.json';
 const config: ExpoConfig = {
   name: product.name,
   slug: product.slug,
-  scheme: product.slug,
   version: '0.1.0',
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
@@ -30,9 +29,8 @@ const config: ExpoConfig = {
       'android.permission.VIBRATE',
     ],
   },
-  experiments: { tsconfigPaths: true, typedRoutes: false },
+  experiments: { tsconfigPaths: true },
   plugins: [
-    'expo-router',
     'expo-localization',
     // Fonts are built into the app, so text renders on the first frame (SC-002).
     [

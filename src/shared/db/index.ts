@@ -19,6 +19,18 @@ const migrations: readonly string[] = [
      last_error_at INTEGER,
      last_error TEXT
    );`,
+  // 002 data-model.md Transaction.
+  `CREATE TABLE transactions (
+     id INTEGER PRIMARY KEY,
+     asset_id TEXT NOT NULL,
+     side TEXT NOT NULL CHECK (side IN ('buy', 'sell')),
+     date TEXT NOT NULL,
+     quantity INTEGER NOT NULL CHECK (quantity > 0),
+     unit_price INTEGER NOT NULL CHECK (unit_price > 0 AND unit_price % 100 = 0),
+     note TEXT CHECK (note IS NULL OR length(note) <= 200),
+     created_at INTEGER NOT NULL
+   );
+   CREATE INDEX transactions_by_asset ON transactions (asset_id, date, created_at);`,
 ];
 
 let opening: Promise<SQLiteDatabase> | null = null;

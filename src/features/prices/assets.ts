@@ -22,6 +22,8 @@ export type Asset = {
   color: ColorToken;
   /** Decimal places when a price is shown. */
   decimals: number;
+  /** Decimal places a quantity may have (002 data-model.md Asset.quantityDecimals). */
+  quantityDecimals: 0 | 2;
 };
 
 /** data-model.md Asset; array order is the list order (Asset.order). */
@@ -32,6 +34,7 @@ export const ASSETS: readonly Asset[] = [
     unit: 'currency',
     nameKey: 'asset.USD',
     color: 'asset1',
+    quantityDecimals: 2,
     decimals: 4,
   },
   {
@@ -40,6 +43,7 @@ export const ASSETS: readonly Asset[] = [
     unit: 'currency',
     nameKey: 'asset.EUR',
     color: 'asset2',
+    quantityDecimals: 2,
     decimals: 4,
   },
   {
@@ -48,6 +52,7 @@ export const ASSETS: readonly Asset[] = [
     unit: 'currency',
     nameKey: 'asset.GBP',
     color: 'asset3',
+    quantityDecimals: 2,
     decimals: 4,
   },
   {
@@ -56,6 +61,7 @@ export const ASSETS: readonly Asset[] = [
     unit: 'gram',
     nameKey: 'asset.GOLD_GRAM',
     color: 'assetGold',
+    quantityDecimals: 2,
     decimals: 2,
   },
   {
@@ -64,6 +70,7 @@ export const ASSETS: readonly Asset[] = [
     unit: 'coin',
     nameKey: 'asset.GOLD_QUARTER',
     color: 'assetGold',
+    quantityDecimals: 0,
     decimals: 0,
   },
   {
@@ -72,6 +79,7 @@ export const ASSETS: readonly Asset[] = [
     unit: 'coin',
     nameKey: 'asset.GOLD_HALF',
     color: 'assetGold',
+    quantityDecimals: 0,
     decimals: 0,
   },
   {
@@ -80,6 +88,7 @@ export const ASSETS: readonly Asset[] = [
     unit: 'coin',
     nameKey: 'asset.GOLD_FULL',
     color: 'assetGold',
+    quantityDecimals: 0,
     decimals: 0,
   },
   {
@@ -88,6 +97,7 @@ export const ASSETS: readonly Asset[] = [
     unit: 'coin',
     nameKey: 'asset.GOLD_REPUBLIC',
     color: 'assetGold',
+    quantityDecimals: 0,
     decimals: 0,
   },
 ];

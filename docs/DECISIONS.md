@@ -72,3 +72,8 @@ Hermes are about 7 MB, and about 6.5 MB is Jetpack Compose pulled in by `@expo/u
 dependency of `expo-router` used only for native stack toolbars. It cannot be dropped
 without changing navigation (excluding it crashes expo-router at start), so the choice of
 navigation library is to be revisited in the next feature's plan.
+
+**Update (002, 2026-12-12).** Navigation moved from Expo Router to React Navigation 7
+(002 research R1, constitution 1.1.1), which removes `@expo/ui` and Compose. A release
+APK is now 18.8 MB for arm64-v8a and 19.1 MB for x86_64, with transactions and the date
+picker included.

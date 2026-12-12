@@ -23,11 +23,15 @@ Spec'te olmayan bir şeyi kodlama. Belirsizlik varsa dur, kullanıcıya sor.
 
 ## Yapı
 ```
-app/                 Expo Router ekranları: (tabs)/index (Genel bakış), goals, settings
+index.ts, src/App.tsx Giriş ve kök: sağlayıcılar, açılış ekranı, fiyat eşitleme
+src/navigation/      React Navigation: RootStack (sekmeler + detay ekranları), Tabs
+src/screens/         Ekranlar: Overview, AssetDetail, Transactions, Prices, Goals, Settings
 src/shared/          Uygulama geneli: theme (DESIGN.md token'ları), i18n (tr/en),
                      money (Minor4 tam sayı para), db (SQLite + migration), components
 src/features/prices/ Fiyat katmanı: sources/ (her kaynak bir adaptör), http.ts (ağa
                      çıkan TEK dosya), refresh (yedekleme), cache, store, components
+src/features/ledger/ İşlemler ve varlıklar: fraction (BigInt tam kesir), ledger (ortalama
+                     maliyet, satış kuralı), holdings, input, format, repository, store
 scripts/             build-icon.py: ikon ve açılış görseli token'lardan çizilir
 specs/NNN-…/         Spec Kit belgeleri
 ```
@@ -36,6 +40,9 @@ specs/NNN-…/         Spec Kit belgeleri
 - Renk, yazı tipi, boyut yalnızca `src/shared/theme/` içinden gelir.
 - Uygulama adı tek kaynakta: `src/shared/product.json`. Ad tasarıma yansımaz.
 - Para float değil, Minor4 tam sayı (1/10.000 ₺); kaynak metninden doğrudan ayrıştırılır.
+  Hesaplar BigInt kesirle tamdır, yuvarlama yalnızca gösterimde (`ledger/format.ts`).
+- Varlıklar saklanmaz, her seferinde işlemlerden türetilir; satış, o tarihteki miktarı
+  aşamaz (`ledger.ts` `applyChange`, her ekleme/düzenleme/silmeden önce).
 - F-Droid'de yayınlanacak: Google bağımlılığı yok (Play Services, Firebase, Play Core,
   analitik/çökme SDK'sı yok), her bağımlılık özgür yazılım. Yeni paket eklemeden önce
   kontrol et (`docs/DECISIONS.md` D7). APK boyutunu gözet (D8).

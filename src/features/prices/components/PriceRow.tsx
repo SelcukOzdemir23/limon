@@ -23,14 +23,14 @@ export function PriceRow({ asset, quote, now }: Props) {
       <View
         style={[styles.row, { borderBottomColor: c.line }]}
         accessible
-        accessibilityLabel={t('overview.rowMissingA11y', { name })}
+        accessibilityLabel={t('prices.rowMissingA11y', { name })}
       >
         <View style={[styles.swatch, { backgroundColor: c[asset.color] }]} />
         <Text variant="title" style={styles.name}>
           {name}
         </Text>
         <Text variant="caption" color="inkDim">
-          {t('overview.missing')}
+          {t('prices.missing')}
         </Text>
       </View>
     );
@@ -46,7 +46,7 @@ export function PriceRow({ asset, quote, now }: Props) {
       style={[styles.row, { borderBottomColor: c.line }]}
       accessible
       accessibilityLabel={
-        t('overview.rowA11y', { name, bid, ask, source }) +
+        t('prices.rowA11y', { name, bid, ask, source }) +
         (stale ? ` ${formatAge(locale, ageOf(quote.fetchedAt, now))}.` : '')
       }
     >

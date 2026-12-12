@@ -54,7 +54,7 @@ module.exports = [
   },
   {
     // DESIGN.md §9: colors and fonts come only from theme tokens.
-    files: ['app/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/shared/theme/**', '**/*.test.ts', '**/*.test.tsx'],
     rules: {
       'no-restricted-syntax': [

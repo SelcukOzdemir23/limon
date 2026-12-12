@@ -1,6 +1,8 @@
 <!--
 Sync Impact Report
-- Version: 1.0.0 → 1.1.0 (MINOR: rules added to Principle I and to scope)
+- Version: 1.1.0 → 1.1.1 (PATCH: stack line, Expo Router → React Navigation; owner
+  approved 2026-12-11, see specs/002-transactions-holdings/research.md R1)
+- Earlier, 1.0.0 → 1.1.0 (MINOR: rules added to Principle I and to scope)
 - Principle I: Google-free / F-Droid-ready dependencies
 - Technical constraints: per-ABI, shrunk release builds; size budget
 - Scope: F-Droid is a distribution target; name/UI may change; possible growth into
@@ -142,7 +144,7 @@ needed, neither should become busywork.
 
 - Platform: Android only, minimum Android 10 (API 29).
 - Stack:
-  - Expo SDK 56 (prebuild), React Native 0.85, TypeScript, Expo Router, Zustand
+  - Expo SDK 56 (prebuild), React Native 0.85, TypeScript, React Navigation, Zustand
   - Storage: on-device SQLite (`expo-sqlite`)
   - Quality: Jest, ESLint + Prettier
 - Android builds use JDK 17. Machine-specific paths MUST NOT be committed.
@@ -211,4 +213,4 @@ needed, neither should become busywork.
 - Every plan MUST pass the Constitution Check. Every PR review MUST confirm compliance.
   Any deviation MUST be justified in the plan's Complexity Tracking.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
+**Version**: 1.1.1 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11

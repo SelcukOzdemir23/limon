@@ -10,7 +10,7 @@ import { useTheme } from '@/shared/theme/useTheme';
 import { assetById } from '@/features/prices/assets';
 import { SOURCES } from '@/features/prices/sources';
 
-export default function Settings() {
+export function SettingsScreen() {
   const { c } = useTheme();
   const { t } = useI18n();
   const version = Constants.expoConfig?.version ?? '';
