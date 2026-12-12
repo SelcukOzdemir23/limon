@@ -28,7 +28,7 @@ export function PricesScreen() {
       refreshing={refreshing}
       onRefresh={() => void refresh()}
       colors={[c.ink]}
-      progressBackgroundColor={c.surface}
+      progressBackgroundColor={c.tint}
       accessibilityLabel={t('prices.refreshing')}
     />
   );

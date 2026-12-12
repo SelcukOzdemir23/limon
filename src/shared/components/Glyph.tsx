@@ -11,6 +11,7 @@ export type GlyphName =
   | 'ring'
   | 'link'
   | 'add'
+  | 'check'
   | 'back'
   | 'next';
 
@@ -59,6 +60,7 @@ export function Glyph({
       {name === 'ring' && <Circle cx={11} cy={11} r={4} {...stroke} />}
       {name === 'link' && <Path d="M8 14l7-7M10 6h5v5" {...stroke} />}
       {name === 'add' && <Path d="M11 5v12M5 11h12" {...stroke} />}
+      {name === 'check' && <Path d="M5 11.5l4 4 8-9" {...stroke} strokeWidth={2.5} />}
       {name === 'back' && <Path d="M13 5l-6 6 6 6" {...stroke} />}
       {name === 'next' && <Path d="M9 5l6 6-6 6" {...stroke} />}
       {name === 'flat' && <Path d="M5 11h12" {...stroke} />}

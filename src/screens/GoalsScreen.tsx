@@ -1,7 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button } from '@/shared/components/Button';
-import { Fab } from '@/shared/components/Fab';
 import { Screen } from '@/shared/components/Screen';
 import { Text } from '@/shared/components/Text';
 import { UndoSnackbar } from '@/shared/components/UndoSnackbar';
@@ -11,6 +10,7 @@ import { radius, space } from '@/shared/theme/tokens';
 import { GoalBlock } from '@/features/goals/components/GoalBlock';
 import { GoalSheet, type GoalSheetMode } from '@/features/goals/components/GoalSheet';
 import { useGoalProgress, useGoals } from '@/features/goals/store';
+import { useAdd } from '@/navigation/chrome';
 
 /** Goals tab: goals counted in their own unit (004 spec FR-001). */
 export function GoalsScreen() {
@@ -18,10 +18,19 @@ export function GoalsScreen() {
   const items = useGoalProgress();
   const lastDeleted = useGoals((s) => s.lastDeleted);
   const [sheet, setSheet] = useState<GoalSheetMode | null>(null);
+  // The bar's add button on this tab adds a goal (008 research R3).
+  const request = useAdd((s) => s.goalRequest);
+  const seen = useRef(request);
+  useEffect(() => {
+    if (request !== seen.current) {
+      seen.current = request;
+      setSheet({ kind: 'add' });
+    }
+  }, [request]);
 
   return (
     <View style={styles.grow}>
-      <Screen contentContainerStyle={items.length > 0 ? styles.fabRoom : undefined}>
+      <Screen contentContainerStyle={styles.list}>
         <Text variant="headline" accessibilityRole="header">
           {t('goals.title')}
         </Text>
@@ -40,7 +49,7 @@ export function GoalsScreen() {
             return (
               <SwipeRow
                 key={goal.id}
-                radius={radius.block}
+                radius={radius.row}
                 editLabel={t('swipe.edit')}
                 deleteLabel={t('swipe.delete')}
                 onEdit={edit}
@@ -57,9 +66,6 @@ export function GoalsScreen() {
           })
         )}
       </Screen>
-      {items.length > 0 ? (
-        <Fab label={t('goals.add')} onPress={() => setSheet({ kind: 'add' })} bottom={space[5]} />
-      ) : null}
       <GoalSheet mode={sheet} onClose={() => setSheet(null)} />
       <UndoSnackbar
         token={lastDeleted}
@@ -74,5 +80,6 @@ export function GoalsScreen() {
 const styles = StyleSheet.create({
   grow: { flex: 1 },
   empty: { gap: space[5] },
-  fabRoom: { paddingBottom: space[9] + space[5] },
+  // Stacked rows, 12dp apart (DESIGN.md goal row).
+  list: { gap: space[3] },
 });

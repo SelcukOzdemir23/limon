@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AddButton } from '@/shared/components/AddButton';
 import { Screen } from '@/shared/components/Screen';
 import { ScreenHeader } from '@/shared/components/ScreenHeader';
 import { Text } from '@/shared/components/Text';
@@ -8,6 +9,8 @@ import { useI18n } from '@/shared/i18n';
 import { space, touchTarget } from '@/shared/theme/tokens';
 import { useTheme } from '@/shared/theme/useTheme';
 import { useLargeText } from '@/shared/useLargeText';
+import { formatLira } from '@/shared/money/minor4';
+import { usePrices } from '@/features/prices/store';
 import { assetById } from '@/features/prices/assets';
 import { isZero, type Fraction } from '@/features/ledger/fraction';
 import { ledgerOrder } from '@/features/ledger/ledger';
@@ -23,12 +26,12 @@ import { gapText, unitMoney } from '@/features/yardstick/components/money';
 import { useUnitHoldings, useYardstick } from '@/features/yardstick/store';
 import type { RootStackParamList } from '@/navigation/types';
 
+/** One cell of the 2×2 key figures: label over figure, no box (DESIGN.md asset page). */
 function Fact({ label, children }: { label: string; children: ReactNode }) {
-  const { c } = useTheme();
   const large = useLargeText();
   return (
-    <View style={[styles.fact, large && styles.stacked, { borderBottomColor: c.line }]}>
-      <Text color="inkDim" style={large ? null : styles.factLabel}>
+    <View style={[styles.cell, large && styles.cellFull]}>
+      <Text variant="caption" color="inkDim">
         {label}
       </Text>
       {children}
@@ -41,9 +44,12 @@ export function AssetDetailScreen({
   route,
 }: NativeStackScreenProps<RootStackParamList, 'AssetDetail'>) {
   const i18n = useI18n();
-  const { t } = i18n;
+  const { t, locale } = i18n;
   const asset = route.params.asset;
   const [sheet, setSheet] = useState<SheetMode | null>(null);
+  const { c } = useTheme();
+  const quote = usePrices((s) => s.quotes.get(asset));
+  const info = assetById(asset);
   const [approxOpen, setApproxOpen] = useState(false);
   // Why a swipe-delete was refused (007 FR-003), shown where the eye is: at the bottom.
   const [refused, setRefused] = useState<{ text: string } | null>(null);
@@ -61,58 +67,69 @@ export function AssetDetailScreen({
   return (
     <View style={styles.grow}>
       <Screen>
-        <ScreenHeader title={t(assetById(asset).nameKey)} />
+        <ScreenHeader title={t(info.nameKey)} field={info.field} />
         {holding ? (
-          <View>
-            <Fact label={t('detail.quantity')}>
-              <Text variant="figureM">{quantityText(i18n, asset, holding.quantity)}</Text>
-            </Fact>
+          <View style={styles.facts}>
             {holding.quantity > 0n ? (
-              <>
+              <View>
+                <Text variant="caption" color="inkDim">
+                  {t('detail.value')}
+                </Text>
+                <Text variant="figureXl" numberOfLines={1} adjustsFontSizeToFit>
+                  {holding.value ? money(holding.value) : t('prices.missing')}
+                </Text>
+              </View>
+            ) : (
+              <Text color="inkDim">{t('detail.none')}</Text>
+            )}
+            <View style={styles.grid}>
+              <Fact label={t('detail.quantity')}>
+                <Text variant="figureM">{quantityText(i18n, asset, holding.quantity)}</Text>
+              </Fact>
+              {holding.quantity > 0n && holding.averageCost ? (
+                <Fact label={t('detail.average')}>
+                  <Text variant="figureM">{money(holding.averageCost, holding.approximate)}</Text>
+                </Fact>
+              ) : null}
+              {holding.quantity > 0n ? (
                 <Fact label={t('detail.cost')}>
                   <Text variant="figureM">{money(holding.cost, holding.approximate)}</Text>
                 </Fact>
-                {holding.averageCost ? (
-                  <Fact label={t('detail.average')}>
-                    <Text variant="figureM">{money(holding.averageCost, holding.approximate)}</Text>
-                  </Fact>
-                ) : null}
-                <Fact label={t('detail.value')}>
-                  <Text variant="figureM">
-                    {holding.value ? money(holding.value) : t('prices.missing')}
-                  </Text>
-                </Fact>
-                {holding.gain ? (
-                  <Fact label={t('detail.gain')}>
-                    <GainText
-                      gain={holding.gain}
-                      percent={holding.gainPercent}
-                      variant="label"
-                      unit={unit}
-                      approximate={holding.approximate}
-                    />
-                  </Fact>
-                ) : null}
-              </>
-            ) : (
-              <Text color="inkDim" style={styles.none}>
-                {t('detail.none')}
-              </Text>
-            )}
-            {rows.some((r) => r.side === 'sell') ? (
-              <Fact label={t('detail.realised')}>
-                {!holding.realised || isZero(holding.realised) ? (
-                  <Text variant="figureM">{money(holding.realised, holding.approximate)}</Text>
-                ) : (
+              ) : null}
+              {holding.quantity > 0n && holding.gain ? (
+                <Fact label={t('detail.gain')}>
                   <GainText
-                    gain={holding.realised}
-                    percent={null}
+                    gain={holding.gain}
+                    percent={holding.gainPercent}
                     variant="label"
                     unit={unit}
                     approximate={holding.approximate}
                   />
-                )}
-              </Fact>
+                </Fact>
+              ) : null}
+              {rows.some((r) => r.side === 'sell') ? (
+                <Fact label={t('detail.realised')}>
+                  {!holding.realised || isZero(holding.realised) ? (
+                    <Text variant="figureM">{money(holding.realised, holding.approximate)}</Text>
+                  ) : (
+                    <GainText
+                      gain={holding.realised}
+                      percent={null}
+                      variant="label"
+                      unit={unit}
+                      approximate={holding.approximate}
+                    />
+                  )}
+                </Fact>
+              ) : null}
+            </View>
+            {quote ? (
+              <Text variant="caption" color="inkDim" tabular>
+                {t('detail.today', {
+                  bid: formatLira(quote.bid, info.decimals, locale),
+                  ask: formatLira(quote.ask, info.decimals, locale),
+                })}
+              </Text>
             ) : null}
             {holding.approximate ? (
               <Pressable
@@ -133,6 +150,7 @@ export function AssetDetailScreen({
             {t('detail.transactions')}
           </Text>
           {rows.length === 0 ? <Text color="inkDim">{t('transactions.empty')}</Text> : null}
+          <View style={[styles.rule, { backgroundColor: c.line }]} />
           {rows.map((tx) => {
             const edit = () => setSheet({ kind: 'edit', tx });
             const remove = async () => {
@@ -155,6 +173,7 @@ export function AssetDetailScreen({
           })}
         </View>
       </Screen>
+      <AddButton label={t('overview.add')} onPress={() => setSheet({ kind: 'add', asset })} />
       <TransactionSheet mode={sheet} onClose={() => setSheet(null)} />
       <ApproxSheet
         bases={holding?.bases ?? []}
@@ -179,17 +198,11 @@ export function AssetDetailScreen({
 
 const styles = StyleSheet.create({
   grow: { flex: 1 },
-  fact: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space[3],
-    minHeight: 48,
-    paddingVertical: space[2],
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  factLabel: { flex: 1 },
-  stacked: { flexDirection: 'column', alignItems: 'flex-start' },
-  none: { paddingVertical: space[3] },
+  facts: { gap: space[4] },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: space[4] },
+  cell: { width: '50%', paddingRight: space[3], gap: 2 },
+  cellFull: { width: '100%' },
   approx: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
   section: { paddingBottom: space[2] },
+  rule: { height: StyleSheet.hairlineWidth },
 });

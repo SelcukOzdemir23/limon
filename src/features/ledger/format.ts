@@ -108,6 +108,12 @@ export function toIsoDate(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/** The local calendar day before `date` (`YYYY-MM-DD`), for the sheet's "Dün" chip. */
+export function dayBefore(date: string): string {
+  const d = fromIsoDate(date);
+  return toIsoDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+}
+
 /** `YYYY-MM-DD` → a local Date at midnight. */
 export function fromIsoDate(date: string): Date {
   const [y = 0, m = 1, d = 1] = date.split('-').map(Number);

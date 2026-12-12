@@ -14,7 +14,7 @@ type Props = { asset: Asset; quote: Quote | undefined; now: number };
 
 /** One asset: bid as the figure, ask beside it, its source and, when old, its age. */
 export function PriceRow({ asset, quote, now }: Props) {
-  const { c } = useTheme();
+  const { c, f } = useTheme();
   const { t, locale } = useI18n();
   const name = t(asset.nameKey);
 
@@ -25,7 +25,7 @@ export function PriceRow({ asset, quote, now }: Props) {
         accessible
         accessibilityLabel={t('prices.rowMissingA11y', { name })}
       >
-        <View style={[styles.swatch, { backgroundColor: c[asset.color] }]} />
+        <View style={[styles.swatch, { backgroundColor: f[asset.field].text }]} />
         <Text variant="title" style={styles.name}>
           {name}
         </Text>
@@ -50,7 +50,7 @@ export function PriceRow({ asset, quote, now }: Props) {
         (stale ? ` ${formatAge(locale, ageOf(quote.fetchedAt, now))}.` : '')
       }
     >
-      <View style={[styles.swatch, { backgroundColor: c[asset.color] }]} />
+      <View style={[styles.swatch, { backgroundColor: f[asset.field].text }]} />
       <View style={styles.name}>
         <Text variant="title">{name}</Text>
         <View style={styles.meta}>

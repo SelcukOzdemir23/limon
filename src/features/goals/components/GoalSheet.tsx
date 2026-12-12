@@ -4,11 +4,11 @@ import { BottomSheet } from '@/shared/components/BottomSheet';
 import { Button } from '@/shared/components/Button';
 import { DateField } from '@/shared/components/DateField';
 import { Field } from '@/shared/components/Field';
-import { SegmentedControl } from '@/shared/components/SegmentedControl';
+import { AssetChips } from '@/features/prices/components/AssetChips';
 import { Text } from '@/shared/components/Text';
 import { useI18n, type I18n, type MessageKey } from '@/shared/i18n';
 import { space, touchTarget } from '@/shared/theme/tokens';
-import { ASSETS, assetById, type AssetId } from '@/features/prices/assets';
+import { assetById, type AssetId } from '@/features/prices/assets';
 import { toInputText, type InputError } from '@/features/ledger/input';
 import { NAME_MAX, validateGoal, type GoalErrors } from '../progress';
 import { useGoals } from '../store';
@@ -133,18 +133,7 @@ export function GoalSheet({ mode, onClose }: { mode: GoalSheetMode | null; onClo
               : null
         }
       />
-      <View style={styles.group}>
-        <Text variant="label" color="inkDim">
-          {t('goal.asset')}
-        </Text>
-        <SegmentedControl
-          wrap
-          label={t('goal.asset')}
-          value={asset}
-          onChange={setAsset}
-          options={ASSETS.map((a) => ({ value: a.id, label: t(a.nameKey) }))}
-        />
-      </View>
+      <AssetChips label={t('goal.asset')} value={asset} onChange={setAsset} />
       <Field
         label={t('goal.targetIn', { unit: unitLabel(i18n, asset) })}
         value={target}

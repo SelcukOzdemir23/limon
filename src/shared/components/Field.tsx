@@ -41,43 +41,72 @@ export function Field({
   hint,
   error,
   tabular,
+  suffix,
+  large,
   ...input
 }: TextInputProps & {
   label: string;
   hint?: string | null;
   error?: string | null;
   tabular?: boolean;
+  /** The unit shown inside the field after the number ("adet", "gr", "USD"). */
+  suffix?: string;
+  /** The figure-l size, for the quantity in the transaction sheet. */
+  large?: boolean;
 }) {
   const { c } = useTheme();
   const [focused, setFocused] = useState(false);
+  const field = (
+    <TextInput
+      accessibilityLabel={[label, suffix, error].filter(Boolean).join('. ')}
+      placeholderTextColor={c.inkDim}
+      selectionColor={c.ink}
+      cursorColor={c.ink}
+      underlineColorAndroid="transparent"
+      maxFontSizeMultiplier={1.5}
+      {...input}
+      onFocus={(e) => {
+        setFocused(true);
+        input.onFocus?.(e);
+      }}
+      onBlur={(e) => {
+        setFocused(false);
+        input.onBlur?.(e);
+      }}
+      style={[
+        styles.input,
+        tabular ? styles.tabular : null,
+        large ? styles.large : null,
+        suffix
+          ? [styles.inner, { color: c.ink }]
+          : {
+              backgroundColor: c.tint,
+              color: c.ink,
+              borderColor: focused ? c.ink : error ? c.loss : 'transparent',
+            },
+      ]}
+    />
+  );
   return (
     <FieldFrame label={label} hint={hint} error={error}>
-      <TextInput
-        accessibilityLabel={error ? `${label}. ${error}` : label}
-        placeholderTextColor={c.inkDim}
-        selectionColor={c.ink}
-        cursorColor={c.ink}
-        underlineColorAndroid="transparent"
-        maxFontSizeMultiplier={1.5}
-        {...input}
-        onFocus={(e) => {
-          setFocused(true);
-          input.onFocus?.(e);
-        }}
-        onBlur={(e) => {
-          setFocused(false);
-          input.onBlur?.(e);
-        }}
-        style={[
-          styles.input,
-          tabular ? styles.tabular : null,
-          {
-            backgroundColor: c.tint,
-            color: c.ink,
-            borderColor: focused ? c.ink : error ? c.loss : 'transparent',
-          },
-        ]}
-      />
+      {suffix ? (
+        <View
+          style={[
+            styles.row,
+            {
+              backgroundColor: c.tint,
+              borderColor: focused ? c.ink : error ? c.loss : 'transparent',
+            },
+          ]}
+        >
+          {field}
+          <Text variant={large ? 'title' : 'body'} color="inkDim" maxFontSizeMultiplier={1.5}>
+            {suffix}
+          </Text>
+        </View>
+      ) : (
+        field
+      )}
     </FieldFrame>
   );
 }
@@ -93,4 +122,18 @@ const styles = StyleSheet.create({
     fontSize: typeScale.body.fontSize,
   },
   tabular: { fontVariant: ['tabular-nums'] },
+  large: {
+    fontFamily: typeScale.figureL.fontFamily,
+    fontSize: typeScale.figureL.fontSize,
+    letterSpacing: typeScale.figureL.letterSpacing,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: radius.input,
+    borderWidth: 2,
+    paddingRight: space[4],
+    gap: space[2],
+  },
+  inner: { flex: 1, borderWidth: 0, borderColor: 'transparent' },
 });

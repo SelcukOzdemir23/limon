@@ -36,8 +36,8 @@ const config: ExpoConfig = {
     [
       'expo-font',
       {
-        fonts: ['400Regular', '500Medium', '600SemiBold'].map(
-          (w) => `node_modules/@expo-google-fonts/geist/${w}/Geist_${w}.ttf`,
+        fonts: ['400Regular', '600SemiBold', '800ExtraBold'].map(
+          (w) => `node_modules/@expo-google-fonts/nunito/${w}/Nunito_${w}.ttf`,
         ),
       },
     ],
@@ -47,8 +47,8 @@ const config: ExpoConfig = {
       {
         image: './assets/splash-light.png',
         imageWidth: 160,
-        backgroundColor: '#F6F6F3',
-        dark: { image: './assets/splash-dark.png', backgroundColor: '#0F1113' },
+        backgroundColor: '#FFFFFF',
+        dark: { image: './assets/splash-dark.png', backgroundColor: '#0F0F0E' },
       },
     ],
     [

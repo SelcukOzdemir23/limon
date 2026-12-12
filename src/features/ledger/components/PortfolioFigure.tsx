@@ -4,7 +4,6 @@ import { Text } from '@/shared/components/Text';
 import { useI18n } from '@/shared/i18n';
 import { space, touchTarget } from '@/shared/theme/tokens';
 import { assetById, type AssetId } from '@/features/prices/assets';
-import { SourceStamp } from '@/features/prices/components/SourceStamp';
 import type { Contrast } from '@/features/yardstick/contrast';
 import type { UnitSummary } from '@/features/yardstick/convert';
 import { ContrastLine } from '@/features/yardstick/components/ContrastLine';
@@ -13,27 +12,21 @@ import { GainText } from './GainText';
 import { gainSpoken } from './text';
 
 /**
- * DESIGN.md overview figure: label, total in figure-xl, change line, contrast line,
- * source stamp; all in the chosen unit (003 spec FR-003). `control` (the yardstick
- * switch) sits right under the change line, above every line that comes and goes, so
- * it never moves when the unit changes.
+ * DESIGN.md overview header: label, total in figure-xl, then one row with the change on
+ * the left and `control` (the yardstick switch) on the right; the contrast line and
+ * notes only when true. All in the chosen unit (003 spec FR-003). The source stamp
+ * lives under the map.
  */
 export function PortfolioFigure({
   summary,
   contrast,
   loadingHistory,
-  offline,
-  now,
-  onStampPress,
   onApproxPress,
   control,
 }: {
   summary: UnitSummary;
   contrast: Contrast | null;
   loadingHistory: boolean;
-  offline: boolean;
-  now: number;
-  onStampPress: () => void;
   onApproxPress: () => void;
   control: ReactNode;
 }) {
@@ -47,6 +40,7 @@ export function PortfolioFigure({
   // Lira needs some asset price; another unit also needs its own price today.
   const priced = summary.priced && (summary.quotes.length > 0 || summary.value.n !== 0n);
   const value = unitMoney(i18n, summary.value, unit);
+  const [whole, fraction] = splitFraction(value);
   // No holding has a cost in the unit yet: there is no gain to show at all.
   const allMissing = summary.missingCost.length > 0 && summary.cost.n === 0n;
   const firstGap = summary.missingCost[0]?.gap;
@@ -65,10 +59,7 @@ export function PortfolioFigure({
 
   return (
     <View style={styles.figure}>
-      <View
-        accessible
-        accessibilityLabel={priced ? `${t('overview.a11y', { value })} ${gainSentence}` : noPrice}
-      >
+      <View accessible accessibilityLabel={priced ? `${t('overview.a11y', { value })}` : noPrice}>
         <Text variant="label" color="inkDim">
           {t('overview.label', { unit: t(`yard.${unit}.in`) })}
         </Text>
@@ -78,23 +69,43 @@ export function PortfolioFigure({
           numberOfLines={1}
           adjustsFontSizeToFit
         >
-          {priced ? value : noPrice}
+          {priced ? (
+            <>
+              {whole}
+              {fraction ? (
+                <Text variant="title" color="inkDim" style={styles.fraction}>
+                  {fraction}
+                </Text>
+              ) : null}
+            </>
+          ) : (
+            noPrice
+          )}
         </Text>
-        {priced && allMissing && firstGap ? (
-          <Text variant="figureM" color="inkDim">
-            {gapText(i18n, firstGap)}
-          </Text>
-        ) : priced ? (
-          <GainText
-            gain={summary.gain}
-            percent={summary.gainPercent}
-            variant="figureM"
-            unit={unit}
-            approximate={summary.approximate}
-          />
-        ) : null}
       </View>
-      {control}
+      <View style={styles.row}>
+        <View
+          style={styles.change}
+          accessible={priced}
+          accessibilityLabel={priced ? gainSentence : undefined}
+        >
+          {priced && allMissing && firstGap ? (
+            <Text variant="label" color="inkDim">
+              {gapText(i18n, firstGap)}
+            </Text>
+          ) : priced ? (
+            <GainText
+              fit
+              gain={summary.gain}
+              percent={summary.gainPercent}
+              variant="label"
+              unit={unit}
+              approximate={summary.approximate}
+            />
+          ) : null}
+        </View>
+        {control}
+      </View>
       {contrast ? <ContrastLine contrast={contrast} unit={unit} /> : null}
       {loadingHistory && notYet.length > 0 ? (
         <Text variant="caption" color="inkDim">
@@ -123,12 +134,29 @@ export function PortfolioFigure({
           </Text>
         </Pressable>
       ) : null}
-      <SourceStamp quotes={summary.quotes} offline={offline} now={now} onPress={onStampPress} />
     </View>
   );
 }
 
+/**
+ * "2.601.336,57 ₺" → ["2.601.336", ",57 ₺"]: the kuruş and unit are set smaller (DESIGN.md
+ * overview header). Only a one- or two-digit tail counts, so "1.000" stays whole.
+ */
+export function splitFraction(text: string): [string, string] {
+  const m = /^(.*\d)([.,]\d{1,2}(?!\d).*)$/.exec(text);
+  return m ? [m[1]!, m[2]!] : [text, ''];
+}
+
 const styles = StyleSheet.create({
+  fraction: { fontSize: 22, letterSpacing: 0 },
   figure: { gap: space[2] },
+  row: {
+    // One line always: the switch stays put on the right whatever the change text is.
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space[2],
+  },
+  change: { flex: 1, minWidth: 0 },
   approx: { minHeight: touchTarget, justifyContent: 'center', alignSelf: 'flex-start' },
 });

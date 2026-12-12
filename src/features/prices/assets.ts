@@ -1,4 +1,4 @@
-import type { ColorToken } from '@/shared/theme/tokens';
+import type { FieldToken } from '@/shared/theme/tokens';
 import type { MessageKey } from '@/shared/i18n';
 
 export const ASSET_IDS = [
@@ -19,7 +19,8 @@ export type Asset = {
   kind: 'currency' | 'gold';
   unit: 'currency' | 'gram' | 'coin';
   nameKey: MessageKey;
-  color: ColorToken;
+  /** Its map field (DESIGN.md §2, 008 contracts/fields.md). */
+  field: FieldToken;
   /** Decimal places when a price is shown. */
   decimals: number;
   /** Decimal places a quantity may have (002 data-model.md Asset.quantityDecimals). */
@@ -33,7 +34,7 @@ export const ASSETS: readonly Asset[] = [
     kind: 'currency',
     unit: 'currency',
     nameKey: 'asset.USD',
-    color: 'asset1',
+    field: 'usd',
     quantityDecimals: 2,
     decimals: 4,
   },
@@ -42,7 +43,7 @@ export const ASSETS: readonly Asset[] = [
     kind: 'currency',
     unit: 'currency',
     nameKey: 'asset.EUR',
-    color: 'asset2',
+    field: 'eur',
     quantityDecimals: 2,
     decimals: 4,
   },
@@ -51,7 +52,7 @@ export const ASSETS: readonly Asset[] = [
     kind: 'currency',
     unit: 'currency',
     nameKey: 'asset.GBP',
-    color: 'asset3',
+    field: 'gbp',
     quantityDecimals: 2,
     decimals: 4,
   },
@@ -60,7 +61,7 @@ export const ASSETS: readonly Asset[] = [
     kind: 'gold',
     unit: 'gram',
     nameKey: 'asset.GOLD_GRAM',
-    color: 'assetGold',
+    field: 'goldGram',
     quantityDecimals: 2,
     decimals: 2,
   },
@@ -69,7 +70,7 @@ export const ASSETS: readonly Asset[] = [
     kind: 'gold',
     unit: 'coin',
     nameKey: 'asset.GOLD_QUARTER',
-    color: 'assetGold',
+    field: 'goldCoin',
     quantityDecimals: 0,
     decimals: 0,
   },
@@ -78,7 +79,7 @@ export const ASSETS: readonly Asset[] = [
     kind: 'gold',
     unit: 'coin',
     nameKey: 'asset.GOLD_HALF',
-    color: 'assetGold',
+    field: 'goldCoin',
     quantityDecimals: 0,
     decimals: 0,
   },
@@ -87,7 +88,7 @@ export const ASSETS: readonly Asset[] = [
     kind: 'gold',
     unit: 'coin',
     nameKey: 'asset.GOLD_FULL',
-    color: 'assetGold',
+    field: 'goldCoin',
     quantityDecimals: 0,
     decimals: 0,
   },
@@ -96,7 +97,7 @@ export const ASSETS: readonly Asset[] = [
     kind: 'gold',
     unit: 'coin',
     nameKey: 'asset.GOLD_REPUBLIC',
-    color: 'assetGold',
+    field: 'goldCoin',
     quantityDecimals: 0,
     decimals: 0,
   },
