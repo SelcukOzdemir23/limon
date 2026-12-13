@@ -14,6 +14,11 @@ collection. See what they are worth today, and whether they really beat inflatio
 ![No tracking](https://img.shields.io/badge/tracking-none-151515)
 ![Languages](https://img.shields.io/badge/languages-T%C3%BCrk%C3%A7e%20%C2%B7%20English-151515)
 
+**[Website](https://selcukozdemir23.github.io/mihenk/)** ·
+**[Download](https://github.com/SelcukOzdemir23/mihenk/releases/latest)** ·
+[Türkçe site](https://selcukozdemir23.github.io/mihenk/) ·
+[English site](https://selcukozdemir23.github.io/mihenk/en/)
+
 </div>
 
 <p align="center">

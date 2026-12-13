@@ -2,7 +2,7 @@
 // SITE_BASE must match the GitHub repository name.
 import { defineConfig } from 'astro/config';
 
-const base = process.env.SITE_BASE ?? '/limon/';
+const base = process.env.SITE_BASE ?? '/mihenk/';
 
 export default defineConfig({
   site: 'https://selcukozdemir23.github.io',

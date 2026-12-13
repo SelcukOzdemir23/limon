@@ -1,6 +1,6 @@
 // Page copy in both languages. Voice per DESIGN.md: direct (sen / you), short, no hype.
 
-export const REPO = 'https://github.com/SelcukOzdemir23/limon';
+export const REPO = 'https://github.com/SelcukOzdemir23/mihenk';
 export const RELEASES = `${REPO}/releases/latest`;
 
 export type Lang = 'tr' | 'en';

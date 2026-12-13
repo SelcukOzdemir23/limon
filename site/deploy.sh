@@ -6,7 +6,7 @@ set -euo pipefail
 site=$(cd "$(dirname "$0")" && pwd)
 repo=$(dirname "$site")
 cd "$site"
-: "${SITE_BASE:=/limon/}"
+: "${SITE_BASE:=/mihenk/}"
 export SITE_BASE
 npm ci --no-audit --no-fund
 npx astro build
