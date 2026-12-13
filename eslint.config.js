@@ -80,6 +80,7 @@ module.exports = [
       'build/',
       '.specify/',
       '.claude/',
+      'site/',
     ],
   },
 ];
