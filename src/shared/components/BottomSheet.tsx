@@ -43,6 +43,9 @@ export function BottomSheet({
       <KeyboardAvoidingView
         style={[styles.root, { paddingTop: insets.top + space[3] }]}
         behavior="padding"
+        // Only while the keyboard is up: inside an edge-to-edge Modal, Android can report
+        // a closed keyboard that still leaves the padding, lifting the sheet off the bottom.
+        enabled={keyboard}
       >
         <Pressable
           style={[StyleSheet.absoluteFill, { backgroundColor: c.scrim }]}
