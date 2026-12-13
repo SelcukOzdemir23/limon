@@ -3,15 +3,22 @@
 See your savings in your own measure. An Android app for tracking gold and foreign
 currency savings, with no account and no data collection. Free software under GPL-3.0.
 
-> In development. Record what you bought and sold of the US dollar, euro, British pound
-> and Turkish gold (gram, quarter, half, full, Republic coin), including purchases from
-> years ago at the price you paid, and see what it is worth today at live dealer prices.
-> Measure it all in Turkish lira, US dollars, euros or grams of gold: each purchase is
-> converted at the price of its own date, so a gain in lira that is a loss in gold says
-> so. Set goals in what you save ("20 quarters for a house", "5,000 EUR for a trip"),
-> counted from what you hold, never converted to lira. Export everything to a JSON file
-> you keep wherever you like, and import it on a new phone. The rest is on the
-> [roadmap](docs/ROADMAP.md).
+Record what you bought and sold of the US dollar, euro, British pound and Turkish gold
+(gram, quarter, half, full, Republic coin), including purchases from years ago at the
+price you paid, and see what it is worth today at live dealer prices, drawn as a map of
+your savings.
+
+- **Your yardstick.** Measure everything in Turkish lira, US dollars, euros or grams of
+  gold. Each purchase is converted at the price of its own date, so a gain in lira that
+  is a loss in gold says so.
+- **Against inflation.** In lira, see whether your savings beat rising prices: each
+  purchase is raised by Turkey's consumer price index from its month to today.
+- **Goals in their own unit.** "20 quarters for a house", "5,000 EUR for a trip", counted
+  from what you hold and never converted to lira.
+- **Your data.** Export everything to a JSON file you keep wherever you like, and import
+  it on a new phone.
+
+Türkçe and English, light and dark. What comes next is on the [roadmap](docs/ROADMAP.md).
 
 ## Privacy
 
@@ -38,6 +45,11 @@ every user (so it reveals nothing about your purchases):
 | [Frankfurter](https://frankfurter.dev) (ECB reference rates) | daily euro and dollar in lira since 2005 |
 | [datasets/gold-prices](https://github.com/datasets/gold-prices) (World Bank) | monthly world gold price |
 
+Inflation: Turkey's monthly consumer price index (HICP, all items, TurkStat data) as
+published by [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table)
+under CC BY 4.0. It ships inside the app and is refreshed before each release with
+`scripts/update-cpi.py`, so it needs no request.
+
 Gold bought before the app kept its own daily record is converted with the month's
 world gold price and dollar rate, and every such figure is marked approximate.
 
@@ -54,6 +66,7 @@ Expo (prebuild) + React Native + TypeScript, developed spec-first with
 - [`DESIGN.md`](DESIGN.md): the visual language
 - [`specs/`](specs/): one folder per feature with its spec, plan and tasks
 - [`docs/DECISIONS.md`](docs/DECISIONS.md): choices and their reasons
+- [`docs/RELEASE.md`](docs/RELEASE.md): the v1 release audit and the steps before each release
 
 ## Build
 
@@ -65,7 +78,7 @@ npx tsc --noEmit && npm run lint && npm test
 npx expo prebuild --platform android --clean
 npx expo run:android
 
-# release APK for one ABI (about 26 MB)
+# release APK for one ABI (about 19 MB)
 cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
 ```
 
