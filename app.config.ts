@@ -4,7 +4,7 @@ import product from './src/shared/product.json';
 const config: ExpoConfig = {
   name: product.name,
   slug: product.slug,
-  version: '0.1.0',
+  version: '1.0.0',
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   // Drawn by scripts/build-icon.py from the theme tokens.

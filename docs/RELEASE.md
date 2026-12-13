@@ -37,7 +37,7 @@ technical grounds. Three decisions belong to the owner (see "Decisions needed").
   still readable and reachable by scrolling. A later polish item.
 - `expo-dom-webview` is autolinked by `expo` although the app uses no DOM components.
   It is free software. The size cost is small, and it can be excluded later.
-- `versionName` is `0.1.0`, `versionCode` 1. To be set to 1.0.0 at release.
+- Version: 1.0.0, released 2026-12-13 as GitHub Release `v1.0.0`, with signed APKs for arm64-v8a, armeabi-v7a and x86_64 (CHANGELOG.md).
 
 ## Before every release
 
@@ -46,4 +46,6 @@ python3 scripts/update-cpi.py        # inflation index; commit if new months cam
 npm ci && npx tsc --noEmit && npm run lint && npm test
 npx expo prebuild --platform android --clean
 cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+# repeat for armeabi-v7a and x86_64, then: version in app.config.ts and package.json,
+# CHANGELOG.md, a tag vX.Y.Z on main and a GitHub Release with the APKs and SHA256SUMS
 ```
