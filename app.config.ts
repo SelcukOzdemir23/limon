@@ -32,6 +32,7 @@ const config: ExpoConfig = {
   experiments: { tsconfigPaths: true },
   plugins: [
     'expo-localization',
+    './plugins/withReleaseSigning',
     // Fonts are built into the app, so text renders on the first frame (SC-002).
     [
       'expo-font',

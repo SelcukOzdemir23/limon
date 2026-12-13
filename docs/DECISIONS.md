@@ -117,3 +117,19 @@ instead left React Native layouts measured at the old size, so that was rejected
 app now calls the dialogs through a thin wrapper (`backup/picker.ts`) that tells cancel,
 this case and other failures apart, and says plainly that reopening the app fixes it.
 Revisit when Expo fixes the registration.
+
+## D13. Release signing key outside the repository (2026-12-13)
+
+Release APKs are signed with the owner's key, created on 2026-12-13. It is an RSA 4096
+key, valid for 10,000 days, with alias `limon` and DN `CN=Limon`. Its certificate
+SHA-256 is
+`42:AF:07:59:BE:D8:BD:30:96:21:97:81:FD:59:A6:38:2A:5C:55:9B:8C:D7:56:12:23:34:5A:AD:7C:B0:1F:DE`.
+
+The keystore and its passwords never enter the repository:
+- The keystore lives on the build machine (`~/.config/limon/limon-release.jks`).
+- Its passwords are in `~/.gradle/gradle.properties`.
+- `plugins/withReleaseSigning.js` reads those Gradle properties at prebuild.
+
+Without the properties, a release build keeps the debug key, so anyone can build and
+test; F-Droid signs its own builds. **The keystore and password must be backed up.** If
+they are lost, installed copies can no longer be updated.
