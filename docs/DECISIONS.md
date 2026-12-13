@@ -120,16 +120,28 @@ Revisit when Expo fixes the registration.
 
 ## D13. Release signing key outside the repository (2026-12-13)
 
-Release APKs are signed with the owner's key, created on 2026-12-13. It is an RSA 4096
-key, valid for 10,000 days, with alias `limon` and DN `CN=Limon`. Its certificate
-SHA-256 is
-`42:AF:07:59:BE:D8:BD:30:96:21:97:81:FD:59:A6:38:2A:5C:55:9B:8C:D7:56:12:23:34:5A:AD:7C:B0:1F:DE`.
+Release APKs are signed with the owner's key: RSA 4096, valid 10,000 days, alias `mihenk`,
+DN `CN=Mihenk`. Its certificate SHA-256 is
+`B2:DB:54:DA:14:1C:2C:E0:22:9E:67:A3:7D:5E:A6:96:16:C2:8C:D8:BC:12:3B:CF:B3:05:78:BA:5D:6F:1F:0B`.
 
 The keystore and its passwords never enter the repository:
-- The keystore lives on the build machine (`~/.config/limon/limon-release.jks`).
-- Its passwords are in `~/.gradle/gradle.properties`.
-- `plugins/withReleaseSigning.js` reads those Gradle properties at prebuild.
+- The keystore lives on the build machine (`~/.config/mihenk/mihenk-release.jks`).
+- Its passwords are in `~/.gradle/gradle.properties`, as the `MIHENK_RELEASE_*`
+  properties.
+- `plugins/withReleaseSigning.js` reads those properties at prebuild.
 
-Without the properties, a release build keeps the debug key, so anyone can build and
-test; F-Droid signs its own builds. **The keystore and password must be backed up.** If
-they are lost, installed copies can no longer be updated.
+Without them, a release build keeps the debug key, so anyone can build and test; F-Droid
+signs its own builds. **The keystore and password must be backed up.** If they are lost,
+installed copies can no longer be updated.
+
+## D14. The app is called Mihenk (2026-12-13)
+
+The working name Limon became **Mihenk**, chosen by the owner. A mihenk taşı is a
+touchstone: the stone a jeweller streaks gold on to test what it is really worth.
+- The package id is `io.github.selcukozdemir23.mihenk`. It is fixed from v1 on.
+- Exports are now written as `mihenk-export`, and files exported as `limon-export` still
+  import.
+- Builds before the rename used the debug key and the old package id, so they install
+  beside the new app rather than updating it. Moving data means an export, then an
+  import.
+- Spec folders keep the old name where they were written; they are history.

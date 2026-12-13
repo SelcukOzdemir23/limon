@@ -7,8 +7,8 @@ import type { ImportError } from './format';
 export function errorText(error: ImportError, { t, locale }: Pick<I18n, 't' | 'locale'>): string {
   switch (error.code) {
     case 'notJson':
-    case 'notLimon':
-      return t('backup.errorNotLimon');
+    case 'notOurs':
+      return t('backup.errorNotOurs');
     case 'newer':
       return t('backup.errorNewer');
     case 'sale':

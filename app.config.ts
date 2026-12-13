@@ -16,7 +16,7 @@ const config: ExpoConfig = {
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
       monochromeImage: './assets/adaptive-monochrome.png',
-      backgroundColor: '#15171A',
+      backgroundColor: '#151515',
     },
     predictiveBackGestureEnabled: false,
     // Prices are the only network use (constitution I); nothing else is needed.

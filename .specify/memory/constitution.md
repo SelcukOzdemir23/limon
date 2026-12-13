@@ -12,9 +12,9 @@ Sync Impact Report
   money tracking noted
 - Templates: no changes needed. Follow-up: docs/ROADMAP.md row marked done
 -->
-# Limon Constitution
+# Mihenk Constitution
 
-Limon is an open-source (GPL-3.0), privacy-first, ad-free Android app for tracking personal
+Mihenk (working name Limon until 2026-12-13) is an open-source (GPL-3.0), privacy-first, ad-free Android app for tracking personal
 savings held in gold, foreign currency and similar assets. It serves people who save outside
 their local currency and want to know, honestly, what their savings are worth, without
 handing their finances to anyone. Its promise: see your savings in the yardstick you choose,
@@ -175,7 +175,7 @@ needed, neither should become busywork.
   - Play Store distribution
 - Distribution target: GitHub Releases first, then F-Droid. Every release MUST remain
   buildable from source for F-Droid.
-- Limon is also an R&D project; its scope is expected to move. Changing the scope lists is
+- Mihenk is also an R&D project; its scope is expected to move. Changing the scope lists is
   a MINOR amendment and only needs the owner's approval. The principles above are the
   part that stays fixed.
   - The name, icon, typeface and interface are not final and MAY change.

@@ -17,21 +17,25 @@ export type Backup = {
   dailyRecords: DailyRecord[];
 };
 
-export const FORMAT = 'limon-export';
+import product from '@/shared/product.json';
+
+export const FORMAT = `${product.slug}-export`;
+/** Files exported while the app was still called Limon (DECISIONS D14). */
+const LEGACY_FORMATS = ['limon-export'];
 export const VERSION = 1;
 
 /** Why a file was refused (contracts/export.md); `at` is 1-based within its list. */
 export type ImportError =
   | { code: 'notJson' }
-  | { code: 'notLimon' }
+  | { code: 'notOurs' }
   | { code: 'newer' }
   | { code: 'invalid'; list: 'transactions' | 'goals' | 'dailyRecords' | 'settings'; at: number }
   | { code: 'sale'; asset: Transaction['asset']; date: string };
 
 export type Parsed = { ok: true; backup: Backup } | { ok: false; error: ImportError };
 
-/** `limon-YYYY-MM-DD.json` for the given local date. */
-export const fileName = (isoDate: string) => `limon-${isoDate}.json`;
+/** `mihenk-YYYY-MM-DD.json` for the given local date. */
+export const fileName = (isoDate: string) => `${product.slug}-${isoDate}.json`;
 
 /** The file's text: indented so a person can read it, keys in a fixed order. */
 export function serialize(backup: Backup): string {
@@ -150,8 +154,12 @@ export function parse(text: string): Parsed {
   } catch {
     return { ok: false, error: { code: 'notJson' } };
   }
-  if (!isObj(raw) || raw.format !== FORMAT || !Number.isSafeInteger(raw.version)) {
-    return { ok: false, error: { code: 'notLimon' } };
+  if (
+    !isObj(raw) ||
+    (raw.format !== FORMAT && !LEGACY_FORMATS.includes(raw.format as string)) ||
+    !Number.isSafeInteger(raw.version)
+  ) {
+    return { ok: false, error: { code: 'notOurs' } };
   }
   if ((raw.version as number) > VERSION) return { ok: false, error: { code: 'newer' } };
   if (
@@ -159,7 +167,7 @@ export function parse(text: string): Parsed {
     typeof raw.exportedAt !== 'string' ||
     Number.isNaN(Date.parse(raw.exportedAt))
   ) {
-    return { ok: false, error: { code: 'notLimon' } };
+    return { ok: false, error: { code: 'notOurs' } };
   }
 
   const s = raw.settings;

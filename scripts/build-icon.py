@@ -1,8 +1,8 @@
-"""Draw the app icon and splash mark (DESIGN.md: Ledger neutrals, no name motifs).
+"""Draw the app icon and splash mark (DESIGN.md tokens; DECISIONS D14).
 
-The mark is a column of figures reduced to three right-aligned rules, the last one
-short and closed by a gold dot: a ledger line that ends in a holding. Colors are the
-theme tokens of src/shared/theme/tokens.ts.
+A mihenk taşı (touchstone) is the dark stone a jeweller streaks gold on to see what it is
+really worth. The mark is that stone, a soft pebble, with three gold streaks side by side,
+as gold is compared on it. Colors come from src/shared/theme/tokens.ts.
 
     python3 scripts/build-icon.py      # writes assets/*.png (needs Pillow)
 """
@@ -11,55 +11,86 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-INK_DARK = "#15171A"  # light theme ink: icon background
-PAPER = "#F6F6F3"  # light theme bg: the rules
-GOLD = "#D6A642"  # dark theme assetGold: readable on graphite
+INK = "#151515"  # light theme ink: icon background
+STONE = "#3A3A36"  # the touchstone, a step above the background
+STONE_LIGHT = "#E4E4DE"  # light theme line: the stone on a white splash
+LEMON = "#E8CB34"  # dark theme lemon: the streak
+GOLD_DEEP = "#8A6A00"  # the streak on a white splash, readable on light
 SIZE = 1024
 SCALE = 4  # supersampling for smooth edges
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 
-def mark(draw: ImageDraw.ImageDraw, box: float, origin: float, rule: str, dot: str) -> None:
-    """Draw the mark inside a square of side `box` starting at `origin` (both scaled)."""
-    height = box * 0.11
-    gap = box * 0.13
-    widths = (0.72, 0.52, 0.30)
-    d = height * 1.35
-    # The widest part is either the first rule or the dot plus the last rule; centre it.
-    extent = max(widths[0] * box, widths[2] * box + gap * 0.55 + d)
-    right = origin + (box + extent) / 2
-    top = origin + (box - (3 * height + 2 * gap)) / 2
-    for i, w in enumerate(widths):
-        y = top + i * (height + gap)
-        draw.rounded_rectangle(
-            (right - box * w, y, right, y + height), radius=height / 2, fill=rule
-        )
-    # The gold dot closes the short last rule on its left.
-    y = top + 2 * (height + gap)
-    x = right - box * widths[2] - gap * 0.55 - d
-    draw.ellipse((x, y + height / 2 - d / 2, x + d, y + height / 2 + d / 2), fill=dot)
+def pebble(cx: float, cy: float, rx: float, ry: float) -> list[tuple[float, float]]:
+    """A soft, slightly uneven stone: a superellipse, a little fuller at the bottom."""
+    import math
+
+    points = []
+    for i in range(360):
+        t = math.radians(i)
+        c, s = math.cos(t), math.sin(t)
+        x = abs(c) ** 0.62 * (1 if c >= 0 else -1)
+        y = abs(s) ** 0.62 * (1 if s >= 0 else -1)
+        bulge = 1.0 + 0.05 * s  # fuller below
+        points.append((cx + rx * x * bulge, cy + ry * y))
+    return points
 
 
-def render(background: str | None, box: float, rule: str, dot: str) -> Image.Image:
-    big = SIZE * SCALE
-    image = Image.new("RGBA", (big, big), background or (0, 0, 0, 0))
-    origin = (big - box * big) / 2
-    mark(ImageDraw.Draw(image), box * big, origin, rule, dot)
-    return image.resize((SIZE, SIZE), Image.LANCZOS)
+def streak(
+    draw: ImageDraw.ImageDraw, x0: float, x1: float, y0: float, rise: float, w: float, fill: str
+) -> None:
+    """A rubbed streak: round where the gold met the stone, thinning as it leaves."""
+    steps = 80
+    for i in range(steps + 1):
+        f = i / steps
+        r = (w / 2) * (1.0 - 0.35 * f)
+        x = x0 + (x1 - x0) * f
+        y = y0 - rise * f
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=fill)
+
+
+def mark(
+    size: int, box: float, stone: str | None, gold: str, outline: str | None = None
+) -> Image.Image:
+    """The stone (or its outline) with three streaks, inside a square `box` of the canvas."""
+    big = size * SCALE
+    image = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    side = box * big
+    cx = cy = big / 2
+    rx, ry = side / 2, side * 0.41
+    shape = pebble(cx, cy, rx, ry)
+    if stone:
+        draw.polygon(shape, fill=stone)
+    if outline:
+        draw.line(shape + [shape[0]], fill=outline, width=int(side * 0.065), joint="curve")
+    # Three streaks side by side, as gold is compared on a touchstone; slightly rising.
+    w = side * 0.085
+    for dy, length in ((-0.36, 0.70), (0.0, 0.92), (0.36, 0.50)):
+        span = rx * 1.1 * length
+        x0 = cx - rx * 0.55
+        streak(draw, x0, x0 + span, cy + dy * ry + span * 0.06, span * 0.12, w, gold)
+    return image.resize((size, size), Image.LANCZOS)
+
+
+def on(background: str, layer: Image.Image) -> Image.Image:
+    base = Image.new("RGBA", layer.size, background)
+    base.alpha_composite(layer)
+    return base
 
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     # Legacy icon: full square; the launcher applies its own mask.
-    render(INK_DARK, 0.62, PAPER, GOLD).save(OUT / "icon.png")
-    # Adaptive foreground: the mark inside the 66% safe zone on transparency.
-    render(None, 0.46, PAPER, GOLD).save(OUT / "adaptive-icon.png")
-    # Themed (monochrome) icon: the launcher tints it, so one color only.
-    render(None, 0.46, "#FFFFFF", "#FFFFFF").save(OUT / "adaptive-monochrome.png")
+    on(INK, mark(SIZE, 0.66, STONE, LEMON)).save(OUT / "icon.png")
+    # Adaptive foreground: inside the 66% safe zone on transparency; background is INK.
+    mark(SIZE, 0.50, STONE, LEMON).save(OUT / "adaptive-icon.png")
+    # Themed (monochrome) icon: the launcher tints it, so one color: outline and streak.
+    mark(SIZE, 0.50, None, "#FFFFFF", outline="#FFFFFF").save(OUT / "adaptive-monochrome.png")
     # Splash mark, drawn on the theme background by expo-splash-screen.
-    render(None, 0.80, INK_DARK, "#8A5E0C").save(OUT / "splash-light.png")
-    render(None, 0.80, "#EDEFF1", GOLD).save(OUT / "splash-dark.png")
+    mark(SIZE, 0.80, STONE_LIGHT, GOLD_DEEP).save(OUT / "splash-light.png")
+    mark(SIZE, 0.80, STONE, LEMON).save(OUT / "splash-dark.png")
 
 
 if __name__ == "__main__":

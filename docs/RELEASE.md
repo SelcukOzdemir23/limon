@@ -20,13 +20,12 @@ technical grounds. Three decisions belong to the owner (see "Decisions needed").
 | Start time (emulator, release, warm disk) | `am start -W` TotalTime: 3.6 s first, then 1.7–2.2 s |
 | Gates | PASS: tsc, lint, jest 132/132, prettier |
 
-## Decisions needed
+## Decisions
 
 1. **Release signing key.** Done (D13): release builds are signed with the owner's key
    when the build machine has it.
-2. **Name and icon.** "Limon" is a working name (`src/shared/product.json`). The package id
-   `io.github.selcukozdemir23.limon` cannot change after publishing without losing
-   updates, so it should be settled before v1.
+2. **Name and icon.** Done (D14): the app is **Mihenk**, with package id
+   `io.github.selcukozdemir23.mihenk`. A touchstone icon replaces the ledger mark.
 3. **F-Droid anti-feature.** Accepted by the owner (2026-12-13): gold prices come from
    Truncgil and Altınkaynak, which are non-free web services, so F-Droid will likely mark
    the app `NonFreeNet`.

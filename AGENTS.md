@@ -1,6 +1,6 @@
-# AGENTS.md — Limon
+# AGENTS.md — Mihenk
 
-Limon: hesap istemeyen, veri toplamayan, açık kaynak (GPL-3.0) bir birikim takip uygulaması.
+Mihenk: hesap istemeyen, veri toplamayan, açık kaynak (GPL-3.0) bir birikim takip uygulaması.
 Android. Expo (prebuild) + React Native + TypeScript.
 
 ## Kaynak sırası

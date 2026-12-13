@@ -34,6 +34,6 @@ This is an R&D project; these notes steer choices without fixing them.
 - **It may grow into money tracking (owner, 2026-12-12: after v1.0).** Monthly budget and spending ("this much money
   this month, spent like this") may follow if it sets the app apart and proves useful in
   daily use. It is added only when how it will be used is clear.
-- **Name, icon, font and interface may change.** "Limon" is a working name kept in one
+- **Name, icon, font and interface may change.** The app is called Mihenk (DECISIONS D14), kept in one
   file (`src/shared/product.json`); the icon is drawn by a script; type and colors live
   in the theme tokens.
