@@ -54,14 +54,17 @@ describe('export file (contracts/export.md)', () => {
     expect(parse(text)).toEqual({ ok: true, backup });
   });
   it('2: names the format and version first', () => {
-    expect(text.startsWith('{\n  "format": "limon-export",\n  "version": 1,')).toBe(true);
+    expect(text.startsWith('{\n  "format": "mihenk-export",\n  "version": 1,')).toBe(true);
   });
   it('3: an empty app exports and reads back', () => {
     const empty = { ...backup, transactions: [], goals: [], dailyRecords: [] };
     expect(parse(serialize(empty))).toEqual({ ok: true, backup: empty });
   });
+  it('3b: a file exported as Limon still reads (DECISIONS D14)', () => {
+    expect(parse(edit((r) => (r.format = 'limon-export')))).toEqual({ ok: true, backup });
+  });
   it('4: file name carries the date', () => {
-    expect(fileName('2026-12-12')).toBe('limon-2026-12-12.json');
+    expect(fileName('2026-12-12')).toBe('mihenk-2026-12-12.json');
   });
 });
 
@@ -70,8 +73,8 @@ describe('refusals (contracts/export.md)', () => {
     expect(parse('hello')).toEqual({ ok: false, error: { code: 'notJson' } });
   });
   it('6: JSON but not ours', () => {
-    expect(parse('{"a":1}')).toEqual({ ok: false, error: { code: 'notLimon' } });
-    expect(parse('[]')).toEqual({ ok: false, error: { code: 'notLimon' } });
+    expect(parse('{"a":1}')).toEqual({ ok: false, error: { code: 'notOurs' } });
+    expect(parse('[]')).toEqual({ ok: false, error: { code: 'notOurs' } });
   });
   it('7: a newer version', () => {
     expect(parse(edit((r) => (r.version = 2)))).toEqual({ ok: false, error: { code: 'newer' } });

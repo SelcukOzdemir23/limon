@@ -103,6 +103,19 @@ export function TransactionSheet({
     setPrice(minor4 ? prefill(minor4, locale) : '');
   }
 
+  // Prices may arrive after the sheet opened (first start, slow network): until the user
+  // types a price, an empty or untouched field takes today's quote when it comes.
+  useEffect(() => {
+    // No price for this asset yet: ask for one now rather than at the next start.
+    if (mode && !quote) void usePrices.getState().refresh();
+  }, [mode, asset, quote]);
+  useEffect(() => {
+    if (!mode || editing || priceTyped) return;
+    follow(asset, side);
+    // `follow` reads the latest state; only a new quote should trigger this.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quote]);
+
   const decimals = assetById(asset).quantityDecimals;
   const unitWord = t(
     assetById(asset).unit === 'gram'

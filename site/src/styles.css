@@ -1,0 +1,514 @@
+/* Tokens mirror DESIGN.md / src/shared/theme/tokens.ts: soft fields, rounded, Nunito. */
+:root {
+  --bg: #ffffff;
+  --tint: #f1f1ec;
+  --ink: #151515;
+  --ink-dim: #5e5e58;
+  --line: #e4e4de;
+  --lemon: #f2d53c;
+  --on-lemon: #151515;
+  --gram: #f6d98a;
+  --gram-ink: #4a3505;
+  --coin: #fbedc4;
+  --coin-ink: #4a3505;
+  --usd: #cdebd9;
+  --usd-ink: #0e4a30;
+  --eur: #d9e3fb;
+  --eur-ink: #1a3a8f;
+  --gbp: #f2dce8;
+  --gbp-ink: #6a2251;
+  --night: #151515;
+  --night-ink: #f2f2ee;
+  --radius-tile: 20px;
+  --radius-big: 28px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0e;
+    --tint: #1f1f1d;
+    --ink: #f2f2ee;
+    --ink-dim: #a6a6a0;
+    --line: #2a2a27;
+    --lemon: #e8cb34;
+    --gram: #4e3d12;
+    --gram-ink: #f7dc8f;
+    --coin: #3b3322;
+    --coin-ink: #f4e2b0;
+    --usd: #173d2b;
+    --usd-ink: #a9dfc0;
+    --eur: #1d2d57;
+    --eur-ink: #c0d0f8;
+    --gbp: #401f34;
+    --gbp-ink: #edc6dc;
+    --night: #1f1f1d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 68px);
+}
+
+h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+section {
+  padding: 72px 0;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink-dim);
+  margin-bottom: 12px;
+}
+
+.lead {
+  font-size: 21px;
+  color: var(--ink-dim);
+  max-width: 34em;
+}
+
+/* Bar */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.brand img {
+  border-radius: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--tint);
+}
+
+nav .lang {
+  background: var(--tint);
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 48px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0 14px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.button.lemon {
+  background: var(--lemon);
+  color: var(--on-lemon);
+}
+
+.button.lemon:hover,
+.button.lemon:focus-visible {
+  filter: brightness(0.95);
+}
+
+.button.quiet {
+  background: var(--tint);
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+
+.note {
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+
+.phones {
+  position: relative;
+  height: 680px;
+}
+
+.phone {
+  display: block;
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.35);
+}
+
+.phones .phone {
+  position: absolute;
+  width: 270px;
+}
+
+.phones .front {
+  left: 8%;
+  top: 0;
+  z-index: 1;
+}
+
+.phones .back {
+  right: 4%;
+  top: 56px;
+}
+
+/* Feature map: the app's own treemap, as tiles of soft fields */
+.map {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-areas:
+    'measure inflation goals'
+    'measure inflation past'
+    'measure data data';
+  gap: 8px;
+}
+
+.tile {
+  border-radius: var(--radius-tile);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tile h2 {
+  font-size: 26px;
+}
+
+.tile p {
+  font-size: 17px;
+  margin: 0;
+}
+
+.map .big {
+  grid-area: measure;
+  min-height: 520px;
+}
+
+.map .coin {
+  grid-area: inflation;
+}
+
+.map .eur {
+  grid-area: goals;
+}
+
+.map .usd {
+  grid-area: past;
+}
+
+.map .gbp {
+  grid-area: data;
+}
+
+.gram {
+  background: var(--gram);
+  color: var(--gram-ink);
+}
+
+.coin {
+  background: var(--coin);
+  color: var(--coin-ink);
+}
+
+.usd {
+  background: var(--usd);
+  color: var(--usd-ink);
+}
+
+.eur {
+  background: var(--eur);
+  color: var(--eur-ink);
+}
+
+.gbp {
+  background: var(--gbp);
+  color: var(--gbp-ink);
+}
+
+.units {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.units span {
+  font-weight: 800;
+  font-size: 22px;
+  min-width: 56px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.units span:last-child {
+  background: var(--lemon);
+  color: var(--on-lemon);
+}
+
+@media (prefers-color-scheme: dark) {
+  .units span {
+    background: rgb(0 0 0 / 0.25);
+  }
+}
+
+/* Real returns */
+.real {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.real .phone {
+  justify-self: center;
+}
+
+.real ul {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.real li {
+  background: var(--tint);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Privacy, in ink */
+.privacy {
+  background: var(--night);
+  color: var(--night-ink);
+  border-radius: var(--radius-big);
+  max-width: 1160px;
+  margin: 24px auto;
+}
+
+.privacy .label,
+.privacy .lead {
+  color: #a6a6a0;
+}
+
+.privacy dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 36px 0 0;
+}
+
+.privacy dl div {
+  background: rgb(255 255 255 / 0.06);
+  border-radius: var(--radius-tile);
+  padding: 22px;
+}
+
+.privacy dt {
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--lemon);
+  margin-bottom: 6px;
+}
+
+.privacy dd {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.gallery .phone {
+  max-width: none;
+  border-radius: 24px;
+}
+
+/* Name */
+.stone {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  max-width: 820px;
+}
+
+.stone img {
+  border-radius: 28px;
+  flex: none;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  padding-bottom: 48px;
+  font-size: 16px;
+}
+
+footer .small {
+  color: var(--ink-dim);
+  font-size: 14px;
+}
+
+a:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--lemon);
+  outline-offset: 3px;
+}
+
+@media (max-width: 880px) {
+  section {
+    padding: 48px 0;
+  }
+
+  .hero,
+  .real {
+    grid-template-columns: 1fr;
+  }
+
+  .phones {
+    height: 560px;
+  }
+
+  .phones .phone {
+    width: 230px;
+  }
+
+  .map {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'measure measure'
+      'inflation goals'
+      'inflation past'
+      'data data';
+  }
+
+  .map .big {
+    min-height: 300px;
+  }
+
+  .privacy {
+    border-radius: 0;
+  }
+
+  .privacy dl,
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  nav a:not(.lang) {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .map {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'measure' 'inflation' 'goals' 'past' 'data';
+  }
+
+  .stone {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

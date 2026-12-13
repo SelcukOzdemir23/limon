@@ -16,7 +16,7 @@ const config: ExpoConfig = {
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
       monochromeImage: './assets/adaptive-monochrome.png',
-      backgroundColor: '#15171A',
+      backgroundColor: '#151515',
     },
     predictiveBackGestureEnabled: false,
     // Prices are the only network use (constitution I); nothing else is needed.
@@ -32,6 +32,7 @@ const config: ExpoConfig = {
   experiments: { tsconfigPaths: true },
   plugins: [
     'expo-localization',
+    './plugins/withReleaseSigning',
     // Fonts are built into the app, so text renders on the first frame (SC-002).
     [
       'expo-font',

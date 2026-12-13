@@ -40,7 +40,7 @@ export async function exportData(): Promise<ExportOutcome> {
     file.write(serialize(backup));
     return {
       kind: 'written',
-      // The folder may have renamed it, e.g. "limon-2026-12-12 (1).json".
+      // The folder may have renamed it, e.g. "mihenk-2026-12-12 (1).json".
       file: file.name || name,
       transactions: backup.transactions.length,
       goals: backup.goals.length,

@@ -287,7 +287,7 @@ export const en = {
   'backup.tx.other': '{n} transactions',
   'backup.goal.one': '{n} goal',
   'backup.goal.other': '{n} goals',
-  'backup.errorNotLimon': 'This is not a file exported by this app. Nothing changed.',
+  'backup.errorNotOurs': 'This is not a file exported by this app. Nothing changed.',
   'backup.errorNewer':
     'This file was made by a newer version of the app. Update the app and try again. Nothing changed.',
   'backup.errorSale':

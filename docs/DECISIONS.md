@@ -117,3 +117,31 @@ instead left React Native layouts measured at the old size, so that was rejected
 app now calls the dialogs through a thin wrapper (`backup/picker.ts`) that tells cancel,
 this case and other failures apart, and says plainly that reopening the app fixes it.
 Revisit when Expo fixes the registration.
+
+## D13. Release signing key outside the repository (2026-12-13)
+
+Release APKs are signed with the owner's key: RSA 4096, valid 10,000 days, alias `mihenk`,
+DN `CN=Mihenk`. Its certificate SHA-256 is
+`B2:DB:54:DA:14:1C:2C:E0:22:9E:67:A3:7D:5E:A6:96:16:C2:8C:D8:BC:12:3B:CF:B3:05:78:BA:5D:6F:1F:0B`.
+
+The keystore and its passwords never enter the repository:
+- The keystore lives on the build machine (`~/.config/mihenk/mihenk-release.jks`).
+- Its passwords are in `~/.gradle/gradle.properties`, as the `MIHENK_RELEASE_*`
+  properties.
+- `plugins/withReleaseSigning.js` reads those properties at prebuild.
+
+Without them, a release build keeps the debug key, so anyone can build and test; F-Droid
+signs its own builds. **The keystore and password must be backed up.** If they are lost,
+installed copies can no longer be updated.
+
+## D14. The app is called Mihenk (2026-12-13)
+
+The working name Limon became **Mihenk**, chosen by the owner. A mihenk taşı is a
+touchstone: the stone a jeweller streaks gold on to test what it is really worth.
+- The package id is `io.github.selcukozdemir23.mihenk`. It is fixed from v1 on.
+- Exports are now written as `mihenk-export`, and files exported as `limon-export` still
+  import.
+- Builds before the rename used the debug key and the old package id, so they install
+  beside the new app rather than updating it. Moving data means an export, then an
+  import.
+- Spec folders keep the old name where they were written; they are history.

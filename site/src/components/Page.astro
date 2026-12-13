@@ -1,0 +1,146 @@
+---
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/600.css';
+import '@fontsource/nunito/800.css';
+import '../styles.css';
+import { copy, REPO, RELEASES, type Lang } from '../content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const base = import.meta.env.BASE_URL;
+const other = lang === 'tr' ? `${base}en/` : base;
+const shot = (name: string) => `${base}screens/${name}.png`;
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:image" content={new URL(`${base}screens/overview.png`, Astro.site)} />
+    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+    <link rel="alternate" hreflang="tr" href={new URL(base, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(`${base}en/`, Astro.site)} />
+  </head>
+  <body>
+    <header class="bar wrap">
+      <a class="brand" href={lang === 'tr' ? base : `${base}en/`}>
+        <img src={`${base}icon.png`} alt="" width="36" height="36" />
+        <span>Mihenk</span>
+      </a>
+      <nav>
+        <a href="#features">{t.nav.features}</a>
+        <a href="#privacy">{t.nav.privacy}</a>
+        <a href={REPO}>{t.nav.source}</a>
+        <a class="lang" href={other} hreflang={lang === 'tr' ? 'en' : 'tr'}>{t.nav.other}</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div class="hero-text">
+          <h1>{t.hero.title}</h1>
+          <p class="lead">{t.hero.lead}</p>
+          <div class="actions">
+            <a class="button lemon" href={RELEASES}>{t.hero.download}</a>
+            <span class="button quiet" aria-disabled="true">{t.hero.fdroid}</span>
+          </div>
+          <p class="note">{t.hero.note}</p>
+        </div>
+        <div class="phones" aria-hidden="false">
+          <img class="phone back" src={shot('overview-dark')} alt={t.alt.dark} width="540" height="1200" />
+          <img class="phone front" src={shot('overview')} alt={t.alt.overview} width="540" height="1200" />
+        </div>
+      </section>
+
+      <section id="features" class="wrap">
+        <p class="label">{t.tiles.label}</p>
+        <div class="map">
+          <article class="tile gram big">
+            <h2>{t.tiles.measure.title}</h2>
+            <p>{t.tiles.measure.body}</p>
+            <div class="units" aria-hidden="true"><span>₺</span><span>$</span><span>€</span><span>gr</span></div>
+          </article>
+          <article class="tile coin tall">
+            <h2>{t.tiles.inflation.title}</h2>
+            <p>{t.tiles.inflation.body}</p>
+          </article>
+          <article class="tile eur">
+            <h2>{t.tiles.goals.title}</h2>
+            <p>{t.tiles.goals.body}</p>
+          </article>
+          <article class="tile usd">
+            <h2>{t.tiles.past.title}</h2>
+            <p>{t.tiles.past.body}</p>
+          </article>
+          <article class="tile gbp">
+            <h2>{t.tiles.data.title}</h2>
+            <p>{t.tiles.data.body}</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="real wrap">
+        <div class="real-text">
+          <p class="label">{t.real.label}</p>
+          <h2>{t.real.title}</h2>
+          <p>{t.real.body}</p>
+          <ul>{t.real.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <img class="phone" src={shot('inflation')} alt={t.alt.inflation} width="540" height="1200" loading="lazy" />
+      </section>
+
+      <section id="privacy" class="privacy">
+        <div class="wrap">
+          <p class="label">{t.privacy.label}</p>
+          <h2>{t.privacy.title}</h2>
+          <p class="lead">{t.privacy.body}</p>
+          <dl>
+            {
+              t.privacy.facts.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <p class="label">{t.screens.label}</p>
+        <div class="gallery">
+          <img class="phone" src={shot('add')} alt={t.alt.add} width="540" height="1200" loading="lazy" />
+          <img class="phone" src={shot('goals-dark')} alt={t.alt.goals} width="540" height="1200" loading="lazy" />
+          <img class="phone" src={shot('asset')} alt={t.alt.asset} width="540" height="1200" loading="lazy" />
+          <img class="phone" src={shot('yardstick-euro-dark')} alt={t.alt.euro} width="540" height="1200" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="stone wrap">
+        <img src={`${base}icon.png`} alt="" width="120" height="120" loading="lazy" />
+        <div>
+          <p class="label">{t.stone.label}</p>
+          <h2>{t.stone.title}</h2>
+          <p>{t.stone.body}</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p><strong>Mihenk</strong> · {t.footer.license} · <a href={REPO}>GitHub</a></p>
+      <p class="small">{t.footer.sources}</p>
+    </footer>
+  </body>
+</html>

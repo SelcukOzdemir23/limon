@@ -289,8 +289,7 @@ export const tr: Catalog = {
   'backup.tx.other': '{n} işlem',
   'backup.goal.one': '{n} hedef',
   'backup.goal.other': '{n} hedef',
-  'backup.errorNotLimon':
-    'Bu, bu uygulamanın dışa aktardığı bir dosya değil. Hiçbir şey değişmedi.',
+  'backup.errorNotOurs': 'Bu, bu uygulamanın dışa aktardığı bir dosya değil. Hiçbir şey değişmedi.',
   'backup.errorNewer':
     'Bu dosya uygulamanın daha yeni bir sürümüyle yapılmış. Uygulamayı güncelleyip yeniden dene. Hiçbir şey değişmedi.',
   'backup.errorSale':

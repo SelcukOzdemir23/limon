@@ -20,26 +20,15 @@ technical grounds. Three decisions belong to the owner (see "Decisions needed").
 | Start time (emulator, release, warm disk) | `am start -W` TotalTime: 3.6 s first, then 1.7–2.2 s |
 | Gates | PASS: tsc, lint, jest 132/132, prettier |
 
-## Decisions needed
+## Decisions
 
-1. **Release signing key.**
-   - Today `assembleRelease` signs with the debug key, as in the Expo template. That is
-     fine for testing but must not be used for a public APK.
-   - If F-Droid builds and signs the app itself, its key is used for F-Droid users.
-   - If GitHub Releases also offers APKs, they need the owner's own key, created once and
-     kept safe. Losing the key means users cannot update.
-   - A reproducible build lets F-Droid ship the owner-signed APK instead. That takes more
-     work with React Native.
-2. **Name and icon.** "Limon" is a working name (`src/shared/product.json`). The package id
-   `io.github.selcukozdemir23.limon` cannot change after publishing without losing
-   updates, so it should be settled before v1.
-3. **F-Droid anti-feature.**
-   - Gold prices come only from Truncgil and Altınkaynak, which are non-free web
-     services. TCMB covers currencies only.
-   - F-Droid will likely mark the app `NonFreeNet`. This is common for price apps and does
-     not block inclusion, but it shows on the app's page.
-   - Whether the two services allow this use of their public endpoints is also worth a
-     look before release.
+1. **Release signing key.** Done (D13): release builds are signed with the owner's key
+   when the build machine has it.
+2. **Name and icon.** Done (D14): the app is **Mihenk**, with package id
+   `io.github.selcukozdemir23.mihenk`. A touchstone icon replaces the ledger mark.
+3. **F-Droid anti-feature.** Accepted by the owner (2026-12-13): gold prices come from
+   Truncgil and Altınkaynak, which are non-free web services, so F-Droid will likely mark
+   the app `NonFreeNet`.
 
 ## Smaller findings
 

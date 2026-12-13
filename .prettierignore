@@ -11,3 +11,4 @@ package-lock.json
 specs/
 **/__fixtures__/
 *.md
+site/
